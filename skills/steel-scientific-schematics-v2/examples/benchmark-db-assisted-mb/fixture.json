@@ -1,0 +1,222 @@
+{
+  "mechanism": {
+    "figure_id": "benchmark-db-assisted-mb",
+    "revision": "fixture-1",
+    "question": "DB 如何参与 MB 形核？",
+    "claim": {
+      "text": "给定机制提出 DB 辅助 MB 形核，并涉及氢诱导应变局部化。",
+      "evidence": {"status": "proposed", "source_ids": ["brief"]}
+    },
+    "sources": {
+      "brief": {
+        "type": "user_brief",
+        "locator": "Milestone 1 / benchmark-db-assisted-mb",
+        "access": "reviewed"
+      }
+    },
+    "objects": {
+      "db": {"label": "DB", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "dc": {"label": "DC", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "ddws": {"label": "DDWs", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "mb": {"label": "MB", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "primary": {"label": "主滑移系", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "secondary": {"label": "次滑移系", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "h": {"label": "氢", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "localization": {"label": "应变局部化", "evidence": {"status": "reported", "source_ids": ["brief"]}}
+    },
+    "relations": {
+      "nucleation": {
+        "subject": "db",
+        "predicate": "assists_nucleation_of",
+        "object": "mb",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "localization": {
+        "subject": "h",
+        "predicate": "induces",
+        "object": "localization",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "slip": {
+        "subject": "primary",
+        "predicate": "interacts_with",
+        "object": "secondary",
+        "evidence": {"status": "requires_confirmation", "source_ids": ["brief"]}
+      }
+    },
+    "constraints": {
+      "neighborhood": {
+        "kind": "relative_position",
+        "object_ids": ["db", "mb"],
+        "value": "在 DB 邻近区域示意 MB 形核",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "topology": {
+        "kind": "connectivity",
+        "object_ids": ["dc", "ddws", "db", "mb", "primary", "secondary"],
+        "value": null,
+        "evidence": {"status": "requires_confirmation", "source_ids": ["brief"]}
+      },
+      "angle": {
+        "kind": "angle",
+        "object_ids": ["db", "dc", "ddws", "mb", "primary", "secondary", "h", "localization"],
+        "value": null,
+        "evidence": {"status": "unknown", "source_ids": []}
+      },
+      "crystallographic_direction": {
+        "kind": "crystallographic_direction",
+        "object_ids": ["db", "dc", "ddws", "mb", "primary", "secondary", "h", "localization"],
+        "value": null,
+        "evidence": {"status": "unknown", "source_ids": []}
+      },
+      "distance": {
+        "kind": "distance",
+        "object_ids": ["db", "dc", "ddws", "mb", "primary", "secondary", "h", "localization"],
+        "value": null,
+        "evidence": {"status": "unknown", "source_ids": []}
+      },
+      "atomic_arrangement": {
+        "kind": "atomic_arrangement",
+        "object_ids": ["db", "dc", "ddws", "mb", "primary", "secondary", "h", "localization"],
+        "value": null,
+        "evidence": {"status": "unknown", "source_ids": []}
+      }
+    },
+    "forbidden_additions": [
+      "精确滑移角或晶向",
+      "未经标定的长度、间距或浓度",
+      "原子占位与排列",
+      "将候选因果表述为实测结论",
+      "自行展开 DB、DC、DDWs、MB 或指定 DC 与 DDWs 的连接方式"
+    ]
+  },
+  "visual": {
+    "figure_id": "benchmark-db-assisted-mb",
+    "revision": "fixture-1",
+    "style_references": [],
+    "archetype": "局部形核",
+    "reading_direction": "single_focus",
+    "focus": {"relation_ids": ["nucleation"], "message": "优先辨识 DB 与 MB 形核的关系"},
+    "hierarchy": {
+      "primary": ["db", "mb"],
+      "secondary": ["dc", "ddws", "primary", "secondary", "localization", "h"]
+    },
+    "colors": {"ink": "#18212C", "accent": "#A83826", "context": "#486B83"},
+    "lines": {"strong": {"width_pt": 1.5, "pattern": "solid"}, "fine": {"width_pt": 0.8, "pattern": "solid"}},
+    "shape_language": "区分两组滑移标记，弱化局部化背景",
+    "material_treatment": "平面轮廓，无原子或显微纹理",
+    "typography": {"family": "Arial", "size_pt": 8},
+    "whitespace": {"margin_mm": 4, "gutter_mm": 5},
+    "ai_assets": {"allowed": [], "prohibited": ["scientific_content", "原论文图像作为生成输入"]}
+  },
+  "scene": {
+    "figure_id": "benchmark-db-assisted-mb",
+    "revision": "fixture-1",
+    "scene_id": "base",
+    "canvas": {"width_mm": 85, "height_mm": 60},
+    "coordinates": {"units": "layout_mm", "origin": "top_left", "x_positive": "right", "y_positive": "down"},
+    "layers": ["context", "focus"],
+    "objects": [
+      {
+        "id": "db",
+        "scientific_ids": ["db"],
+        "layer": "focus",
+        "geometry": {"component": "symbol", "parameters": {"state": "reference"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "ink", "line": "strong"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      },
+      {
+        "id": "mb",
+        "scientific_ids": ["mb"],
+        "layer": "focus",
+        "geometry": {"component": "symbol", "parameters": {"state": "nucleation"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "accent", "line": "strong"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      },
+      {
+        "id": "dc",
+        "scientific_ids": ["dc"],
+        "layer": "context",
+        "geometry": {"component": "symbol", "parameters": {"state": "unplaced"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      },
+      {
+        "id": "ddws",
+        "scientific_ids": ["ddws"],
+        "layer": "context",
+        "geometry": {"component": "symbol", "parameters": {"state": "unplaced"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      },
+      {
+        "id": "primary",
+        "scientific_ids": ["primary"],
+        "layer": "context",
+        "geometry": {"component": "symbol", "parameters": {"state": "primary_slip"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      },
+      {
+        "id": "secondary",
+        "scientific_ids": ["secondary"],
+        "layer": "context",
+        "geometry": {"component": "symbol", "parameters": {"state": "secondary_slip"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      },
+      {
+        "id": "localization",
+        "scientific_ids": ["h", "localization"],
+        "layer": "context",
+        "geometry": {"component": "symbol", "parameters": {"state": "localized_strain"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      }
+    ]
+  },
+  "panels": {
+    "figure_id": "benchmark-db-assisted-mb",
+    "revision": "fixture-1",
+    "mother_scene": "base",
+    "invariants": [],
+    "panels": [
+      {
+        "id": "a",
+        "parent": null,
+        "event": {"relation_ids": ["nucleation", "localization"], "reason": "单幅描述，未给出时间序列"},
+        "inherit": ["db", "mb", "dc", "ddws", "primary", "secondary", "localization"],
+        "add": [],
+        "remove": [],
+        "modify": []
+      }
+    ]
+  },
+  "qa": {
+    "figure_id": "benchmark-db-assisted-mb",
+    "revision": "fixture-1",
+    "checked_revision": null,
+    "outputs": [],
+    "scientific": {"status": "not_checked", "findings": ["待核对完整原文"]},
+    "visual": {"status": "not_checked", "findings": ["无渲染文件"]},
+    "publication": {"status": "not_checked", "findings": ["目标刊及导出规格待定"]},
+    "unresolved_issues": ["原论文说明与晶体学参数待确认"],
+    "hard_failures": [],
+    "human_review": "pending",
+    "decision": "pending"
+  }
+}

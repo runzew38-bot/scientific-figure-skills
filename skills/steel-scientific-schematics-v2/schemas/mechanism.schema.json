@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1/mechanism.schema.json",
+  "title": "MechanismSpec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "figure_id",
+    "revision",
+    "question",
+    "claim",
+    "sources",
+    "objects",
+    "relations",
+    "constraints",
+    "forbidden_additions"
+  ],
+  "properties": {
+    "figure_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "string", "pattern": "\\S"},
+    "question": {"type": "string", "pattern": "\\S"},
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "evidence"],
+      "properties": {"text": {"type": "string", "pattern": "\\S"}, "evidence": {"$ref": "#/$defs/evidence"}}
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "locator", "access"],
+        "properties": {
+          "type": {"enum": ["user_brief", "publication", "measurement", "simulation", "other"]},
+          "locator": {"type": "string", "pattern": "\\S"},
+          "access": {"enum": ["reviewed", "partial", "unavailable"]}
+        }
+      }
+    },
+    "objects": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "evidence"],
+        "properties": {"label": {"type": "string", "pattern": "\\S"}, "evidence": {"$ref": "#/$defs/evidence"}}
+      }
+    },
+    "relations": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subject", "predicate", "object", "evidence"],
+        "properties": {
+          "subject": {"$ref": "#/$defs/id"},
+          "predicate": {"$ref": "#/$defs/id"},
+          "object": {"$ref": "#/$defs/id"},
+          "evidence": {"$ref": "#/$defs/evidence"}
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "object_ids", "value", "evidence"],
+        "properties": {
+          "kind": {"$ref": "#/$defs/id"},
+          "object_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 1, "uniqueItems": true},
+          "value": {"anyOf": [{"type": "string", "pattern": "\\S"}, {"type": "null"}]},
+          "evidence": {"$ref": "#/$defs/evidence"}
+        },
+        "if": {
+          "properties": {"evidence": {"properties": {"status": {"enum": ["unknown", "requires_confirmation"]}}}}
+        },
+        "then": {"properties": {"value": {"type": "null"}}},
+        "else": {"properties": {"value": {"type": "string", "pattern": "\\S"}}}
+      }
+    },
+    "forbidden_additions": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "\\S"},
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "source_ids"],
+      "properties": {
+        "status": {
+          "enum": ["observed", "reported", "inferred", "proposed", "unknown", "requires_confirmation"]
+        },
+        "source_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true}
+      },
+      "if": {"properties": {"status": {"enum": ["observed", "reported", "inferred"]}}},
+      "then": {"properties": {"source_ids": {"minItems": 1}}}
+    },
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"}
+  }
+}

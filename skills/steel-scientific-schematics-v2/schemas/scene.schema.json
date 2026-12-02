@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1/scene.schema.json",
+  "title": "SceneSpec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["figure_id", "revision", "scene_id", "canvas", "coordinates", "layers", "objects"],
+  "properties": {
+    "figure_id": {"$ref": "mechanism.schema.json#/$defs/id"},
+    "revision": {"type": "string", "pattern": "\\S"},
+    "scene_id": {"$ref": "mechanism.schema.json#/$defs/id"},
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width_mm", "height_mm"],
+      "properties": {
+        "width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "height_mm": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "coordinates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["units", "origin", "x_positive", "y_positive"],
+      "properties": {
+        "units": {"const": "layout_mm"},
+        "origin": {"const": "top_left"},
+        "x_positive": {"const": "right"},
+        "y_positive": {"const": "down"}
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {"$ref": "mechanism.schema.json#/$defs/id"},
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "objects": {"type": "array", "items": {"$ref": "#/$defs/node"}, "minItems": 1, "uniqueItems": true}
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "scientific_ids", "layer", "geometry", "transform", "style", "anchors", "editable"],
+      "properties": {
+        "id": {"$ref": "mechanism.schema.json#/$defs/id"},
+        "scientific_ids": {
+          "type": "array",
+          "items": {"$ref": "mechanism.schema.json#/$defs/id"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "layer": {"$ref": "mechanism.schema.json#/$defs/id"},
+        "geometry": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["svg_path"],
+              "properties": {"svg_path": {"type": "string", "pattern": "\\S"}}
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["component", "parameters"],
+              "properties": {
+                "component": {"$ref": "mechanism.schema.json#/$defs/id"},
+                "parameters": {
+                  "type": "object",
+                  "propertyNames": {"$ref": "mechanism.schema.json#/$defs/id"},
+                  "additionalProperties": {"type": ["string", "number", "boolean"]}
+                }
+              }
+            }
+          ]
+        },
+        "transform": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["translate", "rotate_deg", "scale"],
+          "properties": {
+            "translate": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+            "rotate_deg": {"type": "number"},
+            "scale": {
+              "type": "array",
+              "items": {"type": "number", "exclusiveMinimum": 0},
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fill", "stroke", "line"],
+          "properties": {
+            "fill": {"anyOf": [{"$ref": "mechanism.schema.json#/$defs/id"}, {"type": "null"}]},
+            "stroke": {"anyOf": [{"$ref": "mechanism.schema.json#/$defs/id"}, {"type": "null"}]},
+            "line": {"anyOf": [{"$ref": "mechanism.schema.json#/$defs/id"}, {"type": "null"}]}
+          },
+          "if": {"properties": {"stroke": {"type": "null"}}},
+          "then": {
+            "properties": {"line": {"type": "null"}, "fill": {"$ref": "mechanism.schema.json#/$defs/id"}}
+          },
+          "else": {"properties": {"line": {"$ref": "mechanism.schema.json#/$defs/id"}}}
+        },
+        "anchors": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "mechanism.schema.json#/$defs/id"},
+          "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+        },
+        "editable": {
+          "type": "array",
+          "items": {"enum": ["geometry", "transform", "style", "anchors", "layer"]},
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

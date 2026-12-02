@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1/qa-report.schema.json",
+  "title": "QAReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "figure_id",
+    "revision",
+    "checked_revision",
+    "outputs",
+    "scientific",
+    "visual",
+    "publication",
+    "unresolved_issues",
+    "hard_failures",
+    "human_review",
+    "decision"
+  ],
+  "properties": {
+    "figure_id": {"$ref": "mechanism.schema.json#/$defs/id"},
+    "revision": {"type": "string", "pattern": "\\S"},
+    "checked_revision": {"anyOf": [{"type": "string", "pattern": "\\S"}, {"type": "null"}]},
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Artifact path relative to the output directory, using forward slashes."
+          },
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64}
+        }
+      },
+      "uniqueItems": true
+    },
+    "scientific": {"$ref": "#/$defs/review"},
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "findings"],
+      "properties": {
+        "status": {"$ref": "#/$defs/review/properties/status"},
+        "findings": {"$ref": "#/$defs/review/properties/findings"},
+        "score": {"type": "number", "minimum": 0, "maximum": 100}
+      },
+      "dependentSchemas": {"score": {"properties": {"status": {"not": {"const": "not_checked"}}}}}
+    },
+    "publication": {"$ref": "#/$defs/review"},
+    "unresolved_issues": {"type": "array", "items": {"type": "string", "pattern": "\\S"}, "uniqueItems": true},
+    "hard_failures": {"type": "array", "items": {"type": "string", "pattern": "\\S"}, "uniqueItems": true},
+    "human_review": {"enum": ["pending", "approved", "rejected"]},
+    "decision": {"enum": ["pass", "fail", "pending"]}
+  },
+  "$defs": {
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "findings"],
+      "properties": {
+        "status": {"enum": ["pass", "fail", "not_checked", "requires_confirmation"]},
+        "findings": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "\\S"},
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"checked_revision": {"type": "null"}}},
+      "then": {
+        "properties": {
+          "scientific": {"properties": {"status": {"const": "not_checked"}}},
+          "visual": {"properties": {"status": {"const": "not_checked"}}},
+          "publication": {"properties": {"status": {"const": "not_checked"}}},
+          "outputs": {"maxItems": 0},
+          "human_review": {"const": "pending"},
+          "hard_failures": {"maxItems": 0}
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {"properties": {"visual": {"properties": {"status": {"const": "pass"}}}}},
+          {"properties": {"publication": {"properties": {"status": {"const": "pass"}}}}},
+          {"properties": {"human_review": {"const": "approved"}}}
+        ]
+      },
+      "then": {"properties": {"outputs": {"minItems": 1}}}
+    },
+    {
+      "if": {
+        "anyOf": [
+          {"properties": {"scientific": {"properties": {"status": {"const": "fail"}}}}},
+          {"properties": {"visual": {"properties": {"status": {"const": "fail"}}}}},
+          {"properties": {"publication": {"properties": {"status": {"const": "fail"}}}}},
+          {"properties": {"hard_failures": {"minItems": 1}}},
+          {"properties": {"human_review": {"const": "rejected"}}}
+        ]
+      },
+      "then": {"properties": {"decision": {"const": "fail"}}},
+      "else": {
+        "if": {
+          "properties": {
+            "scientific": {"properties": {"status": {"const": "pass"}}},
+            "visual": {"properties": {"status": {"const": "pass"}}},
+            "publication": {"properties": {"status": {"const": "pass"}}},
+            "human_review": {"const": "approved"},
+            "hard_failures": {"maxItems": 0},
+            "unresolved_issues": {"maxItems": 0},
+            "outputs": {"minItems": 1},
+            "checked_revision": {"type": "string", "pattern": "\\S"}
+          }
+        },
+        "then": {"properties": {"decision": {"const": "pass"}}},
+        "else": {"properties": {"decision": {"const": "pending"}}}
+      }
+    }
+  ]
+}

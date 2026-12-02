@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1/visual-design.schema.json",
+  "title": "VisualSpec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "figure_id",
+    "revision",
+    "style_references",
+    "archetype",
+    "reading_direction",
+    "focus",
+    "hierarchy",
+    "colors",
+    "lines",
+    "shape_language",
+    "material_treatment",
+    "typography",
+    "whitespace",
+    "ai_assets"
+  ],
+  "properties": {
+    "figure_id": {"$ref": "mechanism.schema.json#/$defs/id"},
+    "revision": {"type": "string", "pattern": "\\S"},
+    "style_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["locator", "purposes"],
+        "properties": {
+          "locator": {"type": "string", "pattern": "\\S"},
+          "purposes": {
+            "type": "array",
+            "items": {
+              "enum": ["composition", "palette", "linework", "typography", "negative_space", "shape"]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        }
+      },
+      "uniqueItems": true
+    },
+    "archetype": {"type": "string", "pattern": "\\S"},
+    "reading_direction": {"enum": ["left_to_right", "right_to_left", "top_to_bottom", "radial", "single_focus"]},
+    "focus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relation_ids", "message"],
+      "properties": {
+        "relation_ids": {
+          "type": "array",
+          "items": {"$ref": "mechanism.schema.json#/$defs/id"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "message": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "hierarchy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "secondary"],
+      "properties": {
+        "primary": {
+          "type": "array",
+          "items": {"$ref": "mechanism.schema.json#/$defs/id"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "secondary": {"type": "array", "items": {"$ref": "mechanism.schema.json#/$defs/id"}, "uniqueItems": true}
+      }
+    },
+    "colors": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "mechanism.schema.json#/$defs/id"},
+      "additionalProperties": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}
+    },
+    "lines": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "mechanism.schema.json#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["width_pt", "pattern"],
+        "properties": {
+          "width_pt": {"type": "number", "exclusiveMinimum": 0},
+          "pattern": {"enum": ["solid", "dashed", "dotted"]}
+        }
+      }
+    },
+    "shape_language": {"type": "string", "pattern": "\\S"},
+    "material_treatment": {"type": "string", "pattern": "\\S"},
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "size_pt"],
+      "properties": {
+        "family": {"type": "string", "pattern": "\\S"},
+        "size_pt": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "whitespace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["margin_mm", "gutter_mm"],
+      "properties": {"margin_mm": {"type": "number", "minimum": 0}, "gutter_mm": {"type": "number", "minimum": 0}}
+    },
+    "ai_assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "prohibited"],
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "items": {"enum": ["decorative_texture", "non_scientific_background"]},
+          "uniqueItems": true
+        },
+        "prohibited": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "\\S"},
+          "minItems": 1,
+          "uniqueItems": true,
+          "contains": {"const": "scientific_content"}
+        }
+      }
+    }
+  }
+}

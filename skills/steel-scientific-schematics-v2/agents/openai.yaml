@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Figure Designer 2.0"
+  short_description: "设计和审查材料机理图的科学依据、视觉编码、分图演化与验收规范"
+  default_prompt: "使用 $steel-scientific-schematics-v2 将我的科学说明整理为结构化机理图设计，列出待确认的几何关系。"

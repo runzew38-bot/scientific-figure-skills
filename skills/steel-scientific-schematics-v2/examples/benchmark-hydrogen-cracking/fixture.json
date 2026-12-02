@@ -1,0 +1,340 @@
+{
+  "mechanism": {
+    "figure_id": "benchmark-hydrogen-cracking",
+    "revision": "fixture-1",
+    "question": "氢参与的沿晶裂纹如何继续推进？",
+    "claim": {
+      "text": "候选序列由 H 富集，经界面脱粘、位错发射与钝化、前方重新成核，发展为裂纹连接、新裂尖形成和 H 重新分布。",
+      "evidence": {"status": "proposed", "source_ids": ["brief"]}
+    },
+    "sources": {
+      "brief": {
+        "type": "user_brief",
+        "locator": "Milestone 1 / benchmark-hydrogen-cracking",
+        "access": "reviewed"
+      }
+    },
+    "objects": {
+      "gb": {"label": "晶界", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "kappa": {"label": "κ 碳化物", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "interface": {"label": "相关界面", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "h": {"label": "氢", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "crack": {"label": "主裂纹", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "dislocations": {"label": "发射的位错", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "ahead": {"label": "前方裂纹", "evidence": {"status": "reported", "source_ids": ["brief"]}},
+      "new_tip": {"label": "新裂尖", "evidence": {"status": "reported", "source_ids": ["brief"]}}
+    },
+    "relations": {
+      "site": {
+        "subject": "kappa",
+        "predicate": "at",
+        "object": "gb",
+        "evidence": {"status": "reported", "source_ids": ["brief"]}
+      },
+      "interface_site": {
+        "subject": "interface",
+        "predicate": "associated_with",
+        "object": "kappa",
+        "evidence": {"status": "reported", "source_ids": ["brief"]}
+      },
+      "enrichment": {
+        "subject": "h",
+        "predicate": "enriches_at",
+        "object": "interface",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "decohesion": {
+        "subject": "interface",
+        "predicate": "decoheres_during_growth_of",
+        "object": "crack",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "emission": {
+        "subject": "dislocations",
+        "predicate": "emitted_during_growth_of",
+        "object": "crack",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "blunting": {
+        "subject": "crack",
+        "predicate": "blunts_near",
+        "object": "interface",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "renucleation": {
+        "subject": "ahead",
+        "predicate": "nucleates_ahead_of",
+        "object": "crack",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "connection": {
+        "subject": "crack",
+        "predicate": "joins",
+        "object": "ahead",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "tip": {
+        "subject": "crack",
+        "predicate": "forms",
+        "object": "new_tip",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "redistribution": {
+        "subject": "h",
+        "predicate": "redistributes_during_growth_of",
+        "object": "crack",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      }
+    },
+    "constraints": {
+      "ahead_of_tip": {
+        "kind": "relative_position",
+        "object_ids": ["ahead", "crack"],
+        "value": "重新成核在原裂尖前方，连接前两裂纹分离",
+        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+      },
+      "interface_identity": {
+        "kind": "interface_identity",
+        "object_ids": ["kappa", "gb", "interface"],
+        "value": null,
+        "evidence": {"status": "requires_confirmation", "source_ids": ["brief"]}
+      },
+      "angle": {
+        "kind": "angle",
+        "object_ids": ["gb", "kappa", "interface", "h", "crack", "dislocations", "ahead", "new_tip"],
+        "value": null,
+        "evidence": {"status": "unknown", "source_ids": []}
+      },
+      "crystallographic_direction": {
+        "kind": "crystallographic_direction",
+        "object_ids": ["gb", "kappa", "interface", "h", "crack", "dislocations", "ahead", "new_tip"],
+        "value": null,
+        "evidence": {"status": "unknown", "source_ids": []}
+      },
+      "distance": {
+        "kind": "distance",
+        "object_ids": ["gb", "kappa", "interface", "h", "crack", "dislocations", "ahead", "new_tip"],
+        "value": null,
+        "evidence": {"status": "unknown", "source_ids": []}
+      },
+      "atomic_arrangement": {
+        "kind": "atomic_arrangement",
+        "object_ids": ["gb", "kappa", "interface", "h", "crack", "dislocations", "ahead", "new_tip"],
+        "value": null,
+        "evidence": {"status": "unknown", "source_ids": []}
+      }
+    },
+    "forbidden_additions": ["精确滑移角或晶向", "未经标定的长度、间距或浓度", "原子占位与排列", "将候选因果表述为实测结论"]
+  },
+  "visual": {
+    "figure_id": "benchmark-hydrogen-cracking",
+    "revision": "fixture-1",
+    "style_references": [],
+    "archetype": "同一晶界的连续演化",
+    "reading_direction": "left_to_right",
+    "focus": {"relation_ids": ["renucleation", "connection"], "message": "读出分离、连接与新裂尖"},
+    "hierarchy": {
+      "primary": ["crack", "ahead", "new_tip"],
+      "secondary": ["gb", "kappa", "interface", "h", "dislocations"]
+    },
+    "colors": {"ink": "#18212C", "accent": "#A83826", "context": "#486B83"},
+    "lines": {"strong": {"width_pt": 1.5, "pattern": "solid"}, "fine": {"width_pt": 0.8, "pattern": "solid"}},
+    "shape_language": "保持母场景，使用成对裂面表达开口与钝化",
+    "material_treatment": "平面轮廓，无原子或显微纹理",
+    "typography": {"family": "Arial", "size_pt": 8},
+    "whitespace": {"margin_mm": 4, "gutter_mm": 5},
+    "ai_assets": {"allowed": [], "prohibited": ["scientific_content", "原论文图像作为生成输入"]}
+  },
+  "scene": {
+    "figure_id": "benchmark-hydrogen-cracking",
+    "revision": "fixture-1",
+    "scene_id": "base",
+    "canvas": {"width_mm": 85, "height_mm": 60},
+    "coordinates": {"units": "layout_mm", "origin": "top_left", "x_positive": "right", "y_positive": "down"},
+    "layers": ["context", "focus"],
+    "objects": [
+      {
+        "id": "gb",
+        "scientific_ids": ["gb"],
+        "layer": "context",
+        "geometry": {"component": "symbol", "parameters": {"state": "reference"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      },
+      {
+        "id": "kappa",
+        "scientific_ids": ["kappa"],
+        "layer": "context",
+        "geometry": {"component": "symbol", "parameters": {"state": "reference"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      },
+      {
+        "id": "interface",
+        "scientific_ids": ["interface"],
+        "layer": "context",
+        "geometry": {"component": "symbol", "parameters": {"state": "reference"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      },
+      {
+        "id": "h",
+        "scientific_ids": ["h"],
+        "layer": "context",
+        "geometry": {"component": "symbol", "parameters": {"state": "enriched"}},
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"]
+      }
+    ]
+  },
+  "panels": {
+    "figure_id": "benchmark-hydrogen-cracking",
+    "revision": "fixture-1",
+    "mother_scene": "base",
+    "invariants": [
+      {"object_id": "gb", "fields": ["geometry", "transform", "anchors"], "reason": "保持同一结构参照以比较状态"},
+      {
+        "object_id": "kappa",
+        "fields": ["geometry", "transform", "anchors"],
+        "reason": "保持同一结构参照以比较状态"
+      }
+    ],
+    "panels": [
+      {
+        "id": "a",
+        "parent": null,
+        "event": {"relation_ids": ["site", "interface_site", "enrichment"], "reason": "建立晶界与 κ 的参照，标记 H 富集"},
+        "inherit": ["gb", "kappa", "interface", "h"],
+        "add": [],
+        "remove": [],
+        "modify": []
+      },
+      {
+        "id": "b",
+        "parent": "a",
+        "event": {"relation_ids": ["decohesion", "emission", "blunting"], "reason": "在同一参照上显示界面脱粘、位错发射和裂尖钝化"},
+        "inherit": ["gb", "kappa", "h"],
+        "add": [
+          {
+            "id": "crack",
+            "scientific_ids": ["crack"],
+            "layer": "focus",
+            "geometry": {"component": "symbol", "parameters": {"state": "blunted"}},
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "style": {"fill": null, "stroke": "accent", "line": "strong"},
+            "anchors": {"origin": [0, 0]},
+            "editable": ["geometry", "style"]
+          },
+          {
+            "id": "dislocations",
+            "scientific_ids": ["dislocations"],
+            "layer": "context",
+            "geometry": {"component": "symbol", "parameters": {"state": "emission"}},
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "style": {"fill": null, "stroke": "context", "line": "fine"},
+            "anchors": {"origin": [0, 0]},
+            "editable": ["geometry", "style"]
+          }
+        ],
+        "remove": [],
+        "modify": [
+          {
+            "id": "interface",
+            "scientific_ids": ["interface"],
+            "layer": "context",
+            "geometry": {"component": "symbol", "parameters": {"state": "decohered"}},
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "style": {"fill": null, "stroke": "context", "line": "fine"},
+            "anchors": {"origin": [0, 0]},
+            "editable": ["geometry", "style"]
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "parent": "b",
+        "event": {"relation_ids": ["renucleation"], "reason": "在钝化裂尖前方标出独立形核区"},
+        "inherit": ["gb", "kappa", "h", "interface", "crack", "dislocations"],
+        "add": [
+          {
+            "id": "ahead",
+            "scientific_ids": ["ahead"],
+            "layer": "focus",
+            "geometry": {"component": "symbol", "parameters": {"state": "separate"}},
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "style": {"fill": null, "stroke": "accent", "line": "strong"},
+            "anchors": {"origin": [0, 0]},
+            "editable": ["geometry", "style"]
+          }
+        ],
+        "remove": [],
+        "modify": []
+      },
+      {
+        "id": "d",
+        "parent": "c",
+        "event": {
+          "relation_ids": ["connection", "tip", "redistribution"],
+          "reason": "前方裂纹并入主裂纹，撤下独立标记，显示新裂尖和 H 再分布"
+        },
+        "inherit": ["gb", "kappa", "interface", "dislocations"],
+        "add": [
+          {
+            "id": "new_tip",
+            "scientific_ids": ["new_tip"],
+            "layer": "focus",
+            "geometry": {"component": "symbol", "parameters": {"state": "new_tip"}},
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "style": {"fill": null, "stroke": "accent", "line": "strong"},
+            "anchors": {"origin": [0, 0]},
+            "editable": ["geometry", "style"]
+          }
+        ],
+        "remove": ["ahead"],
+        "modify": [
+          {
+            "id": "crack",
+            "scientific_ids": ["crack"],
+            "layer": "focus",
+            "geometry": {"component": "symbol", "parameters": {"state": "connected"}},
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "style": {"fill": null, "stroke": "accent", "line": "strong"},
+            "anchors": {"origin": [0, 0]},
+            "editable": ["geometry", "style"]
+          },
+          {
+            "id": "h",
+            "scientific_ids": ["h"],
+            "layer": "context",
+            "geometry": {"component": "symbol", "parameters": {"state": "redistributed"}},
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "style": {"fill": null, "stroke": "context", "line": "fine"},
+            "anchors": {"origin": [0, 0]},
+            "editable": ["geometry", "style"]
+          }
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "figure_id": "benchmark-hydrogen-cracking",
+    "revision": "fixture-1",
+    "checked_revision": null,
+    "outputs": [],
+    "scientific": {"status": "not_checked", "findings": ["待核对完整原文"]},
+    "visual": {"status": "not_checked", "findings": ["无渲染文件"]},
+    "publication": {"status": "not_checked", "findings": ["目标刊及导出规格待定"]},
+    "unresolved_issues": ["原论文说明与晶体学参数待确认"],
+    "hard_failures": [],
+    "human_review": "pending",
+    "decision": "pending"
+  }
+}
