@@ -1,0 +1,4 @@
+interface:
+  display_name: 钢铁材料机理插图
+  short_description: 按证据设计与审校材料机理图，支持从截图重建单图可编辑 PPTX
+  default_prompt: Use $steel-scientific-schematics to design a scientifically bounded materials mechanism illustration for the current project.

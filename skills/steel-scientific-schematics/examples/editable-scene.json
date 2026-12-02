@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "title": "Synthetic workflow, no scientific claim",
+  "scale": "schematic_not_to_scale",
+  "notice": "Synthetic workflow example; arrows indicate workflow only.",
+  "canvas": {"width_mm": 180, "height_mm": 75},
+  "font_family": "Microsoft YaHei",
+  "groups": ["workflow"],
+  "objects": [
+    {"id":"aging","kind":"rect","x":8,"y":23,"width":45,"height":25,"fill":"#E3EFF6","role":"workflow stage","evidence":"concept","group":"workflow"},
+    {"id":"aging_label","kind":"text","x":9,"y":28,"width":43,"height":15,"label":"时效 / Aging","font_pt":11,"fill":"#16334A","role":"label","evidence":"concept","group":"workflow"},
+    {"id":"measure","kind":"rect","x":68,"y":23,"width":45,"height":25,"fill":"#F7EDCF","role":"workflow stage","evidence":"concept","group":"workflow"},
+    {"id":"measure_label","kind":"text","x":69,"y":28,"width":43,"height":15,"label":"TDS + SSRT","font_pt":11,"fill":"#16334A","role":"label","evidence":"concept","group":"workflow"},
+    {"id":"check","kind":"rect","x":128,"y":23,"width":45,"height":25,"fill":"#E5F0E5","role":"workflow stage","evidence":"concept","group":"workflow"},
+    {"id":"check_label","kind":"text","x":129,"y":28,"width":43,"height":15,"label":"证据核对","font_pt":11,"fill":"#16334A","role":"label","evidence":"concept","group":"workflow"},
+    {"id":"caption","kind":"text","x":8,"y":57,"width":164,"height":10,"label":"合成流程示例 · 非比例图 · 箭头仅表示工作顺序","font_pt":9,"fill":"#555555","role":"scope notice","evidence":"concept"}
+  ],
+  "connectors": [
+    {"id":"aging_to_measure","from":"aging","to":"measure","evidence":"concept"},
+    {"id":"measure_to_check","from":"measure","to":"check","evidence":"concept"}
+  ]
+}

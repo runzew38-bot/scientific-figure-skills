@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "recipe": "curve-overlay",
+  "synthetic_only": true,
+  "title": "Synthetic tensile / SSRT curves",
+  "notes": [
+    "Entire example is synthetic; these are not measurements or literature results."
+  ],
+  "x": {
+    "label": "Engineering strain",
+    "unit": "%",
+    "definition": "Engineering strain in percent; already analyzed"
+  },
+  "y": {
+    "label": "Engineering stress",
+    "unit": "MPa",
+    "definition": "Engineering stress; no metric extraction"
+  },
+  "series": [
+    {
+      "id": "S1",
+      "label": "Synthetic uncharged",
+      "sample_id": "S1",
+      "source": "Analytic synthetic fixture",
+      "value_origin": "synthetic",
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "y": [
+        0,
+        200,
+        400,
+        600,
+        800,
+        900,
+        950,
+        null,
+        960,
+        940,
+        900
+      ]
+    },
+    {
+      "id": "S1H",
+      "label": "Synthetic charged",
+      "sample_id": "S1H",
+      "source": "Analytic synthetic fixture",
+      "value_origin": "synthetic",
+      "x": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "y": [
+        0,
+        190,
+        380,
+        580,
+        770,
+        865,
+        910,
+        880
+      ]
+    }
+  ]
+}

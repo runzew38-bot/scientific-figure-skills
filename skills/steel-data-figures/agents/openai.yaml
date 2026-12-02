@@ -1,0 +1,4 @@
+interface:
+  display_name: 钢铁数据与论文图
+  short_description: 根据已有可追溯数据制作与审查论文图，核对图注、标尺和导出质量
+  default_prompt: 使用 $steel-data-figures，把已核对的数据制作成论文图，保留单位、样品身份和来源。

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "recipe": "micrograph-panels",
+  "synthetic_only": true,
+  "title": "Synthetic pixel fixtures — not microstructures",
+  "notes": [
+    "Entire example is synthetic; these are not measurements or literature results."
+  ],
+  "panels": [
+    {
+      "id": "S1",
+      "label": "Gradient pixel fixture",
+      "sample_id": "S1",
+      "source": "Analytic synthetic fixture",
+      "value_origin": "synthetic",
+      "view_id": "fixture-a",
+      "image": "synthetic-image-a.png",
+      "pixel_size_um": 0.2,
+      "scale_bar_um": 10,
+      "calibration_source": "Synthetic fixture declares isotropic 0.2 μm per pixel"
+    },
+    {
+      "id": "S2",
+      "label": "Checkerboard pixel fixture",
+      "sample_id": "S2",
+      "source": "Analytic synthetic fixture",
+      "value_origin": "synthetic",
+      "view_id": "fixture-b",
+      "image": "synthetic-image-b.png",
+      "pixel_size_um": 0.2,
+      "scale_bar_um": 10,
+      "calibration_source": "Synthetic fixture declares isotropic 0.2 μm per pixel"
+    }
+  ]
+}

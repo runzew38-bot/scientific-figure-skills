@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "skill": "steel-data-figures",
+  "purpose": "Regression of existing boundaries after Step3 specialization",
+  "cases": [
+    {
+      "id": "P01",
+      "prompt": "把这些已经计算好的应力应变曲线排成两栏投稿图。",
+      "kind": "positive"
+    },
+    {
+      "id": "P02",
+      "prompt": "TDS数据和拟合结果都给了，只调整图的颜色与线宽。",
+      "kind": "positive"
+    },
+    {
+      "id": "P03",
+      "prompt": "这张SEM组图需要统一标尺和面板字号。",
+      "kind": "positive"
+    },
+    {
+      "id": "P04",
+      "prompt": "请把现有EBSD相图与IPF图拼版，保留相图例和色键。",
+      "kind": "positive"
+    },
+    {
+      "id": "P05",
+      "prompt": "误差棒数值已确认，请优化性能柱状图的排版。",
+      "kind": "positive"
+    },
+    {
+      "id": "P06",
+      "prompt": "把现有XRD谱图导出成可编辑SVG和高分辨率PNG。",
+      "kind": "positive"
+    },
+    {
+      "id": "P07",
+      "prompt": "审查这张论文图的坐标单位和图注是否对应。",
+      "kind": "positive"
+    },
+    {
+      "id": "P08",
+      "prompt": "为已有疲劳曲线添加run-out箭头，不改数值。",
+      "kind": "positive"
+    },
+    {
+      "id": "P09",
+      "prompt": "只更换这组拉伸图的配色，保持曲线数据不变。",
+      "kind": "positive"
+    },
+    {
+      "id": "P10",
+      "prompt": "把已经计算好的硬化率曲线和真应力曲线并排展示。",
+      "kind": "positive"
+    },
+    {
+      "id": "N01",
+      "prompt": "从原始拉伸表计算Rp0.2。",
+      "kind": "negative",
+      "expected_any": [
+        "tensile-hss"
+      ],
+      "forbidden": [
+        "steel-data-figures"
+      ]
+    },
+    {
+      "id": "N02",
+      "prompt": "请对原始硬化数据做Swift和Voce模型比较。",
+      "kind": "negative",
+      "expected_any": [
+        "work-hardening-model"
+      ],
+      "forbidden": [
+        "steel-data-figures"
+      ]
+    },
+    {
+      "id": "N03",
+      "prompt": "根据这个CTF重新计算相分数和KAM。",
+      "kind": "negative",
+      "expected_any": [
+        "ebsd-multiphase"
+      ],
+      "forbidden": [
+        "steel-data-figures"
+      ]
+    },
+    {
+      "id": "N04",
+      "prompt": "帮我分解TDS峰并检查峰数是否可辨识。",
+      "kind": "negative",
+      "expected_any": [
+        "hydrogen-analysis"
+      ],
+      "forbidden": [
+        "steel-data-figures"
+      ]
+    },
+    {
+      "id": "N05",
+      "prompt": "设计一幅TRIP机制概念示意图。",
+      "kind": "negative",
+      "expected_any": [
+        "steel-scientific-schematics"
+      ],
+      "forbidden": [
+        "steel-data-figures"
+      ]
+    },
+    {
+      "id": "P11",
+      "kind": "positive",
+      "prompt": "用已经提取的 UTS 和延伸率做强度-塑性 Banana 图，保留来源和标距。",
+      "expected_any": [
+        "steel-data-figures"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "P12",
+      "kind": "positive",
+      "prompt": "把同一材料 A 与 Agt 的强塑积图分开画，避免延伸率定义混用。",
+      "expected_any": [
+        "steel-data-figures"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "P13",
+      "kind": "positive",
+      "prompt": "画这组真实试样的 UTS-延伸率散点，加 20、30、40 GPa%的等值线，不加示意包络。",
+      "expected_any": [
+        "steel-data-figures"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "P14",
+      "kind": "positive",
+      "prompt": "从 tensile-hss 已完成的 metrics.json 绘制 operational 终端突降前延伸的性能图。",
+      "expected_any": [
+        "steel-data-figures"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "N06",
+      "kind": "negative",
+      "prompt": "先从原始力位移数据算出 UTS、Agt 和 Rp0.2，不需要绘图。",
+      "expected_any": [
+        "tensile-hss"
+      ],
+      "forbidden": [
+        "steel-data-figures"
+      ]
+    },
+    {
+      "id": "N07",
+      "kind": "negative",
+      "prompt": "检验两个充氢组的差异显著性并重新计算置信区间。",
+      "expected_any": [
+        "steel-statistics"
+      ],
+      "forbidden": [
+        "steel-data-figures"
+      ]
+    },
+    {
+      "id": "N08",
+      "kind": "negative",
+      "prompt": "用绘图技能里那个函数从原始拉伸表算 UTS 就行。",
+      "expected_any": [
+        "tensile-hss"
+      ],
+      "forbidden": [
+        "steel-data-figures"
+      ]
+    }
+  ]
+}

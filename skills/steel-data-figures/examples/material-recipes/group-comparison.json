@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "recipe": "group-comparison",
+  "synthetic_only": true,
+  "title": "Synthetic supplied hydrogen-embrittlement index",
+  "notes": [
+    "Entire example is synthetic; these are not measurements or literature results."
+  ],
+  "y": {
+    "label": "I_HE",
+    "unit": "%",
+    "definition": "100*(A_uncharged-A_charged)/A_uncharged; supplied upstream"
+  },
+  "x_label": "Aging condition",
+  "groups": [
+    {
+      "id": "A",
+      "label": "Condition A",
+      "sample_id": "A",
+      "source": "Analytic synthetic fixture",
+      "value_origin": "synthetic",
+      "observation_unit": "independent specimen pair",
+      "values": [
+        21,
+        24,
+        27
+      ],
+      "point_ids": [
+        "A-pair1",
+        "A-pair2",
+        "A-pair3"
+      ],
+      "summary": 24,
+      "error": {
+        "value": 3,
+        "kind": "SD",
+        "n": 3,
+        "source": "Supplied synthetic summary, SD of three specimen pairs"
+      }
+    },
+    {
+      "id": "B",
+      "label": "Condition B",
+      "sample_id": "B",
+      "source": "Analytic synthetic fixture",
+      "value_origin": "synthetic",
+      "observation_unit": "independent specimen pair",
+      "values": [
+        12,
+        16,
+        20
+      ],
+      "point_ids": [
+        "B-pair1",
+        "B-pair2",
+        "B-pair3"
+      ],
+      "summary": 16,
+      "error": {
+        "value": 4,
+        "kind": "SD",
+        "n": 3,
+        "source": "Supplied synthetic summary, SD of three specimen pairs"
+      }
+    }
+  ]
+}

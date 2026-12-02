@@ -1,0 +1,10 @@
+{
+  "title": "Strength and elongation with explicit definitions",
+  "synthetic_only": true,
+  "pse_levels_GPa_percent": [10, 20, 30, 40],
+  "records": [
+    {"id":"S1","label":"Synthetic S1","UTS_MPa":1000,"stress_definition":"engineering_UTS","elongation_percent":30,"elongation_definition":"A","gauge_length_mm":25,"gauge_source":"synthetic chosen gauge","source":"analytic fixture","source_anchor":"S1","value_origin":"synthetic","conditions":"synthetic condition 1"},
+    {"id":"S2","label":"Synthetic S2","UTS_MPa":1500,"stress_definition":"engineering_UTS","elongation_percent":20,"elongation_definition":"A","gauge_length_mm":25,"gauge_source":"synthetic chosen gauge","source":"analytic fixture","source_anchor":"S2","value_origin":"synthetic","conditions":"synthetic condition 2"},
+    {"id":"S3","label":"Synthetic S3 Agt","UTS_MPa":1000,"stress_definition":"engineering_UTS","elongation_percent":15,"elongation_definition":"Agt","gauge_length_mm":25,"gauge_source":"synthetic chosen gauge","source":"analytic fixture","source_anchor":"S3","value_origin":"synthetic","conditions":"synthetic condition 3"}
+  ]
+}

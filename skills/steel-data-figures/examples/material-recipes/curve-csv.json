@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "recipe": "curve-overlay",
+  "synthetic_only": true,
+  "title": "Synthetic direct CSV curve",
+  "notes": [
+    "Entire example is synthetic; these are not measurements or literature results."
+  ],
+  "x": {
+    "label": "Engineering strain",
+    "unit": "%",
+    "definition": "Engineering strain in percent"
+  },
+  "y": {
+    "label": "Engineering stress",
+    "unit": "MPa",
+    "definition": "Engineering stress"
+  },
+  "series": [
+    {
+      "id": "S1",
+      "label": "Synthetic S1",
+      "sample_id": "S1",
+      "source": "Analytic synthetic fixture",
+      "value_origin": "synthetic",
+      "x_column": "strain_percent",
+      "y_column": "stress_MPa",
+      "where": {
+        "sample": "S1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="30mm" viewBox="0 0 1600 300" font-family="Arial, Helvetica, sans-serif" fill="none" stroke-linejoin="round">
+  <title>Separate openings and their coalescence</title>
+  <desc>Original hypothetical geometry for teaching contour drawing. Schematic, not to scale. No material assignment.</desc>
+  <rect x="0" y="0" width="1600" height="300" fill="white"/>
+  <g transform="translate(11 0)" id="separate">
+    <path fill="#dce5e9" d="M328 171 C363 113 402 86 457 79 C499 74 531 81 557 91 Q611 114 661 153 C561 224 406 215 328 171Z"/>
+    <path stroke="#556d7a" stroke-width="2.7" d="M328 171 C406 215 561 224 661 153 M557 91 Q611 114 661 153 M661 153 L744 149 M218 178 L314 172"/>
+    <g fill="#fffdf9" stroke="#a73e2c" stroke-width="3.8">
+      <path d="M31 151 C93 155 181 165 218 178 Q147 189 31 211"/>
+      <path d="M314 172 C379 39 491 23 557 91 C531 81 499 74 457 79 C402 86 363 113 328 171 Z"/>
+    </g>
+    <g fill="#233949">
+      <text x="24" y="54" font-size="40" font-weight="bold">a</text>
+      <text x="210" y="268" text-anchor="middle" font-size="29">Intact segment</text>
+      <path d="M224 230 L263 176" stroke="#344e60" stroke-width="1.7"/>
+    </g>
+  </g>
+  <g transform="translate(821 0)" id="joined">
+    <path fill="#dce5e9" d="M328 171 C363 113 402 86 457 79 C499 74 531 81 557 91 Q611 114 661 153 C561 224 406 215 328 171Z"/>
+    <path stroke="#556d7a" stroke-width="2.7" d="M328 171 C406 215 561 224 661 153 M557 91 Q611 114 661 153 M661 153 L744 149"/>
+    <g fill="#fffdf9" stroke="#a73e2c" stroke-width="3.8">
+      <path d="M31 146 Q160 145 302 150 C379 39 491 23 557 91 C531 81 499 74 457 79 C402 86 363 113 328 171 Q189 189 31 218"/>
+    </g>
+    <g fill="#233949">
+      <text x="24" y="54" font-size="40" font-weight="bold">b</text>
+      <text x="210" y="268" text-anchor="middle" font-size="29">Continuous opening</text>
+      <path d="M224 230 L263 167" stroke="#344e60" stroke-width="1.7"/>
+    </g>
+  </g>
+</svg>

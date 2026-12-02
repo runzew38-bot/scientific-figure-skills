@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/Yuan1z0825/nature-skills",
+  "commit": "c6ae86c742705fd968b13c79db1a8518a84089d4",
+  "license": "Apache-2.0",
+  "official_publisher_tool": false,
+  "files": [
+    {
+      "source": "skills/nature-figure/scripts/audit_pdf_text.py",
+      "destination": "scripts/nature_qa/audit_pdf_text.py",
+      "upstream_sha256": "96f358b109f8d43c8d38c73db79cbb18049c35fd46738f8438b3bbdc83f4896b",
+      "integrated_sha256": "536c316a1af71731aeb0690563b20706fc9e4012985d128ab6bbffc4f476ba8a",
+      "changes": "Provenance comment, standalone documentation/display titles only; detection logic unchanged."
+    },
+    {
+      "source": "skills/nature-figure/scripts/audit_panel_alignment.py",
+      "destination": "scripts/nature_qa/audit_panel_alignment.py",
+      "upstream_sha256": "3fd6426506e7a72326899b90cdce0fb4e3b80ba51b75d61a7fe25266578eed13",
+      "integrated_sha256": "914bcc0d3dc8af7802a14d15ef37323603a1d9ec7d113ba1fd15188e08496a71",
+      "changes": "Provenance comment, standalone documentation/display titles only; detection logic unchanged."
+    },
+    {
+      "source": "skills/nature-figure/scripts/audit_figure_collisions.py",
+      "destination": "scripts/nature_qa/audit_figure_collisions.py",
+      "upstream_sha256": "594f93a73fe6a69b66947bcb8e816a0236bdc1ff7ec2a20217b7a4009a1daff3",
+      "integrated_sha256": "df28894024a7f0edd493508f0f79882e2c7a09267c4fadce413a2d58f28d1a6a",
+      "changes": "Provenance and standalone documentation/titles; minimal exact-text trace selection prevents a nearby tick label absorbing a title. The geometric thresholds and scientific data are unchanged. Regression evidence: tests/figure/pilot/defects.after-fix.collision.json and semantic-verification.json."
+    },
+    {
+      "source": "skills/nature-figure/requirements.txt",
+      "destination": "scripts/nature_qa/requirements.txt",
+      "upstream_sha256": "e69abfe05750b1490b8ea65f377ec85cbcd33ffb75607bbb05a67904859fa16d",
+      "integrated_sha256": "e69abfe05750b1490b8ea65f377ec85cbcd33ffb75607bbb05a67904859fa16d",
+      "changes": "Verbatim copy."
+    },
+    {
+      "source": "LICENSE",
+      "destination": "licenses/Nature-Skills-Apache-2.0.txt",
+      "upstream_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "integrated_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "changes": "Verbatim copy."
+    }
+  ],
+  "adapted_reference_sources": [
+    {
+      "source": "skills/nature-figure/references/qa-contract.md",
+      "upstream_sha256": "4f31375cdb614d74eddb8aa7691c0bdfc8a8f20defcca27ce4a36192308748a8",
+      "destination": "references/nature-figure-qa.md",
+      "changes": "Selected operational constraints rewritten for optional steel data-figure QA; no universal journal policy or full workflow imported.",
+      "integrated_sha256": "82ab05d86bc78e7d6fecda149cbb615af585f6782547c8446e80e86db41d05e0"
+    }
+  ],
+  "selected_upstream_set_sha256": "c99b9dd12a388eb56baa3d99ffe7e2b8967cea85b43bd81a075a1a97b5da0c35",
+  "selected_set_hash_format": "Sorted repository-relative path, TAB, file SHA-256, LF, UTF-8; 5 copied sources plus adapted qa-contract source."
+}
