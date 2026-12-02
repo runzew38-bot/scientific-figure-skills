@@ -1,7 +1,7 @@
 {
   "mechanism": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "question": "氢参与的沿晶裂纹如何继续推进？",
     "claim": {
       "text": "候选序列由 H 富集，经界面脱粘、位错发射与钝化、前方重新成核，发展为裂纹连接、新裂尖形成和 H 重新分布。",
@@ -11,79 +11,128 @@
       "brief": {
         "type": "user_brief",
         "locator": "Milestone 1 / benchmark-hydrogen-cracking",
-        "access": "reviewed"
+        "access": "reviewed",
+        "metadata": {
+          "title": "Scientific Figure Designer 2.0 项目任务说明",
+          "authors": [],
+          "year": null,
+          "identifier": null,
+          "location": {"section": "M1 §六 / M1.1 §六 / 案例 B"}
+        }
       }
     },
     "objects": {
-      "gb": {"label": "晶界", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "kappa": {"label": "κ 碳化物", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "interface": {"label": "相关界面", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "h": {"label": "氢", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "crack": {"label": "主裂纹", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "dislocations": {"label": "发射的位错", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "ahead": {"label": "前方裂纹", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "new_tip": {"label": "新裂尖", "evidence": {"status": "reported", "source_ids": ["brief"]}}
+      "gb": {
+        "label": "晶界",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "interface"
+      },
+      "kappa": {
+        "label": "κ 碳化物",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "phase"
+      },
+      "interface": {
+        "label": "相关界面",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "interface"
+      },
+      "h": {
+        "label": "氢",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "species"
+      },
+      "crack": {
+        "label": "主裂纹",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "defect"
+      },
+      "dislocations": {
+        "label": "发射的位错",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "defect"
+      },
+      "ahead": {
+        "label": "前方裂纹",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "defect"
+      },
+      "new_tip": {
+        "label": "新裂尖",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "region"
+      }
     },
     "relations": {
       "site": {
         "subject": "kappa",
         "predicate": "at",
         "object": "gb",
-        "evidence": {"status": "reported", "source_ids": ["brief"]}
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "relation_type": "spatial"
       },
       "interface_site": {
         "subject": "interface",
         "predicate": "associated_with",
         "object": "kappa",
-        "evidence": {"status": "reported", "source_ids": ["brief"]}
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "relation_type": "association"
       },
       "enrichment": {
         "subject": "h",
         "predicate": "enriches_at",
         "object": "interface",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "spatial"
       },
       "decohesion": {
         "subject": "interface",
         "predicate": "decoheres_during_growth_of",
         "object": "crack",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "temporal"
       },
       "emission": {
         "subject": "dislocations",
         "predicate": "emitted_during_growth_of",
         "object": "crack",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "temporal"
       },
       "blunting": {
         "subject": "crack",
         "predicate": "blunts_near",
         "object": "interface",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "spatial"
       },
       "renucleation": {
         "subject": "ahead",
         "predicate": "nucleates_ahead_of",
         "object": "crack",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "spatial"
       },
       "connection": {
         "subject": "crack",
         "predicate": "joins",
         "object": "ahead",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "merge"
       },
       "tip": {
         "subject": "crack",
         "predicate": "forms",
         "object": "new_tip",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "association"
       },
       "redistribution": {
         "subject": "h",
         "predicate": "redistributes_during_growth_of",
         "object": "crack",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "migration"
       }
     },
     "constraints": {
@@ -124,18 +173,27 @@
         "evidence": {"status": "unknown", "source_ids": []}
       }
     },
-    "forbidden_additions": ["精确滑移角或晶向", "未经标定的长度、间距或浓度", "原子占位与排列", "将候选因果表述为实测结论"]
+    "forbidden_additions": ["精确滑移角或晶向", "未经标定的长度、间距或浓度", "原子占位与排列", "将候选因果表述为实测结论"],
+    "context": {
+      "material": {"value": null, "evidence": {"status": "unknown", "source_ids": []}},
+      "experimental_conditions": {
+        "hydrogen_exposure": {"value": null, "evidence": {"status": "unknown", "source_ids": []}},
+        "loading": {"value": null, "evidence": {"status": "unknown", "source_ids": []}}
+      }
+    }
   },
   "visual": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "style_references": [],
     "archetype": "同一晶界的连续演化",
     "reading_direction": "left_to_right",
     "focus": {"relation_ids": ["renucleation", "connection"], "message": "读出分离、连接与新裂尖"},
     "hierarchy": {
       "primary": ["crack", "ahead", "new_tip"],
-      "secondary": ["gb", "kappa", "interface", "h", "dislocations"]
+      "secondary": ["gb", "kappa", "interface", "h", "dislocations"],
+      "primary_line": "strong",
+      "secondary_line": "fine"
     },
     "colors": {"ink": "#18212C", "accent": "#A83826", "context": "#486B83"},
     "lines": {"strong": {"width_pt": 1.5, "pattern": "solid"}, "fine": {"width_pt": 0.8, "pattern": "solid"}},
@@ -143,11 +201,27 @@
     "material_treatment": "平面轮廓，无原子或显微纹理",
     "typography": {"family": "Arial", "size_pt": 8},
     "whitespace": {"margin_mm": 4, "gutter_mm": 5},
-    "ai_assets": {"allowed": [], "prohibited": ["scientific_content", "原论文图像作为生成输入"]}
+    "ai_assets": {
+      "allowed": [],
+      "prohibited": ["scientific_content", "原论文图像作为生成输入"],
+      "concept_exploration": "disabled"
+    },
+    "rubric_version": "sfd-visual-1",
+    "composition": {
+      "panel_aspect_ratio": 1.416667,
+      "rows": 1,
+      "columns": 4,
+      "placement": {
+        "a": {"row": 1, "column": 1},
+        "b": {"row": 1, "column": 2},
+        "c": {"row": 1, "column": 3},
+        "d": {"row": 1, "column": 4}
+      }
+    }
   },
   "scene": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "scene_id": "base",
     "canvas": {"width_mm": 85, "height_mm": 60},
     "coordinates": {"units": "layout_mm", "origin": "top_left", "x_positive": "right", "y_positive": "down"},
@@ -157,53 +231,77 @@
         "id": "gb",
         "scientific_ids": ["gb"],
         "layer": "context",
-        "geometry": {"component": "symbol", "parameters": {"state": "reference"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "reference"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       },
       {
         "id": "kappa",
         "scientific_ids": ["kappa"],
         "layer": "context",
-        "geometry": {"component": "symbol", "parameters": {"state": "reference"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "reference"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       },
       {
         "id": "interface",
         "scientific_ids": ["interface"],
         "layer": "context",
-        "geometry": {"component": "symbol", "parameters": {"state": "reference"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "reference"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       },
       {
         "id": "h",
         "scientific_ids": ["h"],
         "layer": "context",
-        "geometry": {"component": "symbol", "parameters": {"state": "enriched"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "enriched"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       }
     ]
   },
   "panels": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "mother_scene": "base",
     "invariants": [
-      {"object_id": "gb", "fields": ["geometry", "transform", "anchors"], "reason": "保持同一结构参照以比较状态"},
+      {
+        "object_id": "gb",
+        "fields": ["geometry", "transform", "anchors", "scientific_ids", "style", "layer"],
+        "reason": "保持同一结构参照以比较状态"
+      },
       {
         "object_id": "kappa",
-        "fields": ["geometry", "transform", "anchors"],
+        "fields": ["geometry", "transform", "anchors", "scientific_ids", "style", "layer"],
         "reason": "保持同一结构参照以比较状态"
       }
     ],
@@ -227,21 +325,31 @@
             "id": "crack",
             "scientific_ids": ["crack"],
             "layer": "focus",
-            "geometry": {"component": "symbol", "parameters": {"state": "blunted"}},
-            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "geometry": {
+              "component": "symbol",
+              "parameters": {"state": "blunted"},
+              "component_version": "symbol-1"
+            },
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
             "style": {"fill": null, "stroke": "accent", "line": "strong"},
             "anchors": {"origin": [0, 0]},
-            "editable": ["geometry", "style"]
+            "editable": ["geometry", "style"],
+            "node_type": "component"
           },
           {
             "id": "dislocations",
             "scientific_ids": ["dislocations"],
             "layer": "context",
-            "geometry": {"component": "symbol", "parameters": {"state": "emission"}},
-            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "geometry": {
+              "component": "symbol",
+              "parameters": {"state": "emission"},
+              "component_version": "symbol-1"
+            },
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
             "style": {"fill": null, "stroke": "context", "line": "fine"},
             "anchors": {"origin": [0, 0]},
-            "editable": ["geometry", "style"]
+            "editable": ["geometry", "style"],
+            "node_type": "component"
           }
         ],
         "remove": [],
@@ -250,11 +358,16 @@
             "id": "interface",
             "scientific_ids": ["interface"],
             "layer": "context",
-            "geometry": {"component": "symbol", "parameters": {"state": "decohered"}},
-            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "geometry": {
+              "component": "symbol",
+              "parameters": {"state": "decohered"},
+              "component_version": "symbol-1"
+            },
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
             "style": {"fill": null, "stroke": "context", "line": "fine"},
             "anchors": {"origin": [0, 0]},
-            "editable": ["geometry", "style"]
+            "editable": ["geometry", "style"],
+            "node_type": "component"
           }
         ]
       },
@@ -268,11 +381,16 @@
             "id": "ahead",
             "scientific_ids": ["ahead"],
             "layer": "focus",
-            "geometry": {"component": "symbol", "parameters": {"state": "separate"}},
-            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "geometry": {
+              "component": "symbol",
+              "parameters": {"state": "separate"},
+              "component_version": "symbol-1"
+            },
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
             "style": {"fill": null, "stroke": "accent", "line": "strong"},
             "anchors": {"origin": [0, 0]},
-            "editable": ["geometry", "style"]
+            "editable": ["geometry", "style"],
+            "node_type": "component"
           }
         ],
         "remove": [],
@@ -291,11 +409,16 @@
             "id": "new_tip",
             "scientific_ids": ["new_tip"],
             "layer": "focus",
-            "geometry": {"component": "symbol", "parameters": {"state": "new_tip"}},
-            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "geometry": {
+              "component": "symbol",
+              "parameters": {"state": "new_tip"},
+              "component_version": "symbol-1"
+            },
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
             "style": {"fill": null, "stroke": "accent", "line": "strong"},
             "anchors": {"origin": [0, 0]},
-            "editable": ["geometry", "style"]
+            "editable": ["geometry", "style"],
+            "node_type": "component"
           }
         ],
         "remove": ["ahead"],
@@ -304,21 +427,39 @@
             "id": "crack",
             "scientific_ids": ["crack"],
             "layer": "focus",
-            "geometry": {"component": "symbol", "parameters": {"state": "connected"}},
-            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "geometry": {
+              "component": "symbol",
+              "parameters": {"state": "connected"},
+              "component_version": "symbol-1"
+            },
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
             "style": {"fill": null, "stroke": "accent", "line": "strong"},
             "anchors": {"origin": [0, 0]},
-            "editable": ["geometry", "style"]
+            "editable": ["geometry", "style"],
+            "node_type": "component"
           },
           {
             "id": "h",
             "scientific_ids": ["h"],
             "layer": "context",
-            "geometry": {"component": "symbol", "parameters": {"state": "redistributed"}},
-            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+            "geometry": {
+              "component": "symbol",
+              "parameters": {"state": "redistributed"},
+              "component_version": "symbol-1"
+            },
+            "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
             "style": {"fill": null, "stroke": "context", "line": "fine"},
             "anchors": {"origin": [0, 0]},
-            "editable": ["geometry", "style"]
+            "editable": ["geometry", "style"],
+            "node_type": "component"
+          }
+        ],
+        "evolution": [
+          {
+            "type": "merge",
+            "from": ["crack", "ahead"],
+            "into": ["crack"],
+            "relation_ids": ["connection"]
           }
         ]
       }
@@ -326,15 +467,21 @@
   },
   "qa": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "checked_revision": null,
     "outputs": [],
-    "scientific": {"status": "not_checked", "findings": ["待核对完整原文"]},
-    "visual": {"status": "not_checked", "findings": ["无渲染文件"]},
-    "publication": {"status": "not_checked", "findings": ["目标刊及导出规格待定"]},
+    "scientific": {"status": "not_checked", "findings": ["待核对完整原文"], "reviewed_by": null},
+    "visual": {
+      "status": "not_checked",
+      "findings": ["无渲染文件"],
+      "reviewed_by": null,
+      "rubric_version": "sfd-visual-1"
+    },
+    "publication": {"status": "not_checked", "findings": ["目标刊及导出规格待定"], "reviewed_by": null},
     "unresolved_issues": ["原论文说明与晶体学参数待确认"],
     "hard_failures": [],
     "human_review": "pending",
-    "decision": "pending"
+    "decision": "pending",
+    "human_signoff": null
   }
 }

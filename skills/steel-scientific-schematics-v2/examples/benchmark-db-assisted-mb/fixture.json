@@ -1,7 +1,7 @@
 {
   "mechanism": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "question": "DB 如何参与 MB 形核？",
     "claim": {
       "text": "给定机制提出 DB 辅助 MB 形核，并涉及氢诱导应变局部化。",
@@ -11,37 +11,79 @@
       "brief": {
         "type": "user_brief",
         "locator": "Milestone 1 / benchmark-db-assisted-mb",
-        "access": "reviewed"
+        "access": "reviewed",
+        "metadata": {
+          "title": "Scientific Figure Designer 2.0 项目任务说明",
+          "authors": [],
+          "year": null,
+          "identifier": null,
+          "location": {"section": "M1 §六 / M1.1 §六 / 案例 A"}
+        }
       }
     },
     "objects": {
-      "db": {"label": "DB", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "dc": {"label": "DC", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "ddws": {"label": "DDWs", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "mb": {"label": "MB", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "primary": {"label": "主滑移系", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "secondary": {"label": "次滑移系", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "h": {"label": "氢", "evidence": {"status": "reported", "source_ids": ["brief"]}},
-      "localization": {"label": "应变局部化", "evidence": {"status": "reported", "source_ids": ["brief"]}}
+      "db": {
+        "label": "DB",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "structure"
+      },
+      "dc": {
+        "label": "DC",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "unknown"
+      },
+      "ddws": {
+        "label": "DDWs",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "structure"
+      },
+      "mb": {
+        "label": "MB",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "structure"
+      },
+      "primary": {
+        "label": "主滑移系",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "slip_system"
+      },
+      "secondary": {
+        "label": "次滑移系",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "slip_system"
+      },
+      "h": {
+        "label": "氢",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "species"
+      },
+      "localization": {
+        "label": "应变局部化",
+        "evidence": {"status": "reported", "source_ids": ["brief"]},
+        "object_type": "process"
+      }
     },
     "relations": {
       "nucleation": {
         "subject": "db",
         "predicate": "assists_nucleation_of",
         "object": "mb",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "causal"
       },
       "localization": {
         "subject": "h",
         "predicate": "induces",
         "object": "localization",
-        "evidence": {"status": "proposed", "source_ids": ["brief"]}
+        "evidence": {"status": "proposed", "source_ids": ["brief"]},
+        "relation_type": "causal"
       },
       "slip": {
         "subject": "primary",
         "predicate": "interacts_with",
         "object": "secondary",
-        "evidence": {"status": "requires_confirmation", "source_ids": ["brief"]}
+        "evidence": {"status": "requires_confirmation", "source_ids": ["brief"]},
+        "relation_type": "interaction"
       }
     },
     "constraints": {
@@ -88,18 +130,27 @@
       "原子占位与排列",
       "将候选因果表述为实测结论",
       "自行展开 DB、DC、DDWs、MB 或指定 DC 与 DDWs 的连接方式"
-    ]
+    ],
+    "context": {
+      "material": {"value": null, "evidence": {"status": "unknown", "source_ids": []}},
+      "experimental_conditions": {
+        "hydrogen_exposure": {"value": null, "evidence": {"status": "unknown", "source_ids": []}},
+        "loading": {"value": null, "evidence": {"status": "unknown", "source_ids": []}}
+      }
+    }
   },
   "visual": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "style_references": [],
     "archetype": "局部形核",
     "reading_direction": "single_focus",
     "focus": {"relation_ids": ["nucleation"], "message": "优先辨识 DB 与 MB 形核的关系"},
     "hierarchy": {
       "primary": ["db", "mb"],
-      "secondary": ["dc", "ddws", "primary", "secondary", "localization", "h"]
+      "secondary": ["dc", "ddws", "primary", "secondary", "localization", "h"],
+      "primary_line": "strong",
+      "secondary_line": "fine"
     },
     "colors": {"ink": "#18212C", "accent": "#A83826", "context": "#486B83"},
     "lines": {"strong": {"width_pt": 1.5, "pattern": "solid"}, "fine": {"width_pt": 0.8, "pattern": "solid"}},
@@ -107,11 +158,22 @@
     "material_treatment": "平面轮廓，无原子或显微纹理",
     "typography": {"family": "Arial", "size_pt": 8},
     "whitespace": {"margin_mm": 4, "gutter_mm": 5},
-    "ai_assets": {"allowed": [], "prohibited": ["scientific_content", "原论文图像作为生成输入"]}
+    "ai_assets": {
+      "allowed": [],
+      "prohibited": ["scientific_content", "原论文图像作为生成输入"],
+      "concept_exploration": "disabled"
+    },
+    "rubric_version": "sfd-visual-1",
+    "composition": {
+      "panel_aspect_ratio": 1.416667,
+      "rows": 1,
+      "columns": 1,
+      "placement": {"a": {"row": 1, "column": 1}}
+    }
   },
   "scene": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "scene_id": "base",
     "canvas": {"width_mm": 85, "height_mm": 60},
     "coordinates": {"units": "layout_mm", "origin": "top_left", "x_positive": "right", "y_positive": "down"},
@@ -121,77 +183,155 @@
         "id": "db",
         "scientific_ids": ["db"],
         "layer": "focus",
-        "geometry": {"component": "symbol", "parameters": {"state": "reference"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "reference"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "ink", "line": "strong"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       },
       {
         "id": "mb",
         "scientific_ids": ["mb"],
         "layer": "focus",
-        "geometry": {"component": "symbol", "parameters": {"state": "nucleation"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "nucleation"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "accent", "line": "strong"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       },
       {
         "id": "dc",
         "scientific_ids": ["dc"],
         "layer": "context",
-        "geometry": {"component": "symbol", "parameters": {"state": "unplaced"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "unplaced"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       },
       {
         "id": "ddws",
         "scientific_ids": ["ddws"],
         "layer": "context",
-        "geometry": {"component": "symbol", "parameters": {"state": "unplaced"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "unplaced"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       },
       {
         "id": "primary",
         "scientific_ids": ["primary"],
         "layer": "context",
-        "geometry": {"component": "symbol", "parameters": {"state": "primary_slip"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "primary_slip"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       },
       {
         "id": "secondary",
         "scientific_ids": ["secondary"],
         "layer": "context",
-        "geometry": {"component": "symbol", "parameters": {"state": "secondary_slip"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "secondary_slip"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
       },
       {
         "id": "localization",
-        "scientific_ids": ["h", "localization"],
+        "scientific_ids": ["localization"],
         "layer": "context",
-        "geometry": {"component": "symbol", "parameters": {"state": "localized_strain"}},
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1]},
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "localized_strain"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
-        "editable": ["geometry", "style"]
+        "editable": ["geometry", "style"],
+        "node_type": "component"
+      },
+      {
+        "id": "h",
+        "scientific_ids": ["h"],
+        "layer": "context",
+        "geometry": {
+          "component": "symbol",
+          "parameters": {"state": "unplaced"},
+          "component_version": "symbol-1"
+        },
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
+        "style": {"fill": null, "stroke": "context", "line": "fine"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["geometry", "style"],
+        "node_type": "component"
+      },
+      {
+        "id": "label_mb",
+        "scientific_ids": ["mb"],
+        "layer": "focus",
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
+        "style": {"fill": "ink", "stroke": null, "line": null},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["text", "transform", "style"],
+        "node_type": "text",
+        "text": {"content": "MB", "font_family": "Arial", "size_pt": 8, "align": "start"}
+      },
+      {
+        "id": "assist",
+        "scientific_ids": ["db", "mb"],
+        "layer": "focus",
+        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
+        "style": {"fill": null, "stroke": "accent", "line": "strong"},
+        "anchors": {"origin": [0, 0]},
+        "editable": ["connector", "style"],
+        "node_type": "connector",
+        "connector": {
+          "relation_id": "nucleation",
+          "start": {"node_id": "db", "anchor": "origin"},
+          "end": {"node_id": "mb", "anchor": "origin"},
+          "arrow": "open",
+          "line_semantics": "causal"
+        }
       }
     ]
   },
   "panels": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "mother_scene": "base",
     "invariants": [],
     "panels": [
@@ -199,7 +339,18 @@
         "id": "a",
         "parent": null,
         "event": {"relation_ids": ["nucleation", "localization"], "reason": "单幅描述，未给出时间序列"},
-        "inherit": ["db", "mb", "dc", "ddws", "primary", "secondary", "localization"],
+        "inherit": [
+          "db",
+          "mb",
+          "dc",
+          "ddws",
+          "primary",
+          "secondary",
+          "localization",
+          "h",
+          "label_mb",
+          "assist"
+        ],
         "add": [],
         "remove": [],
         "modify": []
@@ -208,15 +359,21 @@
   },
   "qa": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-1",
+    "revision": "fixture-2",
     "checked_revision": null,
     "outputs": [],
-    "scientific": {"status": "not_checked", "findings": ["待核对完整原文"]},
-    "visual": {"status": "not_checked", "findings": ["无渲染文件"]},
-    "publication": {"status": "not_checked", "findings": ["目标刊及导出规格待定"]},
+    "scientific": {"status": "not_checked", "findings": ["待核对完整原文"], "reviewed_by": null},
+    "visual": {
+      "status": "not_checked",
+      "findings": ["无渲染文件"],
+      "reviewed_by": null,
+      "rubric_version": "sfd-visual-1"
+    },
+    "publication": {"status": "not_checked", "findings": ["目标刊及导出规格待定"], "reviewed_by": null},
     "unresolved_issues": ["原论文说明与晶体学参数待确认"],
     "hard_failures": [],
     "human_review": "pending",
-    "decision": "pending"
+    "decision": "pending",
+    "human_signoff": null
   }
 }

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/scientific-figure-designer/2.0-m1/qa-report.schema.json",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1.1/qa-report.schema.json",
   "title": "QAReport",
   "type": "object",
   "additionalProperties": false,
@@ -15,7 +15,8 @@
     "unresolved_issues",
     "hard_failures",
     "human_review",
-    "decision"
+    "decision",
+    "human_signoff"
   ],
   "properties": {
     "figure_id": {"$ref": "mechanism.schema.json#/$defs/id"},
@@ -26,15 +27,54 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["path", "sha256"],
+        "required": [
+          "path",
+          "sha256",
+          "revision",
+          "renderer",
+          "format",
+          "width_mm",
+          "height_mm",
+          "editable_objects"
+        ],
         "properties": {
           "path": {
             "type": "string",
             "pattern": "\\S",
             "description": "Artifact path relative to the output directory, using forward slashes."
           },
-          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64}
-        }
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64},
+          "revision": {"type": "string", "pattern": "\\S"},
+          "renderer": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "version"],
+            "properties": {
+              "name": {"type": "string", "pattern": "\\S"},
+              "version": {"type": "string", "pattern": "\\S"}
+            }
+          },
+          "format": {"enum": ["svg", "pdf", "png", "tiff", "pptx", "eps", "jpeg"]},
+          "width_mm": {"type": "number", "exclusiveMinimum": 0},
+          "height_mm": {"type": "number", "exclusiveMinimum": 0},
+          "editable_objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["panel_id", "node_id", "fields"],
+              "properties": {
+                "panel_id": {"$ref": "mechanism.schema.json#/$defs/id"},
+                "node_id": {"$ref": "mechanism.schema.json#/$defs/id"},
+                "fields": {"$ref": "scene.schema.json#/$defs/node/properties/editable", "minItems": 1}
+              }
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "if": {"properties": {"format": {"enum": ["png", "tiff", "jpeg"]}}},
+        "then": {"properties": {"editable_objects": {"maxItems": 0}}}
       },
       "uniqueItems": true
     },
@@ -42,25 +82,31 @@
     "visual": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "findings"],
+      "required": ["status", "findings", "reviewed_by", "rubric_version"],
       "properties": {
         "status": {"$ref": "#/$defs/review/properties/status"},
         "findings": {"$ref": "#/$defs/review/properties/findings"},
-        "score": {"type": "number", "minimum": 0, "maximum": 100}
+        "score": {"type": "number", "minimum": 0, "maximum": 100},
+        "reviewed_by": {"anyOf": [{"$ref": "#/$defs/reviewStamp"}, {"type": "null"}]},
+        "rubric_version": {"type": "string", "pattern": "\\S"}
       },
-      "dependentSchemas": {"score": {"properties": {"status": {"not": {"const": "not_checked"}}}}}
+      "dependentSchemas": {"score": {"properties": {"status": {"not": {"const": "not_checked"}}}}},
+      "if": {"properties": {"status": {"const": "not_checked"}}},
+      "then": {"properties": {"reviewed_by": {"type": "null"}}},
+      "else": {"properties": {"reviewed_by": {"$ref": "#/$defs/reviewStamp"}}}
     },
     "publication": {"$ref": "#/$defs/review"},
     "unresolved_issues": {"type": "array", "items": {"type": "string", "pattern": "\\S"}, "uniqueItems": true},
     "hard_failures": {"type": "array", "items": {"type": "string", "pattern": "\\S"}, "uniqueItems": true},
     "human_review": {"enum": ["pending", "approved", "rejected"]},
-    "decision": {"enum": ["pass", "fail", "pending"]}
+    "decision": {"enum": ["pass", "fail", "pending"]},
+    "human_signoff": {"anyOf": [{"$ref": "#/$defs/reviewStamp"}, {"type": "null"}]}
   },
   "$defs": {
     "review": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "findings"],
+      "required": ["status", "findings", "reviewed_by"],
       "properties": {
         "status": {"enum": ["pass", "fail", "not_checked", "requires_confirmation"]},
         "findings": {
@@ -68,7 +114,20 @@
           "items": {"type": "string", "pattern": "\\S"},
           "minItems": 1,
           "uniqueItems": true
-        }
+        },
+        "reviewed_by": {"anyOf": [{"$ref": "#/$defs/reviewStamp"}, {"type": "null"}]}
+      },
+      "if": {"properties": {"status": {"const": "not_checked"}}},
+      "then": {"properties": {"reviewed_by": {"type": "null"}}},
+      "else": {"properties": {"reviewed_by": {"$ref": "#/$defs/reviewStamp"}}}
+    },
+    "reviewStamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_type", "reviewed_at"],
+      "properties": {
+        "reviewer_type": {"enum": ["human", "automated", "ai_assisted"]},
+        "reviewed_at": {"type": "string", "format": "date-time"}
       }
     }
   },
@@ -122,6 +181,15 @@
         },
         "then": {"properties": {"decision": {"const": "pass"}}},
         "else": {"properties": {"decision": {"const": "pending"}}}
+      }
+    },
+    {
+      "if": {"properties": {"human_review": {"const": "pending"}}},
+      "then": {"properties": {"human_signoff": {"type": "null"}}},
+      "else": {
+        "properties": {
+          "human_signoff": {"$ref": "#/$defs/reviewStamp", "properties": {"reviewer_type": {"const": "human"}}}
+        }
       }
     }
   ]

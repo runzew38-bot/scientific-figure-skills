@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/scientific-figure-designer/2.0-m1/panel-state.schema.json",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1.1/panel-state.schema.json",
   "title": "PanelStateSpec",
   "type": "object",
   "additionalProperties": false,
@@ -19,7 +19,19 @@
           "object_id": {"$ref": "mechanism.schema.json#/$defs/id"},
           "fields": {
             "type": "array",
-            "items": {"enum": ["geometry", "transform", "anchors"]},
+            "items": {
+              "enum": [
+                "geometry",
+                "transform",
+                "anchors",
+                "scientific_ids",
+                "style",
+                "layer",
+                "text",
+                "connector",
+                "image"
+              ]
+            },
             "minItems": 1,
             "uniqueItems": true
           },
@@ -63,7 +75,41 @@
         "inherit": {"type": "array", "items": {"$ref": "mechanism.schema.json#/$defs/id"}, "uniqueItems": true},
         "add": {"type": "array", "items": {"$ref": "scene.schema.json#/$defs/node"}, "uniqueItems": true},
         "remove": {"type": "array", "items": {"$ref": "mechanism.schema.json#/$defs/id"}, "uniqueItems": true},
-        "modify": {"type": "array", "items": {"$ref": "scene.schema.json#/$defs/node"}, "uniqueItems": true}
+        "modify": {"type": "array", "items": {"$ref": "scene.schema.json#/$defs/node"}, "uniqueItems": true},
+        "evolution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "from", "into", "relation_ids"],
+            "properties": {
+              "type": {"enum": ["merge", "split"]},
+              "from": {
+                "type": "array",
+                "items": {"$ref": "mechanism.schema.json#/$defs/id"},
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "into": {
+                "type": "array",
+                "items": {"$ref": "mechanism.schema.json#/$defs/id"},
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "relation_ids": {
+                "type": "array",
+                "items": {"$ref": "mechanism.schema.json#/$defs/id"},
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "if": {"properties": {"type": {"const": "merge"}}},
+            "then": {"properties": {"from": {"minItems": 2}, "into": {"maxItems": 1}}},
+            "else": {"properties": {"from": {"maxItems": 1}, "into": {"minItems": 2}}}
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
       }
     }
   }

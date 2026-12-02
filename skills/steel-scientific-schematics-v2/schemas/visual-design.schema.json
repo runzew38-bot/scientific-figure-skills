@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/scientific-figure-designer/2.0-m1/visual-design.schema.json",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1.1/visual-design.schema.json",
   "title": "VisualSpec",
   "type": "object",
   "additionalProperties": false,
@@ -18,7 +18,9 @@
     "material_treatment",
     "typography",
     "whitespace",
-    "ai_assets"
+    "ai_assets",
+    "rubric_version",
+    "composition"
   ],
   "properties": {
     "figure_id": {"$ref": "mechanism.schema.json#/$defs/id"},
@@ -28,13 +30,27 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["locator", "purposes"],
+        "required": ["locator", "purposes", "source", "features"],
         "properties": {
           "locator": {"type": "string", "pattern": "\\S"},
           "purposes": {
             "type": "array",
+            "items": {"$ref": "#/$defs/feature"},
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "source": {"$ref": "mechanism.schema.json#/$defs/metadata"},
+          "features": {
+            "type": "array",
             "items": {
-              "enum": ["composition", "palette", "linework", "typography", "negative_space", "shape"]
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["feature", "observation", "adaptation"],
+              "properties": {
+                "feature": {"$ref": "#/$defs/feature"},
+                "observation": {"type": "string", "pattern": "\\S"},
+                "adaptation": {"type": "string", "pattern": "\\S"}
+              }
             },
             "minItems": 1,
             "uniqueItems": true
@@ -62,7 +78,7 @@
     "hierarchy": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["primary", "secondary"],
+      "required": ["primary", "secondary", "primary_line", "secondary_line"],
       "properties": {
         "primary": {
           "type": "array",
@@ -70,7 +86,9 @@
           "minItems": 1,
           "uniqueItems": true
         },
-        "secondary": {"type": "array", "items": {"$ref": "mechanism.schema.json#/$defs/id"}, "uniqueItems": true}
+        "secondary": {"type": "array", "items": {"$ref": "mechanism.schema.json#/$defs/id"}, "uniqueItems": true},
+        "primary_line": {"$ref": "mechanism.schema.json#/$defs/id"},
+        "secondary_line": {"$ref": "mechanism.schema.json#/$defs/id"}
       }
     },
     "colors": {
@@ -113,12 +131,13 @@
     "ai_assets": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["allowed", "prohibited"],
+      "required": ["allowed", "prohibited", "concept_exploration"],
       "properties": {
         "allowed": {
           "type": "array",
           "items": {"enum": ["decorative_texture", "non_scientific_background"]},
-          "uniqueItems": true
+          "uniqueItems": true,
+          "description": "Allowlist for AI materials in actual outputs, independent of layout exploration."
         },
         "prohibited": {
           "type": "array",
@@ -126,8 +145,34 @@
           "minItems": 1,
           "uniqueItems": true,
           "contains": {"const": "scientific_content"}
+        },
+        "concept_exploration": {"enum": ["disabled", "layout_only"]}
+      }
+    },
+    "rubric_version": {"type": "string", "pattern": "\\S"},
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["panel_aspect_ratio", "rows", "columns", "placement"],
+      "properties": {
+        "panel_aspect_ratio": {"type": "number", "exclusiveMinimum": 0},
+        "rows": {"type": "integer", "minimum": 1},
+        "columns": {"type": "integer", "minimum": 1},
+        "placement": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "mechanism.schema.json#/$defs/id"},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["row", "column"],
+            "properties": {"row": {"type": "integer", "minimum": 1}, "column": {"type": "integer", "minimum": 1}}
+          }
         }
       }
     }
+  },
+  "$defs": {
+    "feature": {"enum": ["composition", "palette", "linework", "typography", "negative_space", "shape"]}
   }
 }

@@ -1,58 +1,58 @@
-"""M1 contracts. Resolve schema IDs from the local registry only."""
+"""M1.1 contracts. Resolve schema IDs from the local registry only."""
 import json
 import re
+import sys
 import unittest
 from copy import deepcopy
 from pathlib import Path
 
 try:
     from jsonschema import Draft202012Validator
-    from referencing import Registry, Resource
+    import referencing  # Check availability before enabling the full test suite.
 except ModuleNotFoundError as error:
     if error.name not in {"jsonschema", "referencing"}:
         raise
     Draft202012Validator = None
 
 
-ROOT = Path(__file__).resolve().parents[1]
-DRAFT = "https://json-schema.org/draft/2020-12/schema"
-RECORDS = {
-    "mechanism": ("mechanism", "MechanismSpec"),
-    "visual": ("visual-design", "VisualSpec"),
-    "scene": ("scene", "SceneSpec"),
-    "panels": ("panel-state", "PanelStateSpec"),
-    "qa": ("qa-report", "QAReport"),
-}
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from validate_bundle import DRAFT, RECORDS, ROOT, SCHEMAS, read_json, unique_keys, validators, validate_bundle
+
 CASES = ("benchmark-db-assisted-mb", "benchmark-hydrogen-cracking")
 FULL = unittest.skipUnless(Draft202012Validator, "Full validation requires jsonschema and referencing")
-
-
-def unique_keys(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"Duplicate JSON key: {key}")
-        result[key] = value
-    return result
-
-
-def invalid_constant(value):
-    raise ValueError(f"Invalid JSON constant: {value}")
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys,
-                      parse_constant=invalid_constant)
 
 
 def fixture(name):
     return read_json(ROOT / "examples" / name / "fixture.json")
 
 
-SCHEMAS = {
-    key: read_json(ROOT / "schemas" / f"{stem}.schema.json")
-    for key, (stem, _) in RECORDS.items()
-}
+def style_reference():
+    return {
+        "locator": "synthetic example",
+        "source": {"title": "Test design", "authors": [], "year": None, "identifier": None,
+                   "location": {"figure": "test", "panel": "a"}},
+        "purposes": ["linework"],
+        "features": [{"feature": "linework", "observation": "Two weights", "adaptation": "Emphasize focus"}],
+    }
+
+
+def passing_report():
+    """Synthetic control only. No actual output, review or user signoff."""
+    report = fixture(CASES[0])["qa"]
+    stamp = {"reviewer_type": "automated", "reviewed_at": "2026-01-01T00:00:00Z"}
+    output = {
+        "path": "synthetic.svg", "sha256": "a" * 64, "format": "svg", "revision": report["revision"],
+        "renderer": {"name": "synthetic", "version": "1"},
+        "width_mm": 85, "height_mm": 60,
+        "editable_objects": [{"panel_id": "a", "node_id": "label_mb", "fields": ["text"]}],
+    }
+    report.update(checked_revision=report["revision"], decision="pass",
+                  human_review="approved", human_signoff=dict(stamp, reviewer_type="human"),
+                  unresolved_issues=[], outputs=[output])
+    for kind in ("scientific", "visual", "publication"):
+        report[kind].update(status="pass", findings=["synthetic control"], reviewed_by=stamp.copy())
+    report["visual"]["score"] = 100
+    return report
 
 
 def references(value):
@@ -106,13 +106,7 @@ class InterfaceTests(unittest.TestCase):
 class SchemaTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.registry = Registry().with_resources(
-            (s["$id"], Resource.from_contents(s)) for s in SCHEMAS.values()
-        )
-        cls.validators = {
-            key: Draft202012Validator(schema, registry=cls.registry)
-            for key, schema in SCHEMAS.items()
-        }
+        cls.registry, cls.validators = validators()
 
     def test_meta_schemas_and_all_references(self):
         for schema in SCHEMAS.values():
@@ -125,9 +119,8 @@ class SchemaTests(unittest.TestCase):
         for case in CASES:
             bundle = fixture(case)
             self.assertEqual(set(bundle), set(RECORDS))
-            for key, validator in self.validators.items():
-                with self.subTest(case=case, key=key):
-                    validator.validate(bundle[key])
+            with self.subTest(case=case):
+                self.assertEqual(validate_bundle(bundle), [])
 
     def test_required_fields_and_closed_records(self):
         for key, record in fixture(CASES[0]).items():
@@ -166,7 +159,7 @@ class SchemaTests(unittest.TestCase):
     def test_visual_scope_and_style_reference(self):
         spec = fixture(CASES[0])["visual"]
         validator = self.validators["visual"]
-        spec["style_references"] = [{"locator": "style-example", "purposes": ["linework"]}]
+        spec["style_references"] = [style_reference()]
         validator.validate(spec)
         spec["style_references"][0]["purposes"] = ["evidence"]
         self.assertFalse(validator.is_valid(spec))
@@ -180,6 +173,7 @@ class SchemaTests(unittest.TestCase):
         node = scene["objects"][0]
         node["geometry"]["svg_path"] = "M0 0 L1 1"
         self.assertFalse(self.validators["scene"].is_valid(scene))
+        node["node_type"] = "path"
         node["geometry"] = {"svg_path": "M0 0 L1 1"}
         self.validators["scene"].validate(scene)
         panels = bundle["panels"]
@@ -193,14 +187,7 @@ class SchemaTests(unittest.TestCase):
             self.assertFalse(self.validators["panels"].is_valid(broken))
 
     def test_final_decision_gates(self):
-        # Synthetic positive control. No review or output is attributed to either fixture.
-        report = fixture(CASES[0])["qa"]
-        report.update(checked_revision=report["revision"], decision="pass",
-                      human_review="approved", unresolved_issues=[],
-                      outputs=[{"path": "synthetic.svg", "sha256": "a" * 64}])
-        for kind in ("scientific", "visual", "publication"):
-            report[kind] = {"status": "pass", "findings": ["synthetic control"]}
-        report["visual"]["score"] = 100
+        report = passing_report()
         validator = self.validators["qa"]
         validator.validate(report)
         self.assertFalse(validator.is_valid(dict(report, decision="pending")))
@@ -211,6 +198,9 @@ class SchemaTests(unittest.TestCase):
                 with self.subTest(kind=kind, status=status):
                     changed = deepcopy(report)
                     changed[kind]["status"] = status
+                    if status == "not_checked":
+                        changed[kind]["reviewed_by"] = None
+                        changed[kind].pop("score", None)
                     self.assertFalse(validator.is_valid(changed))
                     if status == "fail":
                         changed["decision"] = "pending"

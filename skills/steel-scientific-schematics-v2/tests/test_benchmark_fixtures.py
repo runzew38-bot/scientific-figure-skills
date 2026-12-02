@@ -1,101 +1,9 @@
-"""Cross-record checks for M1 fixtures. No rendering or file approval."""
+"""Benchmark invariants and counterexamples for record links and panel states."""
 import unittest
 from copy import deepcopy
 
-from test_schema_contracts import CASES, RECORDS, fixture
-
-
-def require(condition, location):
-    if not condition:
-        raise ValueError(location)
-
-
-def node_map(nodes, location):
-    result = {node["id"]: node for node in nodes}
-    require(len(result) == len(nodes), f"{location}: duplicate node ID")
-    return result
-
-
-def check_links(bundle):
-    model, visual, scene = bundle["mechanism"], bundle["visual"], bundle["scene"]
-    panels, qa = bundle["panels"], bundle["qa"]
-    for key in RECORDS:
-        for field in ("figure_id", "revision"):
-            require(bundle[key][field] == model[field], f"{key}.{field}")
-    require(qa["checked_revision"] in (None, qa["revision"]), "qa.checked_revision")
-    paths = [item["path"] for item in qa["outputs"]]
-    require(len(set(paths)) == len(paths), "qa.outputs: duplicate path")
-    for path in paths:
-        require("\\" not in path and ":" not in path
-                and not {"", ".", ".."}.intersection(path.split("/")), "qa.outputs: relative path")
-
-    objects, relations, sources = model["objects"], model["relations"], model["sources"]
-    claims = [model["claim"], *objects.values(), *relations.values(), *model["constraints"].values()]
-    for item in claims:
-        evidence = item["evidence"]
-        require(set(evidence["source_ids"]) <= sources.keys(), "evidence.source_ids")
-        available = [sources[k] for k in evidence["source_ids"] if sources[k]["access"] != "unavailable"]
-        if evidence["status"] in ("observed", "reported", "inferred"):
-            require(available, "evidence: no accessible source")
-        if evidence["status"] == "observed":
-            require(any(s["type"] in ("measurement", "publication") for s in available),
-                    "evidence: missing observation source")
-    for key, relation in relations.items():
-        require({relation["subject"], relation["object"]} <= objects.keys(), f"relations.{key}")
-    for key, constraint in model["constraints"].items():
-        require(set(constraint["object_ids"]) <= objects.keys(), f"constraints.{key}")
-
-    require(set(visual["focus"]["relation_ids"]) <= relations.keys(), "visual.focus")
-    primary = set(visual["hierarchy"]["primary"])
-    secondary = set(visual["hierarchy"]["secondary"])
-    require(primary.isdisjoint(secondary) and (primary | secondary) <= objects.keys(), "visual.hierarchy")
-    require(not set(visual["ai_assets"]["allowed"]) & set(visual["ai_assets"]["prohibited"]),
-            "visual.ai_assets")
-    require(panels["mother_scene"] == scene["scene_id"], "panels.mother_scene")
-    nodes = list(scene["objects"])
-    for panel in panels["panels"]:
-        require(set(panel["event"]["relation_ids"]) <= relations.keys(), f"{panel['id']}.event")
-        nodes.extend(panel["add"])
-        nodes.extend(panel["modify"])
-    for node in nodes:
-        name = node["id"]
-        require(set(node["scientific_ids"]) <= objects.keys(), f"{name}.scientific_ids")
-        require(node["layer"] in scene["layers"], f"{name}.layer")
-        for field, tokens in (("fill", "colors"), ("stroke", "colors"), ("line", "lines")):
-            token = node["style"][field]
-            require(token is None or token in visual[tokens], f"{name}.style.{field}")
-
-
-def panel_states(bundle):
-    """Reconstruct read-only snapshots to test inheritance, changes and locks."""
-    base = node_map(bundle["scene"]["objects"], "scene")
-    states = {}
-    used_ids = set(base)
-    for panel in bundle["panels"]["panels"]:
-        key, parent = panel["id"], panel["parent"]
-        require(key not in states, f"{key}: duplicate panel ID")
-        require((parent is None and not states) or parent in states, f"{key}.parent")
-        before = base if parent is None else states[parent]
-        added = node_map(panel["add"], f"{key}.add")
-        modified = node_map(panel["modify"], f"{key}.modify")
-        choices = panel["inherit"] + panel["remove"] + list(modified)
-        require(sorted(choices) == sorted(before), f"{key}: parent partition")
-        require(not used_ids.intersection(added), f"{key}: reused node ID")
-        used_ids.update(added)
-        for name, node in modified.items():
-            previous = before[name]
-            edits = {field for field in node if node[field] != previous[field]}
-            require(edits and edits <= set(previous["editable"]), f"{key}.{name}: invalid edit")
-        after = {name: before[name] for name in panel["inherit"]}
-        after.update(modified)
-        after.update(added)
-        for lock in bundle["panels"]["invariants"]:
-            name = lock["object_id"]
-            require(name in base and name in after, f"{key}.{name}: absent invariant")
-            for field in lock["fields"]:
-                require(after[name][field] == base[name][field], f"{key}.{name}.{field}: invariant")
-        states[key] = after
-    return states
+from test_schema_contracts import CASES, fixture
+from validate_bundle import check_links, panel_states
 
 
 class BenchmarkTests(unittest.TestCase):
@@ -107,6 +15,10 @@ class BenchmarkTests(unittest.TestCase):
                 states = panel_states(bundle)
                 model = bundle["mechanism"]
                 self.assertEqual(model["figure_id"], case)
+                context = model["context"]
+                for fact in [context["material"], *context["experimental_conditions"].values()]:
+                    self.assertIsNone(fact["value"])
+                    self.assertEqual(fact["evidence"]["status"], "unknown")
                 self.assertEqual(model["claim"]["evidence"]["status"], "proposed")
                 self.assertEqual({s["type"] for s in model["sources"].values()}, {"user_brief"})
                 self.assertEqual(bundle["visual"]["style_references"], [])
@@ -119,9 +31,13 @@ class BenchmarkTests(unittest.TestCase):
                 for nodes in states.values():
                     for node in nodes.values():
                         visible_ids.update(node["scientific_ids"])
-                        self.assertEqual(node["geometry"]["component"], "symbol")
-                        self.assertEqual(set(node["geometry"]["parameters"]), {"state"})
-                        self.assertEqual(node["transform"], {"translate": [0, 0], "scale": [1, 1], "rotate_deg": 0})
+                        self.assertIn(node["node_type"], ("component", "connector", "text"))
+                        if node["node_type"] == "component":
+                            self.assertEqual(node["geometry"]["component"], "symbol")
+                            self.assertEqual(set(node["geometry"]["parameters"]), {"state"})
+                        self.assertEqual(node["transform"], {
+                            "translate": [0, 0], "scale": [1, 1], "rotate_deg": 0, "pivot": [0, 0]
+                        })
                 self.assertEqual(visible_ids, set(model["objects"]))
                 qa = bundle["qa"]
                 self.assertIsNone(qa["checked_revision"])
@@ -143,7 +59,10 @@ class BenchmarkTests(unittest.TestCase):
         ]:
             self.assertEqual(tuple(relations[name][k] for k in ("subject", "predicate", "object")), expected)
         self.assertEqual(model["constraints"]["topology"]["evidence"]["status"], "requires_confirmation")
-        self.assertEqual(list(panel_states(bundle)), ["a"])
+        states = panel_states(bundle)
+        self.assertEqual(list(states), ["a"])
+        for key in ("h", "localization"):
+            self.assertEqual(states["a"][key]["scientific_ids"], [key])
 
     def test_crack_sequence(self):
         bundle = fixture(CASES[1])
@@ -161,6 +80,9 @@ class BenchmarkTests(unittest.TestCase):
             ("d", "new_tip", "new_tip"), ("d", "h", "redistributed"),
         ]:
             self.assertEqual(states[key][name]["geometry"]["parameters"]["state"], expected)
+        self.assertEqual(panels[3]["evolution"], [
+            {"type": "merge", "from": ["crack", "ahead"], "into": ["crack"], "relation_ids": ["connection"]}
+        ])
         self.assertNotIn("ahead", states["d"])
         self.assertEqual(states["b"]["crack"], states["c"]["crack"])
         self.assertEqual({lock["object_id"] for lock in bundle["panels"]["invariants"]}, {"gb", "kappa"})

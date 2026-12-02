@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/scientific-figure-designer/2.0-m1/mechanism.schema.json",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1.1/mechanism.schema.json",
   "title": "MechanismSpec",
   "type": "object",
   "additionalProperties": false,
@@ -13,7 +13,8 @@
     "objects",
     "relations",
     "constraints",
-    "forbidden_additions"
+    "forbidden_additions",
+    "context"
   ],
   "properties": {
     "figure_id": {"$ref": "#/$defs/id"},
@@ -32,11 +33,12 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["type", "locator", "access"],
+        "required": ["type", "locator", "access", "metadata"],
         "properties": {
           "type": {"enum": ["user_brief", "publication", "measurement", "simulation", "other"]},
           "locator": {"type": "string", "pattern": "\\S"},
-          "access": {"enum": ["reviewed", "partial", "unavailable"]}
+          "access": {"enum": ["reviewed", "partial", "unavailable"]},
+          "metadata": {"$ref": "#/$defs/metadata"}
         }
       }
     },
@@ -47,8 +49,25 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["label", "evidence"],
-        "properties": {"label": {"type": "string", "pattern": "\\S"}, "evidence": {"$ref": "#/$defs/evidence"}}
+        "required": ["label", "evidence", "object_type"],
+        "properties": {
+          "label": {"type": "string", "pattern": "\\S"},
+          "evidence": {"$ref": "#/$defs/evidence"},
+          "object_type": {
+            "enum": [
+              "structure",
+              "interface",
+              "phase",
+              "species",
+              "slip_system",
+              "defect",
+              "process",
+              "field",
+              "region",
+              "unknown"
+            ]
+          }
+        }
       }
     },
     "relations": {
@@ -58,12 +77,13 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["subject", "predicate", "object", "evidence"],
+        "required": ["subject", "predicate", "object", "evidence", "relation_type"],
         "properties": {
           "subject": {"$ref": "#/$defs/id"},
           "predicate": {"$ref": "#/$defs/id"},
           "object": {"$ref": "#/$defs/id"},
-          "evidence": {"$ref": "#/$defs/evidence"}
+          "evidence": {"$ref": "#/$defs/evidence"},
+          "relation_type": {"$ref": "#/$defs/relationType"}
         }
       }
     },
@@ -78,14 +98,22 @@
         "properties": {
           "kind": {"$ref": "#/$defs/id"},
           "object_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 1, "uniqueItems": true},
-          "value": {"anyOf": [{"type": "string", "pattern": "\\S"}, {"type": "null"}]},
+          "value": {},
           "evidence": {"$ref": "#/$defs/evidence"}
         },
         "if": {
           "properties": {"evidence": {"properties": {"status": {"enum": ["unknown", "requires_confirmation"]}}}}
         },
         "then": {"properties": {"value": {"type": "null"}}},
-        "else": {"properties": {"value": {"type": "string", "pattern": "\\S"}}}
+        "else": {
+          "if": {"properties": {"kind": {"enum": ["angle", "distance", "length", "spacing"]}}},
+          "then": {"properties": {"value": {"$ref": "#/$defs/quantity"}}},
+          "else": {
+            "properties": {
+              "value": {"oneOf": [{"type": "string", "pattern": "\\S"}, {"$ref": "#/$defs/quantity"}]}
+            }
+          }
+        }
       }
     },
     "forbidden_additions": {
@@ -93,6 +121,20 @@
       "items": {"type": "string", "pattern": "\\S"},
       "minItems": 1,
       "uniqueItems": true
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["material", "experimental_conditions"],
+      "properties": {
+        "material": {"$ref": "#/$defs/fact"},
+        "experimental_conditions": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "mechanism.schema.json#/$defs/id"},
+          "additionalProperties": {"$ref": "#/$defs/fact"}
+        }
+      }
     }
   },
   "$defs": {
@@ -109,6 +151,66 @@
       "if": {"properties": {"status": {"enum": ["observed", "reported", "inferred"]}}},
       "then": {"properties": {"source_ids": {"minItems": 1}}}
     },
-    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"}
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+    "relationType": {
+      "enum": ["causal", "spatial", "temporal", "migration", "interaction", "association", "merge", "split"]
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["magnitude", "unit", "reference_frame", "tolerance"],
+      "properties": {
+        "magnitude": {"type": "number"},
+        "unit": {"type": "string", "pattern": "\\S"},
+        "reference_frame": {"type": "string", "pattern": "\\S"},
+        "tolerance": {
+          "anyOf": [{"type": "number", "minimum": 0}, {"type": "null"}],
+          "description": "Symmetric absolute tolerance in the same unit. Null means unspecified."
+        }
+      }
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "evidence"],
+      "properties": {"value": {}, "evidence": {"$ref": "#/$defs/evidence"}},
+      "if": {
+        "properties": {"evidence": {"properties": {"status": {"enum": ["unknown", "requires_confirmation"]}}}}
+      },
+      "then": {"properties": {"value": {"type": "null"}}},
+      "else": {
+        "properties": {"value": {"oneOf": [{"type": "string", "pattern": "\\S"}, {"$ref": "#/$defs/quantity"}]}}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "authors", "year", "identifier", "location"],
+      "properties": {
+        "title": {"type": "string", "pattern": "\\S"},
+        "authors": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "\\S"},
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "year": {"anyOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]},
+        "identifier": {"anyOf": [{"type": "string", "pattern": "\\S"}, {"type": "null"}]},
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "section": {"type": "string", "pattern": "\\S"},
+            "page": {"type": "string", "pattern": "\\S"},
+            "figure": {"type": "string", "pattern": "\\S"},
+            "panel": {"type": "string", "pattern": "\\S"},
+            "table": {"type": "string", "pattern": "\\S"},
+            "paragraph": {"type": "string", "pattern": "\\S"}
+          },
+          "minProperties": 1
+        }
+      }
+    }
   }
 }
