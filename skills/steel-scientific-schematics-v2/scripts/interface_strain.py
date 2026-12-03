@@ -83,7 +83,9 @@ def project_interface_net(vectors, *, frame=None):
 
 
 def _angle_degrees(basis):
-    unit = basis / np.hypot(basis[0], basis[1])
+    """Included angle in degrees between the two columns of a validated basis."""
+    first, second = basis[:, 0], basis[:, 1]
+    unit = np.column_stack((first / np.hypot(*first), second / np.hypot(*second)))
     return math.degrees(math.atan2(float(np.linalg.det(unit)), float(unit[:, 0] @ unit[:, 1])))
 
 

@@ -1,5 +1,6 @@
 """Analytic controls for registered 2D nets, frame conventions and strain policies."""
 import json
+import math
 from pathlib import Path
 import sys
 import unittest
@@ -257,6 +258,98 @@ class AllocationControls(unittest.TestCase):
             allocate_strain(a, a, "geometric_shared", elastic=elastic_control())
         with self.assertRaises(ValueError):
             allocate_strain(a, a, "unspecified")
+
+
+@unittest.skipIf(np is None, "requires scientific NumPy environment")
+class ColumnAngleControls(unittest.TestCase):
+    @staticmethod
+    def dot_angle(basis):
+        """Independent scalar cosine formula. The lattice directions are columns."""
+        (x1, x2), (y1, y2) = basis
+        cosine = (x1 * x2 + y1 * y2) / (
+            math.sqrt(x1 * x1 + y1 * y1) * math.sqrt(x2 * x2 + y2 * y2))
+        return math.degrees(math.acos(max(-1.0, min(1.0, cosine))))
+
+    def check_angles(self, result, before, after):
+        ref, target = self.dot_angle(before), self.dot_angle(after)
+        angles = result["angle_shear_summary"]
+        self.assertAlmostEqual(angles["reference_included_angle_deg"], ref, delta=1e-11)
+        self.assertAlmostEqual(angles["target_included_angle_deg"], target, delta=1e-11)
+        self.assertAlmostEqual(angles["angle_change_deg"], target - ref, delta=1e-11)
+        self.assertAlmostEqual(result["angle_change"], target - ref, delta=1e-11)
+
+    def test_orthogonal_columns_of_unequal_lengths(self):
+        # Perpendicular directions in an oblique orientation relative to the axes.
+        basis = [[2., -12.], [3., 8.]]
+        self.assertAlmostEqual(self.dot_angle(basis), 90.)
+        self.check_angles(calculate_natural_mismatch(basis, basis), basis, basis)
+
+    def test_acute_and_obtuse_hexagonal_angles(self):
+        for x, expected in ((1.5, 60.), (-1.5, 120.)):
+            with self.subTest(degrees=expected):
+                target = [[2., x], [0., 1.5 * math.sqrt(3.)]]
+                self.assertAlmostEqual(self.dot_angle(target), expected)
+                self.check_angles(calculate_natural_mismatch(np.eye(2), target), np.eye(2), target)
+
+    def test_general_oblique_columns_under_independent_rescaling(self):
+        basis = np.array([[3., -2.], [1., 4.]])
+        target = basis @ np.diag([.125, 7.])
+        self.assertAlmostEqual(self.dot_angle(basis), self.dot_angle(target))
+        self.check_angles(calculate_natural_mismatch(basis, target), basis, target)
+
+    def test_unequal_row_and_column_norms_expose_transposition(self):
+        target = np.array([[40., 30.], [.25, 2.5]])
+        self.assertGreater(abs(self.dot_angle(target) - self.dot_angle(target.T)), 30.)
+        self.check_angles(calculate_natural_mismatch(np.eye(2), target), np.eye(2), target)
+
+    def test_simple_shear_sign_and_angle(self):
+        for shear in (-.25, .25):
+            with self.subTest(shear=shear):
+                target = [[1., shear], [0., 1.]]
+                self.check_angles(calculate_natural_mismatch(np.eye(2), target), np.eye(2), target)
+                self.assertAlmostEqual(self.dot_angle(target), 90. - math.degrees(math.atan(shear)))
+
+    def test_anisotropic_stretch_changes_oblique_angle(self):
+        basis = np.array([[3., -2.], [1., 4.]])
+        target = np.diag([1.3, .6]) @ basis
+        self.assertGreater(self.dot_angle(target) - self.dot_angle(basis), 30.)
+        self.check_angles(calculate_natural_mismatch(basis, target), basis, target)
+
+    def test_rigid_rotation_of_both_directions(self):
+        basis = np.array([[3., -2.], [1., 4.]])
+        rotated = rotation(.713) @ basis
+        self.check_angles(calculate_natural_mismatch(basis, rotated), basis, rotated)
+        self.assertAlmostEqual(self.dot_angle(rotated), self.dot_angle(basis))
+
+    def test_pre_and_post_angles_in_applied_and_residual_reports(self):
+        a0 = [[4., 1.], [0., 3.]]
+        b0 = [[3., -1.], [1., 4.]]
+        a1 = [[4., .5], [0., 3.]]
+        b1 = [[3.8, .25], [.1, 2.9]]
+        applied = calculate_applied_strain(a0, b0, a1, b1)
+        self.check_angles(applied["A"], a0, a1)
+        self.check_angles(applied["B"], b0, b1)
+        self.check_angles(calculate_residual_mismatch(a1, b1), a1, b1)
+
+    def test_coherent_candidate_reports_against_the_column_dot_oracle(self):
+        example = Path(__file__).resolve().parents[1] / "examples" / "interface-validation"
+        candidates = json.loads((example / "diagnostic.json").read_bytes())["provider"]["candidates"]
+        self.assertEqual(len(candidates), 14)
+        for candidate in candidates:
+            with self.subTest(candidate=candidate["candidate_id"]):
+                natural = candidate["natural_mismatch"]
+                self.check_angles(natural, natural["A0"], natural["B0"])
+                applied = candidate["applied_strain"]
+                for side in ("A", "B"):
+                    self.check_angles(applied[side], applied[side + "0"], applied[side + "1"])
+                residual = candidate["residual_mismatch"]
+                self.check_angles(residual, residual["A1"], residual["B1"])
+
+    def test_invalid_basis_is_rejected_before_reporting_angles(self):
+        for bad in ([[0., 1.], [0., 2.]], [[1., 2.], [2., 4.]], [[1., 0.], [0., -1.]],
+                    [[1., math.nan], [0., 1.]], [[1., 0.], [math.inf, 1.]], [[1.], [0.]]):
+            with self.subTest(basis=bad), self.assertRaises(ValueError):
+                calculate_natural_mismatch(np.eye(2), bad)
 
 
 if __name__ == "__main__":
