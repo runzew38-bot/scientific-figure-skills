@@ -126,7 +126,7 @@ def anchor_position(node, anchor, registry):
         raise GeometryError(f"connector anchor {node['id']}.{anchor}: {exc}") from exc
 
 
-def _viewport_transform(scene, viewport):
+def viewport_transform(scene, viewport):
     local = scene["panel_canvas"]
     w, h = _point((local["width_mm"], local["height_mm"]))
     width, height = _point((viewport["width_mm"], viewport["height_mm"]))
@@ -140,9 +140,9 @@ def _viewport_transform(scene, viewport):
 
 def panel_to_figure(scene, viewport, point):
     """Map panel-local coordinates to physical figure millimetres."""
-    return _viewport_transform(scene, viewport).apply(point)
+    return viewport_transform(scene, viewport).apply(point)
 
 
 def figure_to_panel(scene, viewport, point):
     """Map physical figure millimetres back to the same panel's local coordinates."""
-    return _viewport_transform(scene, viewport).inverse().apply(point)
+    return viewport_transform(scene, viewport).inverse().apply(point)

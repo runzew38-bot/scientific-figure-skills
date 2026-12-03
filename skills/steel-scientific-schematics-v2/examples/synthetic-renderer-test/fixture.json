@@ -1,0 +1,476 @@
+{
+  "mechanism": {
+    "figure_id": "synthetic-renderer-test",
+    "revision": "renderer-1",
+    "question": "Can editable shapes, text and an anchored arrow survive SVG export?",
+    "claim": {
+      "text": "Two synthetic shapes are connected from left to right.",
+      "evidence": {
+        "status": "reported",
+        "source_ids": [
+          "design"
+        ]
+      }
+    },
+    "sources": {
+      "design": {
+        "type": "other",
+        "locator": "this fixture / scene.objects",
+        "access": "reviewed",
+        "metadata": {
+          "title": "Synthetic renderer test geometry",
+          "authors": [],
+          "year": null,
+          "identifier": null,
+          "location": {
+            "section": "scene"
+          }
+        }
+      }
+    },
+    "objects": {
+      "left": {
+        "label": "Left",
+        "object_type": "region",
+        "evidence": {
+          "status": "reported",
+          "source_ids": [
+            "design"
+          ]
+        }
+      },
+      "right": {
+        "label": "Right",
+        "object_type": "region",
+        "evidence": {
+          "status": "reported",
+          "source_ids": [
+            "design"
+          ]
+        }
+      }
+    },
+    "relations": {
+      "link": {
+        "subject": "left",
+        "predicate": "points_to",
+        "object": "right",
+        "relation_type": "spatial",
+        "evidence": {
+          "status": "reported",
+          "source_ids": [
+            "design"
+          ]
+        }
+      }
+    },
+    "constraints": {
+      "order": {
+        "kind": "relative_position",
+        "object_ids": [
+          "left",
+          "right"
+        ],
+        "value": "left precedes right",
+        "evidence": {
+          "status": "reported",
+          "source_ids": [
+            "design"
+          ]
+        }
+      }
+    },
+    "forbidden_additions": [
+      "Measurements or claims about real materials"
+    ],
+    "context": {
+      "material": {
+        "value": "Synthetic interface test",
+        "evidence": {
+          "status": "reported",
+          "source_ids": [
+            "design"
+          ]
+        }
+      },
+      "experimental_conditions": {
+        "setting": {
+          "value": "Layout coordinates only",
+          "evidence": {
+            "status": "reported",
+            "source_ids": [
+              "design"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "visual": {
+    "figure_id": "synthetic-renderer-test",
+    "revision": "renderer-1",
+    "style_references": [],
+    "archetype": "Two editable shapes",
+    "reading_direction": "single_focus",
+    "focus": {
+      "relation_ids": [
+        "link"
+      ],
+      "message": "Follow the anchored arrow"
+    },
+    "hierarchy": {
+      "primary": [
+        "left"
+      ],
+      "secondary": [
+        "right"
+      ],
+      "primary_line": "strong",
+      "secondary_line": "fine"
+    },
+    "colors": {
+      "ink": "#18212C",
+      "accent": "#A83826",
+      "context": "#486B83"
+    },
+    "lines": {
+      "strong": {
+        "width_pt": 1.5,
+        "pattern": "solid"
+      },
+      "fine": {
+        "width_pt": 0.8,
+        "pattern": "solid"
+      }
+    },
+    "shape_language": "An outlined diamond and rounded rectangle",
+    "material_treatment": "Flat vector geometry",
+    "typography": {
+      "family": "Microsoft YaHei",
+      "size_pt": 8
+    },
+    "whitespace": {
+      "margin_mm": 4,
+      "gutter_mm": 5
+    },
+    "ai_assets": {
+      "allowed": [],
+      "prohibited": [
+        "scientific_content",
+        "原论文图像作为生成输入"
+      ],
+      "concept_exploration": "disabled"
+    },
+    "rubric_version": "sfd-visual-1",
+    "composition": {
+      "panel_aspect_ratio": 1.416667,
+      "rows": 1,
+      "columns": 1,
+      "placement": {
+        "a": {
+          "row": 1,
+          "column": 1,
+          "viewport": {
+            "x_mm": 4,
+            "y_mm": 4,
+            "width_mm": 85,
+            "height_mm": 60
+          }
+        }
+      }
+    }
+  },
+  "scene": {
+    "figure_id": "synthetic-renderer-test",
+    "revision": "renderer-1",
+    "scene_id": "base",
+    "coordinates": {
+      "units": "layout_mm",
+      "origin": "top_left",
+      "x_positive": "right",
+      "y_positive": "down"
+    },
+    "layers": [
+      "shapes",
+      "links",
+      "labels"
+    ],
+    "objects": [
+      {
+        "id": "left",
+        "scientific_ids": [
+          "left"
+        ],
+        "layer": "shapes",
+        "geometry": {
+          "svg_path": "M0 -6 L6 0 0 6 -6 0 Z"
+        },
+        "transform": {
+          "translate": [
+            19,
+            30
+          ],
+          "rotate_deg": 90,
+          "scale": [
+            1.25,
+            1
+          ],
+          "pivot": [
+            0,
+            0
+          ]
+        },
+        "style": {
+          "fill": null,
+          "stroke": "context",
+          "line": "strong"
+        },
+        "anchors": {
+          "origin": [
+            0,
+            0
+          ],
+          "edge": [
+            0,
+            -6
+          ]
+        },
+        "editable": [
+          "geometry",
+          "transform",
+          "style"
+        ],
+        "node_type": "path",
+        "semantic_role": "scientific"
+      },
+      {
+        "id": "right",
+        "scientific_ids": [
+          "right"
+        ],
+        "layer": "shapes",
+        "geometry": {
+          "svg_path": "M-5 -5 H5 Q7 -5 7 -3 V3 Q7 5 5 5 H-5 Q-7 5 -7 3 V-3 Q-7 -5 -5 -5 Z"
+        },
+        "transform": {
+          "translate": [
+            66,
+            30
+          ],
+          "rotate_deg": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "pivot": [
+            0,
+            0
+          ]
+        },
+        "style": {
+          "fill": null,
+          "stroke": "ink",
+          "line": "strong"
+        },
+        "anchors": {
+          "origin": [
+            0,
+            0
+          ],
+          "edge": [
+            -7,
+            0
+          ]
+        },
+        "editable": [
+          "geometry",
+          "transform",
+          "style"
+        ],
+        "node_type": "path",
+        "semantic_role": "scientific"
+      },
+      {
+        "id": "edge",
+        "scientific_ids": [
+          "left",
+          "right"
+        ],
+        "layer": "links",
+        "transform": {
+          "translate": [
+            0,
+            0
+          ],
+          "rotate_deg": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "pivot": [
+            0,
+            0
+          ]
+        },
+        "style": {
+          "fill": null,
+          "stroke": "accent",
+          "line": "strong"
+        },
+        "anchors": {
+          "origin": [
+            0,
+            0
+          ]
+        },
+        "editable": [
+          "connector",
+          "style"
+        ],
+        "node_type": "connector",
+        "connector": {
+          "relation_id": "link",
+          "start": {
+            "node_id": "left",
+            "anchor": "edge"
+          },
+          "end": {
+            "node_id": "right",
+            "anchor": "edge"
+          },
+          "arrow": "filled",
+          "line_semantics": "spatial",
+          "routing": {
+            "type": "cubic_bezier",
+            "control_points": [
+              [
+                34,
+                18
+              ],
+              [
+                50,
+                18
+              ]
+            ]
+          }
+        },
+        "semantic_role": "scientific"
+      },
+      {
+        "id": "heading",
+        "scientific_ids": [],
+        "layer": "labels",
+        "transform": {
+          "translate": [
+            0,
+            0
+          ],
+          "rotate_deg": 0,
+          "scale": [
+            1,
+            1
+          ],
+          "pivot": [
+            0,
+            0
+          ]
+        },
+        "style": {
+          "fill": "ink",
+          "stroke": null,
+          "line": null
+        },
+        "anchors": {
+          "origin": [
+            42.5,
+            11
+          ]
+        },
+        "editable": [
+          "text",
+          "transform",
+          "style"
+        ],
+        "node_type": "text",
+        "text": {
+          "content": "路径 α & β <合成>",
+          "font_family": "Microsoft YaHei",
+          "size_pt": 12,
+          "align": "middle"
+        },
+        "semantic_role": "annotation"
+      }
+    ],
+    "panel_canvas": {
+      "width_mm": 85,
+      "height_mm": 60
+    },
+    "figure_canvas": {
+      "width_mm": 93,
+      "height_mm": 68
+    },
+    "component_registry": []
+  },
+  "panels": {
+    "figure_id": "synthetic-renderer-test",
+    "revision": "renderer-1",
+    "mother_scene": "base",
+    "invariants": [],
+    "panels": [
+      {
+        "id": "a",
+        "parent": null,
+        "event": {
+          "relation_ids": [
+            "link"
+          ],
+          "reason": "Inspect renderer interfaces."
+        },
+        "inherit": [
+          "left",
+          "right",
+          "edge",
+          "heading"
+        ],
+        "add": [],
+        "remove": [],
+        "modify": []
+      }
+    ]
+  },
+  "qa": {
+    "figure_id": "synthetic-renderer-test",
+    "revision": "renderer-1",
+    "checked_revision": null,
+    "outputs": [],
+    "scientific": {
+      "status": "not_checked",
+      "findings": [
+        "No formal review of this engineering fixture."
+      ],
+      "reviewed_by": null
+    },
+    "visual": {
+      "status": "not_checked",
+      "findings": [
+        "No formal review of this engineering fixture."
+      ],
+      "reviewed_by": null,
+      "rubric_version": "sfd-visual-1"
+    },
+    "publication": {
+      "status": "not_checked",
+      "findings": [
+        "No formal review of this engineering fixture."
+      ],
+      "reviewed_by": null
+    },
+    "unresolved_issues": [
+      "Synthetic engineering control only."
+    ],
+    "hard_failures": [],
+    "human_review": "pending",
+    "decision": "pending",
+    "human_signoff": null
+  }
+}
