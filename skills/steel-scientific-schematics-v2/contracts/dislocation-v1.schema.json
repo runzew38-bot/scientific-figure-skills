@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DislocationSpec v1",
+  "$ref": "#/$defs/dislocation",
+  "$defs": {
+    "index3or4": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 4,
+      "items": {"type": "integer"}
+    },
+    "xyz": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "positive": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "atomRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atom_id", "image_shift", "observed_id"],
+      "properties": {
+        "atom_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_shift": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "integer"}
+        },
+        "observed_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "boundary", "assumptions"],
+      "properties": {
+        "model": {
+          "enum": ["isotropic_volterra", "mapped_sites", "none", "schematic"]
+        },
+        "boundary": {
+          "enum": ["open_window"]
+        },
+        "assumptions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "poisson_ratio": {
+          "type": "number",
+          "exclusiveMinimum": -1,
+          "exclusiveMaximum": 0.5
+        },
+        "core_cutoff_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "log_reference_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "mapping_frame": {"const":"aligned_cartesian_angstrom"},
+        "mapping": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {"$ref": "#/$defs/atomRef"}
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["initial_core", "final_core", "direction", "distance_angstrom", "progress"],
+      "properties": {
+        "initial_core": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "number"}
+        },
+        "final_core": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "number"}
+        },
+        "direction": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {"type": "integer"}
+        },
+        "distance_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["locator", "characterization"],
+      "properties": {
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "characterization": {
+          "enum": ["definition", "illustration", "burgers_circuit", "ovito_dxa", "independent_analysis"]
+        },
+        "characterization_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "structure_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "dislocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dislocation_id", "crystal_id", "crystal_revision", "revision", "dislocation_type", "model_type", "evidence_status", "coordinate_system", "burgers_vector", "slip_direction", "slip_plane", "core_position", "angular_tolerance_deg", "length_tolerance_angstrom", "displacement_field", "source"],
+      "properties": {
+        "dislocation_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+        },
+        "crystal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crystal_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dislocation_type": {
+          "enum": ["edge", "screw", "mixed", "slip_system"]
+        },
+        "model_type": {
+          "enum": ["ideal", "structure_backed", "schematic"]
+        },
+        "evidence_status": {
+          "enum": ["defined_model", "provided_characterization", "conceptual"]
+        },
+        "coordinate_system": {
+          "enum": ["m31_direct_fractional_cartesian_angstrom"]
+        },
+        "burgers_vector": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["coefficients", "basis", "unit"],
+          "properties": {
+            "coefficients": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": {"type": "number"}
+            },
+            "basis": {
+              "enum": ["a_b_c"]
+            },
+            "unit": {
+              "enum": ["fractional_translation"]
+            }
+          }
+        },
+        "line_direction": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {"type": "integer"}
+        },
+        "slip_direction": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {"type": "integer"}
+        },
+        "slip_plane": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["indices", "offset"],
+          "properties": {
+            "indices": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 4,
+              "items": {"type": "integer"}
+            },
+            "offset": {"type": "number"}
+          }
+        },
+        "core_position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {"type": "number"}
+        },
+        "angular_tolerance_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.1
+        },
+        "length_tolerance_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.0001
+        },
+        "half_plane_indices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4,
+          "items": {"type": "integer"}
+        },
+        "displacement_field": {"$ref": "#/$defs/field"},
+        "source": {"$ref": "#/$defs/source"},
+        "motion": {"$ref": "#/$defs/motion"}
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "model_type": {"const":"ideal"}, "evidence_status": {"const":"defined_model"},
+            "source": {"properties":{"characterization":{"const":"definition"}}},
+            "displacement_field": {"properties":{"model":{"enum":["isotropic_volterra","none"]}}}
+          }
+        },
+        {
+          "properties": {
+            "model_type": {"const":"schematic"}, "evidence_status": {"const":"conceptual"},
+            "source": {"properties":{"characterization":{"const":"illustration"}}},
+            "displacement_field": {"properties":{"model":{"const":"schematic"}}}
+          }
+        },
+        {
+          "properties": {
+            "model_type": {"const":"structure_backed"}, "evidence_status": {"const":"provided_characterization"},
+            "source": {"required":["characterization_sha256","structure_sha256"],
+                       "properties":{"characterization":{"enum":["burgers_circuit","ovito_dxa","independent_analysis"]}}},
+            "displacement_field": {"properties":{"model":{"enum":["mapped_sites","none"]}}}
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "dislocation_type": {
+                "enum": ["edge", "screw", "mixed"]
+              }
+            }
+          },
+          "then": {
+            "required": ["line_direction"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "dislocation_type": {"const": "edge"}
+            }
+          },
+          "then": {
+            "required": ["half_plane_indices"]
+          }
+        }
+      ]
+    }
+  }
+}

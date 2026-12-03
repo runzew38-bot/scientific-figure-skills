@@ -10,6 +10,8 @@ from pathlib import Path
 from geometry_engine import GeometryError, anchor_position, compose_transform, panel_to_figure
 from crystal_components import VERSION as CRYSTAL_VERSION, validate_lattice
 from crystal_structure import PROTOTYPES
+from dislocation_components import validate_component as validate_dislocation
+from dislocation_model import IMPLEMENTED, RESERVED, check_glide_panels
 from panel_state import component_key, component_registry, panel_states, require
 from svg_path import PathDataError, parse_path
 
@@ -225,6 +227,17 @@ def check_parameters(scene, nodes, *, require_confirmed=False):
             key = component_key(node)
             require(key in checks, f"{node['id']}: unregistered component {key}")
             checks[key].validate(node["geometry"]["parameters"])
+            if key[0] in RESERVED:
+                raise ValueError(f"{node['id']}: {key[0]} is an interface-only dislocation component")
+            if key[0] in IMPLEMENTED:
+                params = node["geometry"]["parameters"]
+                require(key[1] == CRYSTAL_VERSION, f"{node['id']}: unsupported dislocation version")
+                require(node["semantic_role"]=="scientific" and params.get("model",{}).get("dislocation_id")
+                        in node["scientific_ids"], f"{node['id']}: unbound scientific feature")
+                try:
+                    validate_dislocation(key[0], params, require_confirmed=require_confirmed)
+                except (ValueError, KeyError, TypeError) as exc:
+                    raise ValueError(f"{node['id']}.geometry.parameters: {exc}") from exc
             if key[0] in PROTOTYPES and key[1] == CRYSTAL_VERSION:
                 try:
                     validate_lattice(key[0], node["geometry"]["parameters"], require_confirmed=require_confirmed)
@@ -328,6 +341,7 @@ def validate_bundle(bundle, *, path_validator=None, return_states=False):
     check_parameters(bundle["scene"], nodes, require_confirmed=qa["scientific"]["status"] == "pass"
                      or qa["decision"] == "pass")
     states = panel_states(bundle)
+    check_glide_panels(bundle, states)
     check_reviews(bundle, states)
     if bundle["qa"]["decision"] == "pass":
         for node in nodes:

@@ -37,7 +37,7 @@ OPERATIONS = {
     "ase": ("read_structure",),
     "pymatgen": ("read_structure",),
 }
-CORE_VERSION = "2.0.0-m3.1.1"
+CORE_VERSION = "2.0.0-m3.2"
 
 
 def materials_python():

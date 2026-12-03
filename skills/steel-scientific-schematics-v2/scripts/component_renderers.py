@@ -6,6 +6,8 @@ from xml.etree import ElementTree as ET
 from panel_state import component_key
 from crystal_components import VERSION, render_lattice
 from crystal_structure import PROTOTYPES
+from dislocation_components import render as render_dislocation
+from dislocation_model import IMPLEMENTED
 from render_errors import RenderError
 from style_resolver import number
 from svg_document import child
@@ -43,13 +45,22 @@ for prototype in PROTOTYPES:
     RENDERERS[prototype, VERSION] = partial(crystal_geometry, prototype)
 
 
+def dislocation_geometry(name, parameters, anchors, *, require_confirmed=False):
+    element = render_dislocation(name, parameters, anchors, require_confirmed=require_confirmed)
+    return LocalGeometry(element, ("atoms", "line", "slip_plane", "burgers", "core", "annotation"))
+
+
+for component in IMPLEMENTED:
+    RENDERERS[component, VERSION] = partial(dislocation_geometry, component)
+
+
 def lookup_renderer(key, mode):
     renderer = RENDERERS.get(key)
     if renderer is None:
         raise RenderError(f"unregistered component renderer {key}")
     if key[0] == "symbol" and mode != "diagnostic":
         raise RenderError("symbol placeholder requires diagnostic mode")
-    if key[0] in PROTOTYPES and mode == "publication":
+    if (key[0] in PROTOTYPES or key[0] in IMPLEMENTED) and mode == "publication":
         return partial(renderer, require_confirmed=True)
     return renderer
 

@@ -1,0 +1,167 @@
+{
+  "mode": "diagnostic",
+  "arrow_mode": "explicit",
+  "scientific_review": "pending",
+  "views": {
+    "bcc-edge": {
+      "raster": {
+        "pixels": [
+          600,
+          552
+        ],
+        "dpi": 152.4,
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 100.0,
+        "height_mm": 92.0
+      },
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            575,
+            527
+          ],
+          [
+            24,
+            24,
+            575,
+            527
+          ]
+        ],
+        "ink_pixels": 22277,
+        "iou": 0.8204874983166495,
+        "ink_mae": 0.06616408200843743
+      },
+      "sha256": {
+        "bcc-edge.svg": "242dc1ec2639451e7be50fa13da6c3bda6a15ce2c9f615cf1f3b6015892f139f",
+        "bcc-edge.bundle.json": "940a2edb60d3950344d0c2b9cda1c13e49445f37fce071f42633ea358e128515",
+        "bcc-edge.png": "f983c989b1e7883f567e7652231c9bfd1d7e133bd8f87fff3506ac4b31370d5c",
+        "bcc-edge-chrome.png": "20134f708496ec643bb0b961637799422ecff5717ac3339b1607a683bf54dd3c"
+      }
+    },
+    "fcc-screw": {
+      "raster": {
+        "pixels": [
+          600,
+          552
+        ],
+        "dpi": 152.4,
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 100.0,
+        "height_mm": 92.0
+      },
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            575,
+            527
+          ],
+          [
+            24,
+            24,
+            575,
+            527
+          ]
+        ],
+        "ink_pixels": 30168,
+        "iou": 0.9370525059665871,
+        "ink_mae": 0.03996339453309831
+      },
+      "sha256": {
+        "fcc-screw.svg": "7631cc7cfc16e11f6e791709e2161514d08af121b46a8609d8e0322d6ba12872",
+        "fcc-screw.bundle.json": "e008629fe288f143742d641f97c38b4aac192da9c18629b6e5abaa0ca8fb96a4",
+        "fcc-screw.png": "673bdf9c6bb100f2e0af27c9e4235b17704ddaf4dcbfd6300bec09e068d11743",
+        "fcc-screw-chrome.png": "e70a322382f2e1cd685bc909f5341b39a0b2d93508086f6120114ee4b9c8e4bb"
+      }
+    },
+    "fcc-slip": {
+      "raster": {
+        "pixels": [
+          600,
+          552
+        ],
+        "dpi": 152.4,
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 100.0,
+        "height_mm": 92.0
+      },
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            575,
+            527
+          ],
+          [
+            24,
+            24,
+            575,
+            527
+          ]
+        ],
+        "ink_pixels": 26462,
+        "iou": 0.929899478497468,
+        "ink_mae": 0.04305974827388442
+      },
+      "sha256": {
+        "fcc-slip.svg": "19892db6c3e0730498d6cbbb6393943b14c7bb216a91011e73bfd66095545f6c",
+        "fcc-slip.bundle.json": "55841b9033c22d84cfa9092d0ba6267e26c432868c1a2c8cd0e41fd24782733e",
+        "fcc-slip.png": "d16fdb223349e995706758470f62fb9792f117f8de52112c0ea13dba4ec692dc",
+        "fcc-slip-chrome.png": "cbf1ce4a899ab38e709bb94d22e6a8a454e59729d448307d7aa42b38cc8a5af4"
+      }
+    },
+    "bcc-glide": {
+      "raster": {
+        "pixels": [
+          1182,
+          552
+        ],
+        "dpi": 152.4,
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 197.0,
+        "height_mm": 92.0
+      },
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1157,
+            527
+          ],
+          [
+            24,
+            24,
+            1157,
+            527
+          ]
+        ],
+        "ink_pixels": 43221,
+        "iou": 0.8228176118090743,
+        "ink_mae": 0.0646197616657238
+      },
+      "sha256": {
+        "bcc-glide.svg": "76c6f9c7508da4347b02c0512a7af561cf59b283c6f9740a74602d54d168594d",
+        "bcc-glide.bundle.json": "52aa275218f446804a881ac8a52faf5920a453eb15931ca19fc966c5741e776c",
+        "bcc-glide.png": "63a4c53e30a72817c0f1991a9f8c12ab2e33e8cf534a8a69cb6a9e209de3cb43",
+        "bcc-glide-chrome.png": "d7c8cc8dd1908cbf17af561230903a4ba257399a0267b7845016fda5e0b7f11d"
+      }
+    }
+  },
+  "versions": {
+    "sharp": "0.35.5",
+    "librsvg": "2.63.2",
+    "libvips": "8.18.7",
+    "node": "24.22.3",
+    "chrome": "158.0.8127.37",
+    "playwright": "1.64.1"
+  }
+}

@@ -82,6 +82,8 @@ def draw_node(doc, layer, node, panel, nodes, styles, registry, assets, mode, ar
         for part in geometry.element.iter():
             if "data-part" in part.attrib:
                 part.set("id", "part." + name + "." + part.get("data-part"))
+                if "data-arrow-for" in part.attrib:
+                    part.set("data-arrow-for", "part." + name + "." + part.get("data-arrow-for"))
         attrs.update({"data-component": component, "data-version": version,
                       "data-local-editable": " ".join(geometry.editable)})
         if component == "symbol":

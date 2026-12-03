@@ -59,6 +59,9 @@ class SVGDocument:
         child(self.root, "title").text = scene["figure_id"]
         child(self.root, "desc").text = visual["shape_language"]
         self.defs = child(self.root, "defs")
+        if "figure_background" in visual["colors"]:
+            child(self.root, "rect", id="background.figure", x="0", y="0", width=w, height=h,
+                  fill=visual["colors"]["figure_background"])
         self.scene = scene
 
     def panel(self, panel, viewport, *, figure_clip=False):

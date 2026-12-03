@@ -1,0 +1,268 @@
+{
+  "editor": "Adobe Illustrator",
+  "interface": "Windows COM / ExtendScript",
+  "mode": "explicit",
+  "cases": {
+    "bcc-edge": {
+      "source_svg_sha256": "242dc1ec2639451e7be50fa13da6c3bda6a15ce2c9f615cf1f3b6015892f139f",
+      "import": {
+        "paths": 102,
+        "texts": 6,
+        "groups": 9,
+        "arrows": {
+          "part.a.feature.burgers-head": {
+            "stroked": false,
+            "filled": true,
+            "closed": true,
+            "anchors_pt": [
+              [
+                159.667226464235,
+                127.785836169776
+              ],
+              [
+                165.790062199345,
+                124.724418640137
+              ],
+              [
+                159.667226464235,
+                121.663001110497
+              ]
+            ],
+            "editable": true
+          },
+          "part.a.feature.burgers": {
+            "stroked": true,
+            "filled": false,
+            "closed": false,
+            "anchors_pt": [
+              [
+                141.732284545898,
+                124.724418640137
+              ],
+              [
+                165.790062199345,
+                124.724418640137
+              ]
+            ],
+            "editable": true
+          }
+        }
+      },
+      "same_after_ai_reopen": true
+    },
+    "fcc-screw": {
+      "source_svg_sha256": "7631cc7cfc16e11f6e791709e2161514d08af121b46a8609d8e0322d6ba12872",
+      "import": {
+        "paths": 137,
+        "texts": 6,
+        "groups": 9,
+        "arrows": {
+          "part.a.feature.burgers-head": {
+            "stroked": false,
+            "filled": true,
+            "closed": true,
+            "anchors_pt": [
+              [
+                152.751123885024,
+                148.359514608521
+              ],
+              [
+                155.812541752579,
+                154.482348991967
+              ],
+              [
+                158.873958944303,
+                148.359514608521
+              ]
+            ],
+            "editable": true
+          },
+          "part.a.feature.burgers": {
+            "stroked": true,
+            "filled": false,
+            "closed": false,
+            "anchors_pt": [
+              [
+                155.812541752579,
+                136.99031776845
+              ],
+              [
+                155.812541752579,
+                154.482348991967
+              ]
+            ],
+            "editable": true
+          }
+        }
+      },
+      "same_after_ai_reopen": true
+    },
+    "fcc-slip": {
+      "source_svg_sha256": "19892db6c3e0730498d6cbbb6393943b14c7bb216a91011e73bfd66095545f6c",
+      "import": {
+        "paths": 40,
+        "texts": 11,
+        "groups": 11,
+        "arrows": {
+          "part.a.feature.burgers-head": {
+            "stroked": false,
+            "filled": true,
+            "closed": true,
+            "anchors_pt": [
+              [
+                130.44936714928,
+                114.198219757449
+              ],
+              [
+                134.40505903994,
+                108.611281119476
+              ],
+              [
+                127.562092995166,
+                108.798890789732
+              ]
+            ],
+            "editable": true
+          },
+          "part.a.feature.burgers": {
+            "stroked": true,
+            "filled": false,
+            "closed": false,
+            "anchors_pt": [
+              [
+                104.727183716894,
+                124.481430708234
+              ],
+              [
+                134.40505903994,
+                108.611281119476
+              ]
+            ],
+            "editable": true
+          },
+          "part.a.feature.slip-direction-head": {
+            "stroked": true,
+            "filled": false,
+            "closed": false,
+            "anchors_pt": [
+              [
+                143.79673281352,
+                95.8470219667179
+              ],
+              [
+                147.752424873139,
+                90.2600846804089
+              ],
+              [
+                140.909458743885,
+                90.4476929990014
+              ]
+            ],
+            "editable": true
+          },
+          "part.a.feature.slip-direction": {
+            "stroked": true,
+            "filled": false,
+            "closed": false,
+            "anchors_pt": [
+              [
+                118.074548198429,
+                106.130233487738
+              ],
+              [
+                147.752424873139,
+                90.2600846804089
+              ]
+            ],
+            "editable": true
+          }
+        }
+      },
+      "same_after_ai_reopen": true
+    },
+    "bcc-glide": {
+      "source_svg_sha256": "76c6f9c7508da4347b02c0512a7af561cf59b283c6f9740a74602d54d168594d",
+      "import": {
+        "paths": 205,
+        "texts": 12,
+        "groups": 18,
+        "arrows": {
+          "part.b.feature.burgers-head": {
+            "stroked": false,
+            "filled": true,
+            "closed": true,
+            "anchors_pt": [
+              [
+                458.685619002819,
+                127.785828282889
+              ],
+              [
+                464.808452871281,
+                124.724411010742
+              ],
+              [
+                458.685619002819,
+                121.662993738595
+              ]
+            ],
+            "editable": true
+          },
+          "part.b.feature.burgers": {
+            "stroked": true,
+            "filled": false,
+            "closed": false,
+            "anchors_pt": [
+              [
+                440.750677241303,
+                124.724411010742
+              ],
+              [
+                464.808452871281,
+                124.724411010742
+              ]
+            ],
+            "editable": true
+          },
+          "part.a.feature.burgers-head": {
+            "stroked": false,
+            "filled": true,
+            "closed": true,
+            "anchors_pt": [
+              [
+                159.66720969696,
+                127.785828282889
+              ],
+              [
+                165.790044917085,
+                124.724411010742
+              ],
+              [
+                159.66720969696,
+                121.662993738595
+              ]
+            ],
+            "editable": true
+          },
+          "part.a.feature.burgers": {
+            "stroked": true,
+            "filled": false,
+            "closed": false,
+            "anchors_pt": [
+              [
+                141.732269287109,
+                124.724411010742
+              ],
+              [
+                165.790044917085,
+                124.724411010742
+              ]
+            ],
+            "editable": true
+          }
+        }
+      },
+      "same_after_ai_reopen": true
+    }
+  },
+  "version": "30.1.0"
+}
