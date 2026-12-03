@@ -8,6 +8,8 @@ from pathlib import Path
 
 
 from geometry_engine import GeometryError, anchor_position, compose_transform, panel_to_figure
+from crystal_components import VERSION as CRYSTAL_VERSION, validate_lattice
+from crystal_structure import PROTOTYPES
 from panel_state import component_key, component_registry, panel_states, require
 from svg_path import PathDataError, parse_path
 
@@ -223,6 +225,11 @@ def check_parameters(scene, nodes):
             key = component_key(node)
             require(key in checks, f"{node['id']}: unregistered component {key}")
             checks[key].validate(node["geometry"]["parameters"])
+            if key[0] in PROTOTYPES and key[1] == CRYSTAL_VERSION:
+                try:
+                    validate_lattice(key[0], node["geometry"]["parameters"])
+                except (ValueError, KeyError, TypeError) as exc:
+                    raise ValueError(f"{node['id']}.geometry.parameters.structure: {exc}") from exc
 
 
 def check_reviews(bundle, states):

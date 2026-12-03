@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CrystalStructure v1",
+  "$ref": "#/$defs/crystalStructure",
+  "$defs": {
+    "vector3": {"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}},
+    "knownOrUnknownVector": {"oneOf":[{"const":"unknown"},{"$ref":"#/$defs/vector3"}]},
+    "positiveLength": {"type":"number","exclusiveMinimum":0},
+    "cellAngle": {"type":"number","exclusiveMinimum":0,"exclusiveMaximum":180},
+    "atomicSite": {
+      "type":"object",
+      "required":["atom_id","fractional_coordinates","cartesian_coordinates","species","atomic_radius"],
+      "properties":{
+        "atom_id":{"type":"string","pattern":"^[A-Za-z][A-Za-z0-9_-]*$"},
+        "source_id":{"type":"string"},
+        "fractional_coordinates":{"$ref":"#/$defs/knownOrUnknownVector"},
+        "cartesian_coordinates":{"$ref":"#/$defs/vector3"},
+        "atomic_radius":{"oneOf":[{"const":"unknown"},{"$ref":"#/$defs/positiveLength"}]},
+        "species":{"type":"array","minItems":1,"items":{"type":"object","required":["element","occupancy"],
+          "properties":{"element":{"type":"string","pattern":"^[A-Z][a-z]?$"},
+                        "occupancy":{"type":"number","exclusiveMinimum":0,"maximum":1},
+                        "species_label":{"type":"string"}}}}
+      }
+    },
+    "cellParameters": {
+      "type":"object","required":["a","b","c","alpha","beta","gamma"],
+      "properties":{"a":{"$ref":"#/$defs/positiveLength"},"b":{"$ref":"#/$defs/positiveLength"},
+                    "c":{"$ref":"#/$defs/positiveLength"},"alpha":{"$ref":"#/$defs/cellAngle"},
+                    "beta":{"$ref":"#/$defs/cellAngle"},"gamma":{"$ref":"#/$defs/cellAngle"}}
+    },
+    "crystalStructure": {
+      "type":"object",
+      "required":["crystal_id","revision","structure_type","evidence_status","source","crystal_system",
+                  "space_group","coordinate_system","lattice_vectors","lattice_parameters","pbc","atomic_sites"],
+      "properties":{
+        "crystal_id":{"type":"string","minLength":1},"revision":{"type":"string","minLength":1},
+        "structure_type":{"enum":["file_backed","ideal","conceptual"]},
+        "evidence_status":{"enum":["parsed_input","defined_model","schematic"]},
+        "source":{"type":"object","required":["origin","locator"],"properties":{
+          "origin":{"type":"string"},"locator":{"type":"string","minLength":1},
+          "sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"adapter":{"type":"string","minLength":1},
+          "adapter_version":{"type":"string","minLength":1},"format":{"type":"string","minLength":1}}},
+        "crystal_system":{"enum":["unknown","triclinic","monoclinic","orthorhombic","tetragonal","trigonal","hexagonal","cubic"]},
+        "space_group":{"type":"string","minLength":1},
+        "coordinate_system":{"const":{"length_unit":"angstrom","angle_unit":"degree","fractional_unit":"dimensionless",
+                                    "basis":"rows a,b,c in right-handed Cartesian xyz"}},
+        "lattice_vectors":{"oneOf":[{"const":"unknown"},{"type":"array","minItems":3,"maxItems":3,
+                                                      "items":{"$ref":"#/$defs/vector3"}}]},
+        "lattice_parameters":{"oneOf":[{"const":"unknown"},{"$ref":"#/$defs/cellParameters"}]},
+        "pbc":{"type":"array","minItems":3,"maxItems":3,"items":{"type":"boolean"}},
+        "atomic_sites":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/atomicSite"}}
+      },
+      "oneOf":[
+        {"properties":{"structure_type":{"const":"file_backed"},"evidence_status":{"const":"parsed_input"},
+           "source":{"required":["sha256","adapter","adapter_version","format"],
+                     "properties":{"origin":{"enum":["experimental_reported","computed","synthetic_fixture","unverified"]}}}}},
+        {"properties":{"structure_type":{"const":"ideal"},"evidence_status":{"const":"defined_model"},
+                       "source":{"properties":{"origin":{"const":"ideal_definition"}}}}},
+        {"properties":{"structure_type":{"const":"conceptual"},"evidence_status":{"const":"schematic"},
+                       "source":{"properties":{"origin":{"const":"conceptual_design"}}}}}
+      ]
+    }
+  }
+}

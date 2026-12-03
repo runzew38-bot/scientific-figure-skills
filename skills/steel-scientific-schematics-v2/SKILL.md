@@ -2,7 +2,7 @@
 name: steel-scientific-schematics-v2
 description: 为钢铁与材料机理图建立或审查 Scientific Figure Designer 2.0 的科学论断、构图、可编辑场景、分图演化及验收记录。支持可编辑 SVG、带水印的诊断预览、按尺寸导出 PNG、跨引擎测量与出版预检。
 metadata:
-  version: "2.0.0-m2.3.1"
+  version: "2.0.0-m3.1"
 ---
 
 # Scientific Figure Designer 2.0
@@ -10,6 +10,8 @@ metadata:
 从科研问题和获准使用的说明开始。先确定读者要从形状和变化中辨认的关系，再选择视觉编码。M2.1 支持将经校验的场景和分图状态输出为独立 SVG。渲染模式、素材授权与出版前置条件见[科学渲染接口](modules/scientific-rendering.md)。
 
 ## 统一接口
+
+晶胞与原子绘图使用[晶体结构和组件接口](references/crystal-lattices.md)。按结构文件、显式理想模型或概念示意登记来源和证据，再选组件、观察方向和投影。可运行[晶格预览生成器](examples/crystal-lattices/generate.py)复核 BCC、FCC、HCP 的位点及可编辑对象。
 
 每个模块文首的 JSON 声明输入与输出。按下表取用同一份设计中的记录，未列入输出的记录只读。相邻模块可读取更早阶段的输出。外部 `Brief` 指用户说明、授权来源和用途。`Artifacts` 指实际产物清单，结构同 `QAReport.outputs`，按实际文件填写。
 

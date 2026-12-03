@@ -1,8 +1,11 @@
 """Trusted local renderer table. A scene registration supplies data only."""
 from dataclasses import dataclass
+from functools import partial
 from xml.etree import ElementTree as ET
 
 from panel_state import component_key
+from crystal_components import VERSION, render_lattice
+from crystal_structure import PROTOTYPES
 from render_errors import RenderError
 from style_resolver import number
 from svg_document import child
@@ -29,6 +32,14 @@ def symbol_preview(parameters, anchors):
 
 # Backends are added by reviewed Python code and must implement sfd.component.v1.
 RENDERERS = {("symbol", "symbol-1"): symbol_preview}
+
+
+def crystal_geometry(name, parameters, anchors):
+    return LocalGeometry(render_lattice(name, parameters, anchors), ("atoms", "cell_edges", "basis", "style"))
+
+
+for prototype in PROTOTYPES:
+    RENDERERS[prototype, VERSION] = partial(crystal_geometry, prototype)
 
 
 def lookup_renderer(key, mode):

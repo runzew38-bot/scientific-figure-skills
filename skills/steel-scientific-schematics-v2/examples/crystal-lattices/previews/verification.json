@@ -1,0 +1,182 @@
+{
+  "structure_type": "ideal",
+  "evidence_status": "defined_model",
+  "scientific_review": "pending",
+  "versions": {
+    "sharp": "0.35.5",
+    "librsvg": "2.63.2",
+    "libvips": "8.18.7",
+    "node": "24.22.3",
+    "chrome": "158.0.8127.37",
+    "playwright": "1.64.1"
+  },
+  "raster": {
+    "pixels": [
+      600,
+      552
+    ],
+    "dpi": 152.4,
+    "ppm": 6000,
+    "rounding": "nearest_half_up",
+    "width_mm": 100.0,
+    "height_mm": 92.0
+  },
+  "views": {
+    "bcc-plan": {
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            575,
+            527
+          ],
+          [
+            24,
+            24,
+            575,
+            527
+          ]
+        ],
+        "ink_pixels": 13871,
+        "iou": 0.8744142455482662,
+        "ink_mae": 0.07355723583740564
+      },
+      "sha256": {
+        "bcc-plan.svg": "92f36af6a54e0cb7ed28a6944e9728867329eb192eee9394cb3d1cd08bc282f6",
+        "bcc-plan.png": "8cf1ef26c99eb3422e7e1e95400bf4eda1b5da8036e8b2091f497d11fe8a19dc",
+        "bcc-plan-chrome.png": "6f6c1921161d9fd5d5a589d165f05f7d683b4306fe5756d07c7c6408d93932ed"
+      }
+    },
+    "bcc-spatial": {
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            575,
+            527
+          ],
+          [
+            24,
+            24,
+            575,
+            527
+          ]
+        ],
+        "ink_pixels": 18574,
+        "iou": 0.9001830515774739,
+        "ink_mae": 0.059419977746670974
+      },
+      "sha256": {
+        "bcc-spatial.svg": "84209de8621185d2faa96f33f87264bbeec059a64c117c9d10ccfa4ef2a61027",
+        "bcc-spatial.png": "3fb7b6874ded39a5bcb4d86abd8e5bf129551af7d9056d33aeb27f9f1bd4720c",
+        "bcc-spatial-chrome.png": "4ed19aea8b944081ef00b3ff289e558c175ad3421962c1d16153bf74822e06a5"
+      }
+    },
+    "fcc-plan": {
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            575,
+            527
+          ],
+          [
+            24,
+            24,
+            575,
+            527
+          ]
+        ],
+        "ink_pixels": 15976,
+        "iou": 0.890272909364046,
+        "ink_mae": 0.06488458177462272
+      },
+      "sha256": {
+        "fcc-plan.svg": "43a8d6d862739079a1406a583009c383a53d21dc7039a7e654dfd0bb67b38ab5",
+        "fcc-plan.png": "b53d46e9617ab4c1c34cc3043de58f2e278d518003ad09519fafd1e3fbc27404",
+        "fcc-plan-chrome.png": "4b6c9c7060071765e27ef676fa2fbedfea8e8904eaa6d87542eb477f00dedfdc"
+      }
+    },
+    "fcc-spatial": {
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            575,
+            527
+          ],
+          [
+            24,
+            24,
+            575,
+            527
+          ]
+        ],
+        "ink_pixels": 21651,
+        "iou": 0.9134451064615953,
+        "ink_mae": 0.052018850432726166
+      },
+      "sha256": {
+        "fcc-spatial.svg": "ec716fbc82f44f6b8609092f3380f781b434318950976a96539a3b9675eda563",
+        "fcc-spatial.png": "b077c3658ca676e5cca7c632987c579f5144a24b991f3ab2ce16165f568af562",
+        "fcc-spatial-chrome.png": "1b414a7ba217e682c05438caf9a1e289ee23a187090e5efdfe094fdc7c359e00"
+      }
+    },
+    "hcp-plan": {
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            575,
+            527
+          ],
+          [
+            24,
+            24,
+            575,
+            527
+          ]
+        ],
+        "ink_pixels": 14428,
+        "iou": 0.8699057388411422,
+        "ink_mae": 0.07882793261468712
+      },
+      "sha256": {
+        "hcp-plan.svg": "ecf48ceed51cf3e01a5ac340cd8d1a34499292e52d22968a4f7a34ff97cba1d8",
+        "hcp-plan.png": "0ebd40f9d439b3ed667177b155451162032d70f6603da08a316e51dbfdf5647f",
+        "hcp-plan-chrome.png": "d1cac0ab23d67c4f30513b331ab64704602a4d14fcb799316a49d0fb8e314d05"
+      }
+    },
+    "hcp-spatial": {
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            575,
+            527
+          ],
+          [
+            24,
+            24,
+            575,
+            527
+          ]
+        ],
+        "ink_pixels": 19487,
+        "iou": 0.8918253194437317,
+        "ink_mae": 0.06203056101419716
+      },
+      "sha256": {
+        "hcp-spatial.svg": "7dc9d1107855613d278a5d0b8817de3d3b2d3ba0bd554c508c03c8d0a48e9c3a",
+        "hcp-spatial.png": "478f3b5bef0f0eb1d7cc31a66b875c4b730dfa09075e33f58886e7b7e243e6bb",
+        "hcp-spatial-chrome.png": "321cfbc1a9e0c7392d61222f5481305a710a56c0cf9f7e1d19bbbbcf67fa84f6"
+      }
+    }
+  }
+}

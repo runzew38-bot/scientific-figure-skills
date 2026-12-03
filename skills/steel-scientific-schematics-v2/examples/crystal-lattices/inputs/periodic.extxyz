@@ -1,0 +1,4 @@
+2
+Lattice="4 0 0 0 4 0 0 0 4" Properties=species:S:1:pos:R:3:atom_id:S:1:occupancy:R:1 pbc="T T T"
+Fe 0 0 0 corner 1
+Ni 2 2 2 centre 0.75

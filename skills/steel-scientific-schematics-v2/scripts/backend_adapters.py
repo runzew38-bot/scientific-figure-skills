@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 from render_errors import RenderError
@@ -23,6 +24,8 @@ ROLES = {
     "graphviz-wasm": ["layout_engine"],
     "inkscape": ["vector_editor", "pdf_export"],
     "structure-provider": ["scientific_structure_provider"],
+    "ase": ["scientific_structure_provider"],
+    "pymatgen": ["scientific_structure_provider"],
 }
 OPERATIONS = {
     "scientific-svg": ("render_svg",),
@@ -31,8 +34,14 @@ OPERATIONS = {
     "graphviz-wasm": ("layout_dot",),
     "inkscape": ("render_pdf",),
     "structure-provider": (),
+    "ase": ("read_structure",),
+    "pymatgen": ("read_structure",),
 }
-CORE_VERSION = "2.0.0-m2.3.1"
+CORE_VERSION = "2.0.0-m3.1"
+
+
+def materials_python():
+    return executable("Materials Python", "SFD_STRUCTURE_PYTHON", [sys.executable])
 
 
 def executable(name, env, candidates):
@@ -57,13 +66,23 @@ def inkscape():
     return executable("Inkscape", "SFD_INKSCAPE", ["inkscape.com", "inkscape", *installed_paths("Inkscape/bin/inkscape.com")])
 
 
-def run(command, *, data=None):
+def run(command, *, data=None, env=None):
     try:
-        result = subprocess.run(command, input=data, capture_output=True, check=True, timeout=90)
+        result = subprocess.run(command, input=data, env=env, capture_output=True, check=True, timeout=90)
     except (OSError, subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:
         detail = getattr(exc, "stderr", b"") or b""
         raise BackendError(f"{Path(command[0]).name}: {exc}; {detail.decode('utf-8', 'replace')[-800:]}") from exc
     return result.stdout
+
+
+def run_materials(*arguments):
+    """Supply native library search paths only to the selected Windows conda child."""
+    binary = materials_python()
+    env = os.environ.copy()
+    library = Path(binary).parent / "Library" / "bin"
+    if os.name == "nt" and library.is_dir():
+        env["PATH"] = str(library) + os.pathsep + env.get("PATH", "")
+    return run([binary, "-B", *arguments], env=env)
 
 
 def node_call(action, **inputs):
@@ -119,8 +138,12 @@ def capability(name):
             versions = node_call("probe", backend=name)
         elif name == "inkscape":
             versions = {"inkscape": run([inkscape(), "--version"]).decode().strip()}
+        elif name in ("ase", "pymatgen"):
+            imports = "import ase.io" if name=="ase" else "from pymatgen.io.vasp import Poscar; from pymatgen.symmetry.analyzer import SpacegroupAnalyzer"
+            command = imports + "; from importlib.metadata import version; print(version(" + repr(name) + "))"
+            versions = {name:run_materials("-c", command).decode().strip()}
         else:
-            raise BackendError("No scientific structure provider is registered in this milestone")
+            raise BackendError("Select the ase or pymatgen provider explicitly")
         if not all(versions.values()):
             raise BackendError("Backend did not report its version")
         return dict(descriptor, status="available", versions=versions)
@@ -142,6 +165,13 @@ def invoke(name, operation, **inputs):
     elif operation == "measure_svg":
         from render_qa import measure_svg
         versions, output = measure_svg(**inputs)
+    elif operation == "read_structure":
+        command = [str(Path(__file__).with_name("structure_adapter.py")),
+                   str(inputs.pop("path")), "--backend", name]
+        for key, value in inputs.items():
+            command.extend(["--"+key.replace("_","-"), str(value)])
+        output = json.loads(run_materials(*command))
+        versions = {name:output["source"]["adapter_version"]}
     else:
         result = layout_dot(**inputs)
         versions, output = result["versions"], result["layout"]

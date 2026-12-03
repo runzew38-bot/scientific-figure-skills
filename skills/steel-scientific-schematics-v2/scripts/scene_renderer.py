@@ -79,6 +79,9 @@ def draw_node(doc, layer, node, panel, nodes, styles, registry, assets, mode, ar
     elif kind == "component":
         component, version = component_key(node)
         geometry = render_component(node, registry, mode)
+        for part in geometry.element.iter():
+            if "data-part" in part.attrib:
+                part.set("id", "part." + name + "." + part.get("data-part"))
         attrs.update({"data-component": component, "data-version": version,
                       "data-local-editable": " ".join(geometry.editable)})
         if component == "symbol":
