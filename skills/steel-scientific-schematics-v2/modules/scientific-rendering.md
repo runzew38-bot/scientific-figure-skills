@@ -57,3 +57,24 @@ Python 入口 `render_svg(bundle, *, mode="diagnostic", asset_root=None, asset_g
 在同步 Playwright Page 打开实际生成的独立 SVG 后，调用 [`preflight_text_bounds(page)`](../scripts/text_bounds.py)。它等候浏览器字体加载，读取各个原生 text 的未裁剪排版包围盒，用完整矩阵把四角映射到 Panel 空间，再与对应裁剪矩形比较。返回的 `bounds` 和 `viewport` 均按左、上、右、下排列，单位为 Panel 局部 mm。结果包含科学标签与诊断层文字。
 
 `inside` 表示当前引擎的排版包围盒落在视口内，`overflow` 表示包围盒越界。旋转后的包围盒可以包含字形周围的空白。无浏览器、缺少可用度量或有描边需检查墨迹时，返回 `requires_measurement`；无文字为 `not_applicable`。字体回退、字号、内容或变换改变后须在目标环境重新测量。该接口不修改 SVG 或 QA 记录。
+
+## 导出与出版预检
+
+从 Skill 根目录运行以下命令。SVG 和 bundle 须来自同一修订与渲染模式。命令会复用原渲染器核对完整 SVG；有位图时须再次提供资源根与授权清单。
+
+```powershell
+$case = 'examples/synthetic-renderer-test'
+python -B scripts/render_delivery.py probe
+python -B scripts/render_delivery.py png "$case/fixture.json" "$case/diagnostic.svg" chrome.png --backend chrome --dpi 300
+python -B scripts/render_delivery.py png "$case/fixture.json" "$case/diagnostic.svg" sharp.png --backend sharp --pixels 549 402
+python -B scripts/render_delivery.py pdf "$case/fixture.json" "$case/diagnostic.svg" figure.pdf
+python -B scripts/render_delivery.py audit "$case/fixture.json" "$case/diagnostic.svg" audit-150 --dpi 150
+```
+
+- 后端接口为 `capability(name)` 和 `invoke(name, operation, **inputs)`。描述包含角色、操作、探测状态和版本。成功调用返回后端、操作、实际版本和输出。自主 SVG 核心读取五份记录。Chrome 接收 SVG 并输出测量值或 PNG，sharp/librsvg 接收 SVG 并输出 PNG，Inkscape 接收 SVG 并输出 PDF。Graphviz WASM 的 `layout_dot` 返回 DOT 的布局建议和坐标。科学结构提供者保留接口位置，当前无注册实现。三方工具只接收完成相应操作所需的派生输入。
+- 可显式设置 `SFD_CHROME`、`SFD_NODE`、`SFD_NODE_MODULES`（含所需包的 node_modules 目录）和 `SFD_INKSCAPE`。未配置时探测 PATH、常见 Chrome/Inkscape 位置及 Node 可解析的包。缺少所选后端时返回原因。单个文件通过临时文件原子发布；整组审计在同文件系统的临时目录生成，完成后发布到新目录。
+- 画布尺寸取自 Figure Canvas。物理模式按“毫米 × DPI ÷ 25.4”计算，两轴均就近舍入，恰好半像素向上。像素模式取两轴舍入区间的交集推导等比例 DPI，显式 DPI 有冲突时报错。两个后端使用同一整数像素视口，保留原 viewBox。PNG 写入整数像素/米的 pHYs，预检从文件回读 IHDR、pHYs、校验和及实际物理尺寸。默认单图 96 DPI，整组审计 150 DPI。源 SVG 保留全部可编辑图元。
+- `audit` 对原生场景文字记录浏览器字体与排版，报告未裁剪几何边框、线宽范围、连接器目标锚点偏差、碰撞和遮挡候选。矩形相交需要结合绘制顺序和墨迹复核。连接线内部的直线交叉可以判定，曲线交叉、共线接触等歧义返回 `requires_measurement`。物理线宽与 VisualSpec token 的容差为 0.005 mm，端点容差为 0.01 mm。位图记录源像素和放置后的有效 DPI，期刊的最低分辨率须按投稿要求另核。
+- 跨引擎比较使用白底上的可见墨迹。除整图外，逐面板和图元隔离文字、路径、连接线、箭头和获准图像。相同面板开关裁剪得到裁剪损失。墨迹以 RGB 最小通道低于 240 定义，在墨迹并集计算交并比（IoU）和归一化 RGB 平均绝对差（MAE）。本版本工程阈值为 IoU ≥ 0.55、MAE ≤ 0.22，边框误差 ≤ 0.35 mm 加一个输出像素，文字放宽至 0.60 mm 加一个像素。比较保留逐项结果、版本和两张整图 PNG 的 SHA-256；跨引擎裁剪一致仍可存在实际裁剪。白色、极淡或完全重合的图元可能需要另行测量。
+- PDF 仅调用所选的 Inkscape CLI。在已有 pypdf 的环境中回读页面的 MediaBox、CropBox、旋转、字体资源与嵌入状态、文本与矢量绘制操作、独立位图的尺寸和放置 DPI。单页尺寸允许 0.05 mm 误差。PDF 中原生编辑能力需编辑器实测；页尺寸、字体资源和绘制操作的计数均不足以确认对象级编辑能力。
+- `publication_preflight.preflight(bundle, source, directory, receipts, measurement=..., comparison=..., mode=...)` 重新读取文件。正式签核记录对应的 renderer.version 可用 `renderer_stamp(backend, versions)` 构造。预检核对原 SVG、修订、输出清单、摘要、尺寸、后端与独立证据，保留冻结 QAReport 的三项审查和人工签核。结果写入独立 audit.json。诊断模式、待核科学证据、待签核或未解决的技术问题会阻止出版预检通过。

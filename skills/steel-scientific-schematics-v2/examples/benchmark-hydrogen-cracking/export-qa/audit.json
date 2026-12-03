@@ -1,0 +1,2707 @@
+{
+  "receipts": [
+    {
+      "figure_id": "benchmark-hydrogen-cracking",
+      "revision": "fixture-3",
+      "mode": "diagnostic",
+      "path": "chrome.png",
+      "source_sha256": "16b7d1156dd593b8064a773a3154723b512686fb1613dff41ba981993a6d0118",
+      "format": "png",
+      "backend": "chrome",
+      "width_mm": 166,
+      "height_mm": 121,
+      "plan": {
+        "pixels": [
+          980,
+          715
+        ],
+        "dpi": 150.0,
+        "ppm": 5906,
+        "rounding": "nearest_half_up",
+        "width_mm": 166.0,
+        "height_mm": 121.0
+      },
+      "inspection": {
+        "pixels": [
+          980,
+          715
+        ],
+        "density_ppm": [
+          5906,
+          5906
+        ]
+      },
+      "editable_objects": [],
+      "versions": {
+        "chrome": "158.0.8127.37",
+        "playwright": "1.64.1"
+      },
+      "sha256": "1b44af33f736ca41cf21980046f727313c7c0d07b24f9ed3ba1b659c2035738b"
+    },
+    {
+      "figure_id": "benchmark-hydrogen-cracking",
+      "revision": "fixture-3",
+      "mode": "diagnostic",
+      "path": "sharp.png",
+      "source_sha256": "16b7d1156dd593b8064a773a3154723b512686fb1613dff41ba981993a6d0118",
+      "format": "png",
+      "backend": "sharp",
+      "width_mm": 166,
+      "height_mm": 121,
+      "plan": {
+        "pixels": [
+          980,
+          715
+        ],
+        "dpi": 150.0,
+        "ppm": 5906,
+        "rounding": "nearest_half_up",
+        "width_mm": 166.0,
+        "height_mm": 121.0
+      },
+      "inspection": {
+        "pixels": [
+          980,
+          715
+        ],
+        "density_ppm": [
+          5906,
+          5906
+        ]
+      },
+      "editable_objects": [],
+      "versions": {
+        "sharp": "0.35.5",
+        "librsvg": "2.63.2",
+        "libvips": "8.18.7",
+        "node": "24.22.3"
+      },
+      "sha256": "fdebadbeb498b0a0c194c002c827d9a2d572d260d0367b82ee358231983e6e19"
+    }
+  ],
+  "pdf_backend": {
+    "name": "inkscape",
+    "roles": [
+      "vector_editor",
+      "pdf_export"
+    ],
+    "operations": [
+      "render_pdf"
+    ],
+    "status": "unavailable",
+    "versions": {},
+    "reason": "Inkscape executable unavailable (set SFD_INKSCAPE)"
+  },
+  "geometry": {
+    "source_sha256": "16b7d1156dd593b8064a773a3154723b512686fb1613dff41ba981993a6d0118",
+    "status": "measured",
+    "backend": "chrome",
+    "versions": {
+      "chrome": "158.0.8127.37",
+      "playwright": "1.64.1"
+    },
+    "geometry": [
+      {
+        "id": "node.a.gb",
+        "panel": "a",
+        "node": "gb",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          3.9999999999999996,
+          6.700000107288361,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          3.4355559775710107,
+          3.4355559775710103,
+          7.26444412971735,
+          7.264444129717349
+        ]
+      },
+      {
+        "id": "node.a.kappa",
+        "panel": "a",
+        "node": "kappa",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          3.9999999999999996,
+          6.700000107288361,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          3.4355559775710107,
+          3.4355559775710103,
+          7.26444412971735,
+          7.264444129717349
+        ]
+      },
+      {
+        "id": "node.a.interface",
+        "panel": "a",
+        "node": "interface",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          3.9999999999999996,
+          6.700000107288361,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          3.4355559775710107,
+          3.4355559775710103,
+          7.26444412971735,
+          7.264444129717349
+        ]
+      },
+      {
+        "id": "node.a.h",
+        "panel": "a",
+        "node": "h",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          3.9999999999999996,
+          6.700000107288361,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          3.4355559775710107,
+          3.4355559775710103,
+          7.26444412971735,
+          7.264444129717349
+        ]
+      },
+      {
+        "id": "node.b.gb",
+        "panel": "b",
+        "node": "gb",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          3.9999999999999996,
+          88.20000010728836,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          3.4355559775710103,
+          88.76444412971735,
+          7.264444129717349
+        ]
+      },
+      {
+        "id": "node.b.kappa",
+        "panel": "b",
+        "node": "kappa",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          3.9999999999999996,
+          88.20000010728836,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          3.4355559775710103,
+          88.76444412971735,
+          7.264444129717349
+        ]
+      },
+      {
+        "id": "node.b.interface",
+        "panel": "b",
+        "node": "interface",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          3.9999999999999996,
+          88.20000010728836,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          3.4355559775710103,
+          88.76444412971735,
+          7.264444129717349
+        ]
+      },
+      {
+        "id": "node.b.h",
+        "panel": "b",
+        "node": "h",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          3.9999999999999996,
+          88.20000010728836,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          3.4355559775710103,
+          88.76444412971735,
+          7.264444129717349
+        ]
+      },
+      {
+        "id": "node.b.dislocations",
+        "panel": "b",
+        "node": "dislocations",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          3.9999999999999996,
+          88.20000010728836,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          3.4355559775710103,
+          88.76444412971735,
+          7.264444129717349
+        ]
+      },
+      {
+        "id": "node.b.crack",
+        "panel": "b",
+        "node": "crack",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          3.9999999999999996,
+          88.20000010728836,
+          6.70000010728836
+        ],
+        "stroke_mm": [
+          0.5291667210271954,
+          0.5291667210271954
+        ],
+        "paint_envelope_mm": [
+          84.44166655794561,
+          2.9416665579456085,
+          89.25833354934275,
+          7.75833354934275
+        ]
+      },
+      {
+        "id": "node.c.gb",
+        "panel": "c",
+        "node": "gb",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          62.99999999999999,
+          6.700000107288361,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          3.4355559775710107,
+          62.435555977571006,
+          7.26444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.c.kappa",
+        "panel": "c",
+        "node": "kappa",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          62.99999999999999,
+          6.700000107288361,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          3.4355559775710107,
+          62.435555977571006,
+          7.26444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.c.interface",
+        "panel": "c",
+        "node": "interface",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          62.99999999999999,
+          6.700000107288361,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          3.4355559775710107,
+          62.435555977571006,
+          7.26444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.c.h",
+        "panel": "c",
+        "node": "h",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          62.99999999999999,
+          6.700000107288361,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          3.4355559775710107,
+          62.435555977571006,
+          7.26444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.c.dislocations",
+        "panel": "c",
+        "node": "dislocations",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          62.99999999999999,
+          6.700000107288361,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          3.4355559775710107,
+          62.435555977571006,
+          7.26444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.c.crack",
+        "panel": "c",
+        "node": "crack",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          62.99999999999999,
+          6.700000107288361,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.5291667210271954,
+          0.5291667210271954
+        ],
+        "paint_envelope_mm": [
+          2.9416665579456094,
+          61.9416665579456,
+          7.758333549342751,
+          66.75833354934274
+        ]
+      },
+      {
+        "id": "node.c.ahead",
+        "panel": "c",
+        "node": "ahead",
+        "kind": "component",
+        "bounds_mm": [
+          4,
+          62.99999999999999,
+          6.700000107288361,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.5291667210271954,
+          0.5291667210271954
+        ],
+        "paint_envelope_mm": [
+          2.9416665579456094,
+          61.9416665579456,
+          7.758333549342751,
+          66.75833354934274
+        ]
+      },
+      {
+        "id": "node.d.gb",
+        "panel": "d",
+        "node": "gb",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          62.99999999999999,
+          88.20000010728836,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          62.435555977571006,
+          88.76444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.d.kappa",
+        "panel": "d",
+        "node": "kappa",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          62.99999999999999,
+          88.20000010728836,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          62.435555977571006,
+          88.76444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.d.interface",
+        "panel": "d",
+        "node": "interface",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          62.99999999999999,
+          88.20000010728836,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          62.435555977571006,
+          88.76444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.d.h",
+        "panel": "d",
+        "node": "h",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          62.99999999999999,
+          88.20000010728836,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          62.435555977571006,
+          88.76444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.d.dislocations",
+        "panel": "d",
+        "node": "dislocations",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          62.99999999999999,
+          88.20000010728836,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.2822220112144947,
+          0.2822220112144947
+        ],
+        "paint_envelope_mm": [
+          84.93555597757101,
+          62.435555977571006,
+          88.76444412971735,
+          66.26444412971733
+        ]
+      },
+      {
+        "id": "node.d.crack",
+        "panel": "d",
+        "node": "crack",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          62.99999999999999,
+          88.20000010728836,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.5291667210271954,
+          0.5291667210271954
+        ],
+        "paint_envelope_mm": [
+          84.44166655794561,
+          61.9416665579456,
+          89.25833354934275,
+          66.75833354934274
+        ]
+      },
+      {
+        "id": "node.d.new_tip",
+        "panel": "d",
+        "node": "new_tip",
+        "kind": "component",
+        "bounds_mm": [
+          85.5,
+          62.99999999999999,
+          88.20000010728836,
+          65.70000010728835
+        ],
+        "stroke_mm": [
+          0.5291667210271954,
+          0.5291667210271954
+        ],
+        "paint_envelope_mm": [
+          84.44166655794561,
+          61.9416665579456,
+          89.25833354934275,
+          66.75833354934274
+        ]
+      }
+    ],
+    "text_bounds": {
+      "figure": "figure.benchmark-hydrogen-cracking",
+      "revision": "fixture-3",
+      "status": "inside",
+      "items": [
+        {
+          "panel": "a",
+          "node": null,
+          "index": 0,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.5px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            55.64809799194335,
+            33.45916748046874,
+            58.58797907829284
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 1,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            18.64809417724609,
+            23.117004394531246,
+            21.587975263595578
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 2,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            21.76809501647949,
+            18.060558319091793,
+            24.707976102828976
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 3,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            24.888093948364254,
+            22.25069999694824,
+            27.82797503471374
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 4,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            28.008096694946286,
+            25.13760375976562,
+            30.947977781295773
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 5,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            31.12809562683105,
+            15.605100631713865,
+            34.067976713180535
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "b",
+          "node": null,
+          "index": 6,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.5px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            55.64809799194335,
+            33.45916748046874,
+            58.58797907829284
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "b",
+          "node": null,
+          "index": 7,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            18.64809417724609,
+            23.117004394531246,
+            21.587975263595578
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "b",
+          "node": null,
+          "index": 8,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            21.76809501647949,
+            18.060558319091793,
+            24.707976102828976
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "b",
+          "node": null,
+          "index": 9,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            24.888093948364254,
+            22.25069999694824,
+            27.82797503471374
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "b",
+          "node": null,
+          "index": 10,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            28.008096694946286,
+            26.44083976745605,
+            30.947977781295773
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "b",
+          "node": null,
+          "index": 11,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            31.12809562683105,
+            15.605100631713865,
+            34.067976713180535
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "b",
+          "node": null,
+          "index": 12,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            34.24809265136718,
+            18.92599487304687,
+            37.18797373771667
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "b",
+          "node": null,
+          "index": 13,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            37.36809921264648,
+            28.024515151977536,
+            40.307980298995965
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "c",
+          "node": null,
+          "index": 14,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.5px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            55.64809799194335,
+            33.45916748046874,
+            58.58797907829284
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "c",
+          "node": null,
+          "index": 15,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            18.64809417724609,
+            23.117004394531246,
+            21.587975263595578
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "c",
+          "node": null,
+          "index": 16,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            21.76809501647949,
+            18.060558319091793,
+            24.707976102828976
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "c",
+          "node": null,
+          "index": 17,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            24.888093948364254,
+            22.25069999694824,
+            27.82797503471374
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "c",
+          "node": null,
+          "index": 18,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            28.008096694946286,
+            26.44083976745605,
+            30.947977781295773
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "c",
+          "node": null,
+          "index": 19,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            31.12809562683105,
+            15.605100631713865,
+            34.067976713180535
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "c",
+          "node": null,
+          "index": 20,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            34.24809265136718,
+            18.92599487304687,
+            37.18797373771667
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "c",
+          "node": null,
+          "index": 21,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            37.36809921264648,
+            28.024515151977536,
+            40.307980298995965
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "c",
+          "node": null,
+          "index": 22,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            40.48809814453124,
+            21.531192779541012,
+            43.42797923088073
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "d",
+          "node": null,
+          "index": 23,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.5px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            55.64809799194335,
+            33.45916748046874,
+            58.58797907829284
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "d",
+          "node": null,
+          "index": 24,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            18.64809417724609,
+            23.117004394531246,
+            21.587975263595578
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "d",
+          "node": null,
+          "index": 25,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            21.76809501647949,
+            18.060558319091793,
+            24.707976102828976
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "d",
+          "node": null,
+          "index": 26,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            24.888093948364254,
+            22.25069999694824,
+            27.82797503471374
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "d",
+          "node": null,
+          "index": 27,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            28.008096694946286,
+            26.44083976745605,
+            30.947977781295773
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "d",
+          "node": null,
+          "index": 28,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            31.12809562683105,
+            19.9373607635498,
+            34.067976713180535
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "d",
+          "node": null,
+          "index": 29,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            34.24809265136718,
+            22.392827987670895,
+            37.18797373771667
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "d",
+          "node": null,
+          "index": 30,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            37.36809921264648,
+            28.024515151977536,
+            40.307980298995965
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "d",
+          "node": null,
+          "index": 31,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            1.9999999999999998,
+            40.48809814453124,
+            22.106031417846676,
+            43.42797923088073
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        }
+      ]
+    },
+    "findings": [
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.gb"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.kappa"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.interface"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.h"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.b.gb"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.b.kappa"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.b.interface"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.b.h"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.b.dislocations"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.b.crack"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.c.gb"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.c.kappa"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.c.interface"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.c.h"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.c.dislocations"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.c.crack"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.c.ahead"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.d.gb"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.d.kappa"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.d.interface"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.d.h"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.d.dislocations"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.d.crack"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.d.new_tip"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.gb",
+          "node.a.kappa"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.gb",
+          "node.a.interface"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.gb",
+          "node.a.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.kappa",
+          "node.a.interface"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.kappa",
+          "node.a.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.interface",
+          "node.a.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.gb",
+          "node.b.kappa"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.gb",
+          "node.b.interface"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.gb",
+          "node.b.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.gb",
+          "node.b.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.gb",
+          "node.b.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.kappa",
+          "node.b.interface"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.kappa",
+          "node.b.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.kappa",
+          "node.b.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.kappa",
+          "node.b.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.interface",
+          "node.b.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.interface",
+          "node.b.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.interface",
+          "node.b.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.h",
+          "node.b.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.h",
+          "node.b.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.b.dislocations",
+          "node.b.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.gb",
+          "node.c.kappa"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.gb",
+          "node.c.interface"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.gb",
+          "node.c.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.gb",
+          "node.c.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.gb",
+          "node.c.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.gb",
+          "node.c.ahead"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.kappa",
+          "node.c.interface"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.kappa",
+          "node.c.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.kappa",
+          "node.c.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.kappa",
+          "node.c.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.kappa",
+          "node.c.ahead"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.interface",
+          "node.c.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.interface",
+          "node.c.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.interface",
+          "node.c.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.interface",
+          "node.c.ahead"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.h",
+          "node.c.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.h",
+          "node.c.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.h",
+          "node.c.ahead"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.dislocations",
+          "node.c.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.dislocations",
+          "node.c.ahead"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.c.crack",
+          "node.c.ahead"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.gb",
+          "node.d.kappa"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.gb",
+          "node.d.interface"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.gb",
+          "node.d.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.gb",
+          "node.d.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.gb",
+          "node.d.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.gb",
+          "node.d.new_tip"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.kappa",
+          "node.d.interface"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.kappa",
+          "node.d.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.kappa",
+          "node.d.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.kappa",
+          "node.d.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.kappa",
+          "node.d.new_tip"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.interface",
+          "node.d.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.interface",
+          "node.d.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.interface",
+          "node.d.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.interface",
+          "node.d.new_tip"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.h",
+          "node.d.dislocations"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.h",
+          "node.d.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.h",
+          "node.d.new_tip"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.dislocations",
+          "node.d.crack"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.dislocations",
+          "node.d.new_tip"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.d.crack",
+          "node.d.new_tip"
+        ]
+      }
+    ],
+    "scope": "Unclipped geometry boxes; ink/marker extents and overlapping boxes need raster or human inspection."
+  },
+  "comparison": {
+    "source_sha256": "16b7d1156dd593b8064a773a3154723b512686fb1613dff41ba981993a6d0118",
+    "png_sha256": {
+      "chrome": "1b44af33f736ca41cf21980046f727313c7c0d07b24f9ed3ba1b659c2035738b",
+      "sharp": "fdebadbeb498b0a0c194c002c827d9a2d572d260d0367b82ee358231983e6e19"
+    },
+    "versions": {
+      "chrome": {
+        "chrome": "158.0.8127.37",
+        "playwright": "1.64.1"
+      },
+      "sharp": {
+        "sharp": "0.35.5",
+        "librsvg": "2.63.2",
+        "libvips": "8.18.7",
+        "node": "24.22.3"
+      }
+    },
+    "plan": {
+      "pixels": [
+        980,
+        715
+      ],
+      "dpi": 150.0,
+      "ppm": 5906,
+      "rounding": "nearest_half_up",
+      "width_mm": 166.0,
+      "height_mm": 121.0
+    },
+    "results": [
+      {
+        "feature": "figure",
+        "id": "figure.benchmark-hydrogen-cracking",
+        "status": "review_required",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193877551020408,
+        "boxes_px": [
+          [
+            23,
+            23,
+            956,
+            690
+          ],
+          [
+            23,
+            23,
+            956,
+            690
+          ]
+        ],
+        "ink_pixels": 34413,
+        "iou": 0.5267195536570483,
+        "ink_mae": 0.23810605849096775
+      },
+      {
+        "feature": "viewport",
+        "id": "a",
+        "status": "within_tolerance",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193877551020408,
+        "boxes_px": [
+          [
+            23,
+            23,
+            475,
+            342
+          ],
+          [
+            23,
+            23,
+            475,
+            342
+          ]
+        ],
+        "ink_pixels": 6844,
+        "iou": 0.5737872589129164,
+        "ink_mae": 0.2157582807134153
+      },
+      {
+        "feature": "diagnostic_text",
+        "id": "a",
+        "status": "review_required",
+        "bbox_delta_mm": 0.8469387755102041,
+        "tolerance_mm": 0.7693877551020408,
+        "boxes_px": [
+          [
+            34,
+            126,
+            199,
+            331
+          ],
+          [
+            34,
+            126,
+            194,
+            332
+          ]
+        ],
+        "ink_pixels": 4486,
+        "iou": 0.3499777084262149,
+        "ink_mae": 0.32697979771489516
+      },
+      {
+        "feature": "clip_loss",
+        "id": "a",
+        "status": "within_tolerance",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193877551020408,
+        "boxes_px": [
+          [
+            22,
+            23,
+            40,
+            40
+          ],
+          [
+            22,
+            23,
+            40,
+            40
+          ]
+        ],
+        "ink_pixels": 53,
+        "iou": 1,
+        "ink_mae": 0.012578616352201259
+      },
+      {
+        "feature": "viewport",
+        "id": "b",
+        "status": "review_required",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193877551020408,
+        "boxes_px": [
+          [
+            504,
+            23,
+            956,
+            342
+          ],
+          [
+            504,
+            23,
+            956,
+            342
+          ]
+        ],
+        "ink_pixels": 8636,
+        "iou": 0.5312644742936544,
+        "ink_mae": 0.23494022589736838
+      },
+      {
+        "feature": "diagnostic_text",
+        "id": "b",
+        "status": "review_required",
+        "bbox_delta_mm": 1.0163265306122449,
+        "tolerance_mm": 0.7693877551020408,
+        "boxes_px": [
+          [
+            515,
+            126,
+            681,
+            331
+          ],
+          [
+            515,
+            126,
+            675,
+            332
+          ]
+        ],
+        "ink_pixels": 6192,
+        "iou": 0.34689922480620156,
+        "ink_mae": 0.3259964364729527
+      },
+      {
+        "feature": "clip_loss",
+        "id": "b",
+        "status": "within_tolerance",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193877551020408,
+        "boxes_px": [
+          [
+            503,
+            22,
+            522,
+            41
+          ],
+          [
+            503,
+            22,
+            522,
+            41
+          ]
+        ],
+        "ink_pixels": 76,
+        "iou": 1,
+        "ink_mae": 0.026625386996904025
+      },
+      {
+        "feature": "viewport",
+        "id": "c",
+        "status": "review_required",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193877551020408,
+        "boxes_px": [
+          [
+            23,
+            372,
+            475,
+            690
+          ],
+          [
+            23,
+            372,
+            475,
+            690
+          ]
+        ],
+        "ink_pixels": 9317,
+        "iou": 0.5127186862724052,
+        "ink_mae": 0.24645763138714039
+      },
+      {
+        "feature": "diagnostic_text",
+        "id": "c",
+        "status": "review_required",
+        "bbox_delta_mm": 1.0163265306122449,
+        "tolerance_mm": 0.7693877551020408,
+        "boxes_px": [
+          [
+            34,
+            474,
+            199,
+            679
+          ],
+          [
+            34,
+            474,
+            193,
+            680
+          ]
+        ],
+        "ink_pixels": 6890,
+        "iou": 0.34107402031930334,
+        "ink_mae": 0.3317895595587049
+      },
+      {
+        "feature": "clip_loss",
+        "id": "c",
+        "status": "within_tolerance",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193877551020408,
+        "boxes_px": [
+          [
+            22,
+            370,
+            41,
+            389
+          ],
+          [
+            22,
+            370,
+            41,
+            389
+          ]
+        ],
+        "ink_pixels": 76,
+        "iou": 0.9868421052631579,
+        "ink_mae": 0.02199862401100791
+      },
+      {
+        "feature": "viewport",
+        "id": "d",
+        "status": "review_required",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193877551020408,
+        "boxes_px": [
+          [
+            504,
+            372,
+            956,
+            690
+          ],
+          [
+            504,
+            372,
+            956,
+            690
+          ]
+        ],
+        "ink_pixels": 9616,
+        "iou": 0.5027038269550749,
+        "ink_mae": 0.24876295498787424
+      },
+      {
+        "feature": "diagnostic_text",
+        "id": "d",
+        "status": "review_required",
+        "bbox_delta_mm": 0.8469387755102041,
+        "tolerance_mm": 0.7693877551020408,
+        "boxes_px": [
+          [
+            515,
+            474,
+            681,
+            679
+          ],
+          [
+            515,
+            474,
+            676,
+            680
+          ]
+        ],
+        "ink_pixels": 7192,
+        "iou": 0.33551167964404893,
+        "ink_mae": 0.3312238725671952
+      },
+      {
+        "feature": "clip_loss",
+        "id": "d",
+        "status": "within_tolerance",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193877551020408,
+        "boxes_px": [
+          [
+            503,
+            370,
+            522,
+            389
+          ],
+          [
+            503,
+            370,
+            522,
+            389
+          ]
+        ],
+        "ink_pixels": 77,
+        "iou": 1,
+        "ink_mae": 0.02196757490875138
+      }
+    ],
+    "absent": [
+      "text",
+      "path",
+      "connector",
+      "arrow",
+      "image"
+    ],
+    "metrics": {
+      "ink_threshold_on_white": 240,
+      "min_iou": 0.55,
+      "max_ink_mae": 0.22,
+      "clip_loss": "Raster difference, within the figure only. Empty means below threshold."
+    }
+  },
+  "preflight": {
+    "status": "blocked",
+    "reasons": [
+      "diagnostic_only",
+      "revision_or_review_incomplete",
+      "scientific_review",
+      "visual_review",
+      "publication_review",
+      "human_signoff",
+      "open_review_findings",
+      "geometry_review",
+      "cross_engine_review",
+      "clipped_scene_ink_review",
+      "output_not_signed_as_measured:chrome.png",
+      "output_not_signed_as_measured:sharp.png"
+    ],
+    "mode": "diagnostic",
+    "revision": "fixture-3",
+    "source_sha256": "16b7d1156dd593b8064a773a3154723b512686fb1613dff41ba981993a6d0118",
+    "source_canvas_mm": {
+      "width_mm": 166,
+      "height_mm": 121
+    },
+    "svg_editable_nodes": 24,
+    "artifacts": [
+      {
+        "path": "chrome.png",
+        "sha256": "1b44af33f736ca41cf21980046f727313c7c0d07b24f9ed3ba1b659c2035738b",
+        "format": "png",
+        "backend": "chrome",
+        "versions": {
+          "chrome": "158.0.8127.37",
+          "playwright": "1.64.1"
+        },
+        "pixels": [
+          980,
+          715
+        ],
+        "density_ppm": [
+          5906,
+          5906
+        ],
+        "physical_mm": [
+          165.9329495428378,
+          121.06332543176431
+        ],
+        "editable_objects": 0
+      },
+      {
+        "path": "sharp.png",
+        "sha256": "fdebadbeb498b0a0c194c002c827d9a2d572d260d0367b82ee358231983e6e19",
+        "format": "png",
+        "backend": "sharp",
+        "versions": {
+          "sharp": "0.35.5",
+          "librsvg": "2.63.2",
+          "libvips": "8.18.7",
+          "node": "24.22.3"
+        },
+        "pixels": [
+          980,
+          715
+        ],
+        "density_ppm": [
+          5906,
+          5906
+        ],
+        "physical_mm": [
+          165.9329495428378,
+          121.06332543176431
+        ],
+        "editable_objects": 0
+      }
+    ],
+    "human_review": "pending",
+    "review_status": {
+      "scientific": "not_checked",
+      "visual": "not_checked",
+      "publication": "not_checked"
+    },
+    "source_bitmaps": []
+  }
+}

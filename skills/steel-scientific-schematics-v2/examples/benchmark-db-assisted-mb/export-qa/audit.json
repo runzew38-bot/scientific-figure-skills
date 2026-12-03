@@ -1,0 +1,1213 @@
+{
+  "receipts": [
+    {
+      "figure_id": "benchmark-db-assisted-mb",
+      "revision": "fixture-4",
+      "mode": "diagnostic",
+      "path": "chrome.png",
+      "source_sha256": "480488b1f7a47cb49fb876ca249f7330f3f6deff0ea1cb9989e8f9e9ea2cea62",
+      "format": "png",
+      "backend": "chrome",
+      "width_mm": 93,
+      "height_mm": 68,
+      "plan": {
+        "pixels": [
+          549,
+          402
+        ],
+        "dpi": 150.0,
+        "ppm": 5906,
+        "rounding": "nearest_half_up",
+        "width_mm": 93.0,
+        "height_mm": 68.0
+      },
+      "inspection": {
+        "pixels": [
+          549,
+          402
+        ],
+        "density_ppm": [
+          5906,
+          5906
+        ]
+      },
+      "editable_objects": [],
+      "versions": {
+        "chrome": "158.0.8127.37",
+        "playwright": "1.64.1"
+      },
+      "sha256": "2f9ba7ccf550cf1983eb5118c29761d776f66d3200e70880d61d7920eaa9b927"
+    },
+    {
+      "figure_id": "benchmark-db-assisted-mb",
+      "revision": "fixture-4",
+      "mode": "diagnostic",
+      "path": "sharp.png",
+      "source_sha256": "480488b1f7a47cb49fb876ca249f7330f3f6deff0ea1cb9989e8f9e9ea2cea62",
+      "format": "png",
+      "backend": "sharp",
+      "width_mm": 93,
+      "height_mm": 68,
+      "plan": {
+        "pixels": [
+          549,
+          402
+        ],
+        "dpi": 150.0,
+        "ppm": 5906,
+        "rounding": "nearest_half_up",
+        "width_mm": 93.0,
+        "height_mm": 68.0
+      },
+      "inspection": {
+        "pixels": [
+          549,
+          402
+        ],
+        "density_ppm": [
+          5906,
+          5906
+        ]
+      },
+      "editable_objects": [],
+      "versions": {
+        "sharp": "0.35.5",
+        "librsvg": "2.63.2",
+        "libvips": "8.18.7",
+        "node": "24.22.3"
+      },
+      "sha256": "9c8e72fc5d506bb34c9106a3fb201494d58a23841cd896e851daf780cf5d0ec4"
+    }
+  ],
+  "pdf_backend": {
+    "name": "inkscape",
+    "roles": [
+      "vector_editor",
+      "pdf_export"
+    ],
+    "operations": [
+      "render_pdf"
+    ],
+    "status": "unavailable",
+    "versions": {},
+    "reason": "Inkscape executable unavailable (set SFD_INKSCAPE)"
+  },
+  "geometry": {
+    "source_sha256": "480488b1f7a47cb49fb876ca249f7330f3f6deff0ea1cb9989e8f9e9ea2cea62",
+    "status": "measured",
+    "backend": "chrome",
+    "versions": {
+      "chrome": "158.0.8127.37",
+      "playwright": "1.64.1"
+    },
+    "geometry": [
+      {
+        "id": "node.a.dc",
+        "panel": "a",
+        "node": "dc",
+        "kind": "component",
+        "bounds_mm": [
+          4.000000000000001,
+          4.000000000000001,
+          7.000000000000002,
+          7.000000000000002
+        ],
+        "stroke_mm": [
+          0.28222200000000003,
+          0.28222200000000003
+        ],
+        "paint_envelope_mm": [
+          3.435556000000001,
+          3.435556000000001,
+          7.564444000000002,
+          7.564444000000002
+        ]
+      },
+      {
+        "id": "node.a.ddws",
+        "panel": "a",
+        "node": "ddws",
+        "kind": "component",
+        "bounds_mm": [
+          4.000000000000001,
+          4.000000000000001,
+          7.000000000000002,
+          7.000000000000002
+        ],
+        "stroke_mm": [
+          0.28222200000000003,
+          0.28222200000000003
+        ],
+        "paint_envelope_mm": [
+          3.435556000000001,
+          3.435556000000001,
+          7.564444000000002,
+          7.564444000000002
+        ]
+      },
+      {
+        "id": "node.a.primary",
+        "panel": "a",
+        "node": "primary",
+        "kind": "component",
+        "bounds_mm": [
+          4.000000000000001,
+          4.000000000000001,
+          7.000000000000002,
+          7.000000000000002
+        ],
+        "stroke_mm": [
+          0.28222200000000003,
+          0.28222200000000003
+        ],
+        "paint_envelope_mm": [
+          3.435556000000001,
+          3.435556000000001,
+          7.564444000000002,
+          7.564444000000002
+        ]
+      },
+      {
+        "id": "node.a.secondary",
+        "panel": "a",
+        "node": "secondary",
+        "kind": "component",
+        "bounds_mm": [
+          4.000000000000001,
+          4.000000000000001,
+          7.000000000000002,
+          7.000000000000002
+        ],
+        "stroke_mm": [
+          0.28222200000000003,
+          0.28222200000000003
+        ],
+        "paint_envelope_mm": [
+          3.435556000000001,
+          3.435556000000001,
+          7.564444000000002,
+          7.564444000000002
+        ]
+      },
+      {
+        "id": "node.a.localization",
+        "panel": "a",
+        "node": "localization",
+        "kind": "component",
+        "bounds_mm": [
+          4.000000000000001,
+          4.000000000000001,
+          7.000000000000002,
+          7.000000000000002
+        ],
+        "stroke_mm": [
+          0.28222200000000003,
+          0.28222200000000003
+        ],
+        "paint_envelope_mm": [
+          3.435556000000001,
+          3.435556000000001,
+          7.564444000000002,
+          7.564444000000002
+        ]
+      },
+      {
+        "id": "node.a.h",
+        "panel": "a",
+        "node": "h",
+        "kind": "component",
+        "bounds_mm": [
+          4.000000000000001,
+          4.000000000000001,
+          7.000000000000002,
+          7.000000000000002
+        ],
+        "stroke_mm": [
+          0.28222200000000003,
+          0.28222200000000003
+        ],
+        "paint_envelope_mm": [
+          3.435556000000001,
+          3.435556000000001,
+          7.564444000000002,
+          7.564444000000002
+        ]
+      },
+      {
+        "id": "node.a.db",
+        "panel": "a",
+        "node": "db",
+        "kind": "component",
+        "bounds_mm": [
+          4.000000000000001,
+          4.000000000000001,
+          7.000000000000002,
+          7.000000000000002
+        ],
+        "stroke_mm": [
+          0.5291670000000002,
+          0.5291670000000002
+        ],
+        "paint_envelope_mm": [
+          2.9416660000000006,
+          2.9416660000000006,
+          8.058334000000002,
+          8.058334000000002
+        ]
+      },
+      {
+        "id": "node.a.mb",
+        "panel": "a",
+        "node": "mb",
+        "kind": "component",
+        "bounds_mm": [
+          24.000000000000004,
+          4.000000000000001,
+          27.000000000000004,
+          7.000000000000002
+        ],
+        "stroke_mm": [
+          0.5291670000000002,
+          0.5291670000000002
+        ],
+        "paint_envelope_mm": [
+          22.941666000000005,
+          2.9416660000000006,
+          28.058334000000002,
+          8.058334000000002
+        ]
+      },
+      {
+        "id": "node.a.label_mb",
+        "panel": "a",
+        "node": "label_mb",
+        "kind": "text",
+        "bounds_mm": [
+          26.000000000000004,
+          9.35407876968384,
+          30.46627616882325,
+          12.529184341430668
+        ],
+        "stroke_mm": null,
+        "font": "Arial",
+        "font_usage": {
+          "status": "pass",
+          "requested": "Arial",
+          "actual": [
+            "Arial"
+          ]
+        }
+      },
+      {
+        "id": "node.a.assist",
+        "panel": "a",
+        "node": "assist",
+        "kind": "connector",
+        "bounds_mm": [
+          4.000000000000001,
+          4.000000000000001,
+          24.000000000000004,
+          4.000000000000001
+        ],
+        "stroke_mm": [
+          0.5291670000000002,
+          0.5291670000000002
+        ],
+        "paint_envelope_mm": [
+          -0.4901308889617022,
+          -0.4901308889617022,
+          28.49013088896171,
+          8.490130888961705
+        ],
+        "endpoints_mm": [
+          [
+            4.000000000000001,
+            4.000000000000001
+          ],
+          [
+            24.000000000000004,
+            4.000000000000001
+          ]
+        ]
+      }
+    ],
+    "text_bounds": {
+      "figure": "figure.benchmark-db-assisted-mb",
+      "revision": "fixture-4",
+      "status": "inside",
+      "items": [
+        {
+          "panel": "a",
+          "node": "label_mb",
+          "index": 0,
+          "font": {
+            "family": "Arial",
+            "size": "2.82222px"
+          },
+          "bounds": [
+            22.000000000000004,
+            5.35407876968384,
+            26.46627616882325,
+            8.529184341430668
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "pass",
+            "requested": "Arial",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 1,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.5px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            55.61867141723634,
+            33.36657142639161,
+            58.529185056686416
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 2,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            18.61867141723633,
+            23.20103454589844,
+            21.529185056686405
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 3,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            21.738670349121097,
+            18.175024032592777,
+            24.649183988571174
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 4,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            24.8586711883545,
+            19.763437271118168,
+            27.769184827804573
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 5,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            27.978670120239265,
+            17.599039077758793,
+            30.889183759689338
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 6,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            31.098670959472663,
+            20.920486450195316,
+            34.009182453155525
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 7,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            34.21866989135743,
+            26.974702835083015,
+            37.1291835308075
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 8,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            37.33867263793946,
+            33.62774848937989,
+            40.24918627738953
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 9,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            40.458671569824226,
+            35.071525573730476,
+            43.3691852092743
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        },
+        {
+          "panel": "a",
+          "node": null,
+          "index": 10,
+          "font": {
+            "family": "sans-serif",
+            "size": "2.6px"
+          },
+          "bounds": [
+            2.0000000000000013,
+            43.57867050170899,
+            16.299894332885746,
+            46.489184141159065
+          ],
+          "viewport": [
+            0,
+            0,
+            85,
+            60
+          ],
+          "status": "inside",
+          "font_usage": {
+            "status": "generic_resolved",
+            "requested": "sans-serif",
+            "actual": [
+              "Arial"
+            ]
+          }
+        }
+      ]
+    },
+    "findings": [
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.dc"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.ddws"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.primary"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.secondary"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.localization"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.h"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.db"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.mb"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "page_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.assist"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "panel_geometry_ink",
+        "status": "requires_measurement",
+        "objects": [
+          "node.a.assist"
+        ],
+        "reason": "Stroke or marker near boundary"
+      },
+      {
+        "check": "endpoint_offset",
+        "status": "pass",
+        "objects": [
+          "node.a.assist"
+        ],
+        "max_mm": 3.66205343881779e-15
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.dc",
+          "node.a.ddws"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.dc",
+          "node.a.primary"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.dc",
+          "node.a.secondary"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.dc",
+          "node.a.localization"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.dc",
+          "node.a.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.dc",
+          "node.a.db"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.ddws",
+          "node.a.primary"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.ddws",
+          "node.a.secondary"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.ddws",
+          "node.a.localization"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.ddws",
+          "node.a.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.ddws",
+          "node.a.db"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.primary",
+          "node.a.secondary"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.primary",
+          "node.a.localization"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.primary",
+          "node.a.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.primary",
+          "node.a.db"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.secondary",
+          "node.a.localization"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.secondary",
+          "node.a.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.secondary",
+          "node.a.db"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.localization",
+          "node.a.h"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.localization",
+          "node.a.db"
+        ]
+      },
+      {
+        "check": "collision_candidate",
+        "status": "review_required",
+        "objects": [
+          "node.a.h",
+          "node.a.db"
+        ]
+      }
+    ],
+    "scope": "Unclipped geometry boxes; ink/marker extents and overlapping boxes need raster or human inspection."
+  },
+  "comparison": {
+    "source_sha256": "480488b1f7a47cb49fb876ca249f7330f3f6deff0ea1cb9989e8f9e9ea2cea62",
+    "png_sha256": {
+      "chrome": "2f9ba7ccf550cf1983eb5118c29761d776f66d3200e70880d61d7920eaa9b927",
+      "sharp": "9c8e72fc5d506bb34c9106a3fb201494d58a23841cd896e851daf780cf5d0ec4"
+    },
+    "versions": {
+      "chrome": {
+        "chrome": "158.0.8127.37",
+        "playwright": "1.64.1"
+      },
+      "sharp": {
+        "sharp": "0.35.5",
+        "librsvg": "2.63.2",
+        "libvips": "8.18.7",
+        "node": "24.22.3"
+      }
+    },
+    "plan": {
+      "pixels": [
+        549,
+        402
+      ],
+      "dpi": 150.0,
+      "ppm": 5906,
+      "rounding": "nearest_half_up",
+      "width_mm": 93.0,
+      "height_mm": 68.0
+    },
+    "results": [
+      {
+        "feature": "figure",
+        "id": "figure.benchmark-db-assisted-mb",
+        "status": "review_required",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193989071038251,
+        "boxes_px": [
+          [
+            23,
+            23,
+            525,
+            377
+          ],
+          [
+            23,
+            23,
+            525,
+            377
+          ]
+        ],
+        "ink_pixels": 12781,
+        "iou": 0.5160785541037477,
+        "ink_mae": 0.24416431048334103
+      },
+      {
+        "feature": "viewport",
+        "id": "a",
+        "status": "review_required",
+        "bbox_delta_mm": 0.0,
+        "tolerance_mm": 0.5193989071038251,
+        "boxes_px": [
+          [
+            23,
+            23,
+            525,
+            377
+          ],
+          [
+            23,
+            23,
+            525,
+            377
+          ]
+        ],
+        "ink_pixels": 12781,
+        "iou": 0.5160785541037477,
+        "ink_mae": 0.24416431048334103
+      },
+      {
+        "feature": "diagnostic_text",
+        "id": "a",
+        "status": "review_required",
+        "bbox_delta_mm": 2.202185792349727,
+        "tolerance_mm": 0.7693989071038251,
+        "boxes_px": [
+          [
+            35,
+            137,
+            228,
+            365
+          ],
+          [
+            35,
+            137,
+            215,
+            366
+          ]
+        ],
+        "ink_pixels": 9250,
+        "iou": 0.3348108108108108,
+        "ink_mae": 0.33210839074368487
+      },
+      {
+        "feature": "clip_loss",
+        "id": "a",
+        "status": "within_tolerance",
+        "bbox_delta_mm": 0.16939890710382513,
+        "tolerance_mm": 0.5193989071038251,
+        "boxes_px": [
+          [
+            22,
+            15,
+            160,
+            43
+          ],
+          [
+            22,
+            16,
+            160,
+            43
+          ]
+        ],
+        "ink_pixels": 357,
+        "iou": 0.9915966386554622,
+        "ink_mae": 0.02052690357188627
+      },
+      {
+        "feature": "text",
+        "id": "node.a.label_mb",
+        "status": "within_tolerance",
+        "bbox_delta_mm": 0.16939890710382513,
+        "tolerance_mm": 0.7693989071038251,
+        "boxes_px": [
+          [
+            154,
+            59,
+            177,
+            70
+          ],
+          [
+            154,
+            59,
+            177,
+            71
+          ]
+        ],
+        "ink_pixels": 217,
+        "iou": 0.8525345622119815,
+        "ink_mae": 0.12321918014517635
+      },
+      {
+        "feature": "arrow",
+        "id": "node.a.assist",
+        "status": "within_tolerance",
+        "bbox_delta_mm": 0.16939890710382513,
+        "tolerance_mm": 0.5193989071038251,
+        "boxes_px": [
+          [
+            127,
+            23,
+            143,
+            31
+          ],
+          [
+            127,
+            24,
+            143,
+            31
+          ]
+        ],
+        "ink_pixels": 54,
+        "iou": 0.9259259259259259,
+        "ink_mae": 0.015202130234809973
+      },
+      {
+        "feature": "connector",
+        "id": "node.a.assist",
+        "status": "within_tolerance",
+        "bbox_delta_mm": 0.16939890710382513,
+        "tolerance_mm": 0.5193989071038251,
+        "boxes_px": [
+          [
+            23,
+            23,
+            141,
+            25
+          ],
+          [
+            23,
+            24,
+            141,
+            25
+          ]
+        ],
+        "ink_pixels": 357,
+        "iou": 0.6666666666666666,
+        "ink_mae": 0.009457900807381776
+      }
+    ],
+    "absent": [
+      "path",
+      "image"
+    ],
+    "metrics": {
+      "ink_threshold_on_white": 240,
+      "min_iou": 0.55,
+      "max_ink_mae": 0.22,
+      "clip_loss": "Raster difference, within the figure only. Empty means below threshold."
+    }
+  },
+  "preflight": {
+    "status": "blocked",
+    "reasons": [
+      "diagnostic_only",
+      "revision_or_review_incomplete",
+      "scientific_review",
+      "visual_review",
+      "publication_review",
+      "human_signoff",
+      "open_review_findings",
+      "geometry_review",
+      "cross_engine_review",
+      "clipped_scene_ink_review",
+      "output_not_signed_as_measured:chrome.png",
+      "sharp_font_identity_requires_measurement",
+      "output_not_signed_as_measured:sharp.png"
+    ],
+    "mode": "diagnostic",
+    "revision": "fixture-4",
+    "source_sha256": "480488b1f7a47cb49fb876ca249f7330f3f6deff0ea1cb9989e8f9e9ea2cea62",
+    "source_canvas_mm": {
+      "width_mm": 93,
+      "height_mm": 68
+    },
+    "svg_editable_nodes": 10,
+    "artifacts": [
+      {
+        "path": "chrome.png",
+        "sha256": "2f9ba7ccf550cf1983eb5118c29761d776f66d3200e70880d61d7920eaa9b927",
+        "format": "png",
+        "backend": "chrome",
+        "versions": {
+          "chrome": "158.0.8127.37",
+          "playwright": "1.64.1"
+        },
+        "pixels": [
+          549,
+          402
+        ],
+        "density_ppm": [
+          5906,
+          5906
+        ],
+        "physical_mm": [
+          92.9563156112428,
+          68.06637317981713
+        ],
+        "editable_objects": 0
+      },
+      {
+        "path": "sharp.png",
+        "sha256": "9c8e72fc5d506bb34c9106a3fb201494d58a23841cd896e851daf780cf5d0ec4",
+        "format": "png",
+        "backend": "sharp",
+        "versions": {
+          "sharp": "0.35.5",
+          "librsvg": "2.63.2",
+          "libvips": "8.18.7",
+          "node": "24.22.3"
+        },
+        "pixels": [
+          549,
+          402
+        ],
+        "density_ppm": [
+          5906,
+          5906
+        ],
+        "physical_mm": [
+          92.9563156112428,
+          68.06637317981713
+        ],
+        "editable_objects": 0
+      }
+    ],
+    "human_review": "pending",
+    "review_status": {
+      "scientific": "not_checked",
+      "visual": "not_checked",
+      "publication": "not_checked"
+    },
+    "source_bitmaps": []
+  }
+}

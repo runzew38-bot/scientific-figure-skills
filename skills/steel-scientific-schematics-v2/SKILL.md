@@ -1,8 +1,8 @@
 ---
 name: steel-scientific-schematics-v2
-description: 为钢铁与材料机理图建立或审查 Scientific Figure Designer 2.0 的科学论断、构图、可编辑场景、分图演化及验收记录。适用于结构化设计和接口核查。支持离线校验、可编辑 SVG 渲染和带水印的诊断预览。
+description: 为钢铁与材料机理图建立或审查 Scientific Figure Designer 2.0 的科学论断、构图、可编辑场景、分图演化及验收记录。支持可编辑 SVG、带水印的诊断预览、按尺寸导出 PNG、跨引擎测量与出版预检。
 metadata:
-  version: "2.0.0-m2.1.1"
+  version: "2.0.0-m2.2"
 ---
 
 # Scientific Figure Designer 2.0
@@ -31,6 +31,8 @@ metadata:
 - 最终通过需要实际输出、同版本的三项审查通过及用户验收。科学失败或硬性失败直接否决。缺资料、无输出或未审一律不得标记通过。
 
 ## 案例与校验
+
+从本 Skill 根目录运行 `python -B scripts/render_delivery.py probe` 查看当前环境的后端和版本。通过 `png`、`pdf` 或 `audit` 子命令从已验证的 SVG 导出，参见[导出与出版预检](modules/scientific-rendering.md#导出与出版预检)。三个案例的 `export-qa/` 目录各含两张 150 DPI 诊断 PNG 和可复核的 `audit.json`。
 
 [DB 辅助 MB 形核](examples/benchmark-db-assisted-mb/fixture.json)使用单幅状态。[氢辅助沿晶开裂](examples/benchmark-hydrogen-cracking/fixture.json)使用四个相继状态。两例均来自任务说明。组件采用符号占位。案例 A 还含可编辑文字与关系连接器，案例 B 显式追踪裂纹合并。案例 A 的连接器绑定 DB 与 MB。MB 的标签采用独立的文字基线偏移，可用浏览器检查其分图边界。案例 B 的四幅视口共用同一局部坐标空间。平移量、画布、字号与线宽均为版面测试值。几何和原文细节待核，验收为 `pending`。
 
