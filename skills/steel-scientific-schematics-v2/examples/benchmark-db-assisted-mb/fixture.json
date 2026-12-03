@@ -1,7 +1,7 @@
 {
   "mechanism": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "question": "DB 如何参与 MB 形核？",
     "claim": {
       "text": "给定机制提出 DB 辅助 MB 形核，并涉及氢诱导应变局部化。",
@@ -141,7 +141,7 @@
   },
   "visual": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "style_references": [],
     "archetype": "局部形核",
     "reading_direction": "single_focus",
@@ -168,14 +168,15 @@
       "panel_aspect_ratio": 1.416667,
       "rows": 1,
       "columns": 1,
-      "placement": {"a": {"row": 1, "column": 1}}
+      "placement": {
+        "a": {"row": 1, "column": 1, "viewport": {"x_mm": 4, "y_mm": 4, "width_mm": 85, "height_mm": 60}}
+      }
     }
   },
   "scene": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "scene_id": "base",
-    "canvas": {"width_mm": 85, "height_mm": 60},
     "coordinates": {"units": "layout_mm", "origin": "top_left", "x_positive": "right", "y_positive": "down"},
     "layers": ["context", "focus"],
     "objects": [
@@ -192,7 +193,8 @@
         "style": {"fill": null, "stroke": "ink", "line": "strong"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "mb",
@@ -203,11 +205,12 @@
           "parameters": {"state": "nucleation"},
           "component_version": "symbol-1"
         },
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
+        "transform": {"translate": [20, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": null, "stroke": "accent", "line": "strong"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "dc",
@@ -222,7 +225,8 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "ddws",
@@ -237,7 +241,8 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "primary",
@@ -252,7 +257,8 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "secondary",
@@ -267,7 +273,8 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "localization",
@@ -282,7 +289,8 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "h",
@@ -297,18 +305,20 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "label_mb",
         "scientific_ids": ["mb"],
         "layer": "focus",
-        "transform": {"translate": [0, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
+        "transform": {"translate": [20, 0], "rotate_deg": 0, "scale": [1, 1], "pivot": [0, 0]},
         "style": {"fill": "ink", "stroke": null, "line": null},
         "anchors": {"origin": [0, 0]},
         "editable": ["text", "transform", "style"],
         "node_type": "text",
-        "text": {"content": "MB", "font_family": "Arial", "size_pt": 8, "align": "start"}
+        "text": {"content": "MB", "font_family": "Arial", "size_pt": 8, "align": "start"},
+        "semantic_role": "annotation"
       },
       {
         "id": "assist",
@@ -324,14 +334,35 @@
           "start": {"node_id": "db", "anchor": "origin"},
           "end": {"node_id": "mb", "anchor": "origin"},
           "arrow": "open",
-          "line_semantics": "causal"
-        }
+          "line_semantics": "causal",
+          "routing": {"type": "straight"}
+        },
+        "semantic_role": "scientific"
+      }
+    ],
+    "panel_canvas": {"width_mm": 85, "height_mm": 60},
+    "figure_canvas": {"width_mm": 93, "height_mm": 68},
+    "component_registry": [
+      {
+        "component_id": "symbol",
+        "component_version": "symbol-1",
+        "parameter_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["state"],
+          "properties": {"state": {"type": "string", "pattern": "\\S"}}
+        },
+        "default_anchors": {"origin": [0, 0]},
+        "coordinate_system": "node_local_mm",
+        "geometric_constraints": ["仅表示状态，不含实测或晶体学几何"],
+        "renderer_interface": "sfd.component.v1"
       }
     ]
   },
   "panels": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "mother_scene": "base",
     "invariants": [],
     "panels": [
@@ -359,7 +390,7 @@
   },
   "qa": {
     "figure_id": "benchmark-db-assisted-mb",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "checked_revision": null,
     "outputs": [],
     "scientific": {"status": "not_checked", "findings": ["待核对完整原文"], "reviewed_by": null},

@@ -22,6 +22,7 @@ def synthetic_approval():
     bundle["qa"] = passing_report()
     for record in bundle.values():
         record["figure_id"] = "synthetic"
+    bundle["scene"]["component_registry"][0]["component_id"] = "test_shape"
     for item in bundle["scene"]["objects"]:
         if item["node_type"] == "component":
             item["geometry"]["component"] = "test_shape"
@@ -100,12 +101,10 @@ class AuditContractTests(unittest.TestCase):
     def test_layout_and_hierarchy(self):
         bundle = fixture(CASES[1])
         layout = bundle["visual"]["composition"]
-        layout.update(rows=2, columns=2)
-        for i, slot in enumerate(layout["placement"].values()):
-            slot.update(row=i // 2 + 1, column=i % 2 + 1)
+        self.assertEqual((layout["rows"], layout["columns"]), (2, 2))
         validate_bundle(bundle)
         for field, value in [("rows", 1), ("panel_aspect_ratio", 2),
-                             ("placement", {"a": {"column": 1, "row": 1}})]:
+                             ("placement", {"a": layout["placement"]["a"]})]:
             changed = deepcopy(bundle)
             changed["visual"]["composition"][field] = value
             with self.assertRaises(ValueError):
@@ -122,6 +121,7 @@ class AuditContractTests(unittest.TestCase):
         label = node(self.bundle, "label_mb")
         label["text"]["content"] = "κ − γ"
         label["transform"]["pivot"] = [1, 2]
+        label["semantic_role"] = "scientific"
         label["editable"] = []
         validate_bundle(self.bundle)
         for target, key, value in [(label, "editable", ["geometry"]), (label, "scientific_ids", []),
@@ -166,7 +166,8 @@ class AuditContractTests(unittest.TestCase):
     def test_nested_parameters_version_and_limits(self):
         scene = self.bundle["scene"]
         geometry = node(self.bundle, "mb")["geometry"]
-        geometry["parameters"] = {"bands": [{"samples": [[1, 1], [2, 2]], "visible": True}]}
+        scene["component_registry"][0]["parameter_schema"]["properties"]["bands"] = {"type": "array"}
+        geometry["parameters"] = {"state": "test", "bands": [{"samples": [[1, 1], [2, 2]], "visible": True}]}
         validate_bundle(self.bundle)
         for bad in [None, {}, [], {"Bad Key": 1}, [None], [1] * 257]:
             self.invalid_field("scene", scene, geometry, "parameters", {"child": bad})
@@ -185,7 +186,7 @@ class AuditContractTests(unittest.TestCase):
     def test_exploration_does_not_authorize_final_ai_assets(self):
         image = deepcopy(node(self.bundle, "db"))
         del image["geometry"]
-        image.update(id="backdrop", node_type="image", scientific_ids=[], editable=["image"],
+        image.update(id="backdrop", node_type="image", semantic_role="decoration", scientific_ids=[], editable=["image"],
                      image={"role": "decorative_texture", "origin": "ai_generated", "path": "asset.png",
                             "sha256": "b" * 64, "width_mm": 10, "height_mm": 10})
         add_node(self.bundle, image)
@@ -197,6 +198,7 @@ class AuditContractTests(unittest.TestCase):
         validate_bundle(self.bundle)
         image["scientific_ids"] = ["mb"]
         self.assertFalse(self.check["scene"].is_valid(self.bundle["scene"]))
+        image["semantic_role"] = "scientific"
         image["image"]["role"] = "scientific_content"
         self.assertFalse(self.check["scene"].is_valid(self.bundle["scene"]))
         image["image"]["origin"] = "provided"
@@ -354,8 +356,11 @@ class AuditContractTests(unittest.TestCase):
                  "inherit": list(states["c"]), "add": [], "modify": [], "remove": []}
         bundle["panels"]["panels"].append(extra)
         layout = bundle["visual"]["composition"]
-        layout["columns"] = 5
-        layout["placement"]["extra"] = {"row": 1, "column": 5}
+        layout["rows"] = 3
+        bundle["scene"]["figure_canvas"]["height_mm"] = 180
+        layout["placement"]["extra"] = {
+            "row": 3, "column": 1, "viewport": {"x_mm": 4, "y_mm": 122, "width_mm": 76.5, "height_mm": 54}
+        }
         validate_bundle(bundle)
         extra.update(parent="d", inherit=list(states["d"]), add=[dict(states["c"]["ahead"], id="alias")])
         with self.assertRaisesRegex(ValueError, "lineage alias"):

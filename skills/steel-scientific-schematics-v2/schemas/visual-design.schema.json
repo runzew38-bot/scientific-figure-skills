@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/scientific-figure-designer/2.0-m1.1/visual-design.schema.json",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1.2/visual-design.schema.json",
   "title": "VisualSpec",
   "type": "object",
   "additionalProperties": false,
@@ -30,15 +30,10 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["locator", "purposes", "source", "features"],
+        "required": ["locator", "purposes", "source", "features", "reference_id", "permission", "use"],
         "properties": {
           "locator": {"type": "string", "pattern": "\\S"},
-          "purposes": {
-            "type": "array",
-            "items": {"$ref": "#/$defs/feature"},
-            "minItems": 1,
-            "uniqueItems": true
-          },
+          "purposes": {"type": "array", "items": {"$ref": "#/$defs/feature"}, "uniqueItems": true},
           "source": {"$ref": "mechanism.schema.json#/$defs/metadata"},
           "features": {
             "type": "array",
@@ -49,13 +44,57 @@
               "properties": {
                 "feature": {"$ref": "#/$defs/feature"},
                 "observation": {"type": "string", "pattern": "\\S"},
-                "adaptation": {"type": "string", "pattern": "\\S"}
+                "adaptation": {"anyOf": [{"type": "string", "pattern": "\\S"}, {"type": "null"}]}
               }
             },
-            "minItems": 1,
             "uniqueItems": true
+          },
+          "reference_id": {"$ref": "mechanism.schema.json#/$defs/id"},
+          "permission": {
+            "enum": [
+              "style_analysis_only",
+              "citation_only",
+              "adaptation_permitted",
+              "asset_use_permitted",
+              "unknown"
+            ]
+          },
+          "use": {"enum": ["style_analysis", "citation", "adaptation", "asset_use"]}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"use": {"const": "adaptation"}}},
+            "then": {
+              "properties": {
+                "permission": {"const": "adaptation_permitted"},
+                "features": {"items": {"properties": {"adaptation": {"type": "string", "pattern": "\\S"}}}}
+              }
+            },
+            "else": {
+              "properties": {"features": {"items": {"properties": {"adaptation": {"type": "null"}}}}}
+            }
+          },
+          {
+            "if": {"properties": {"use": {"const": "asset_use"}}},
+            "then": {"properties": {"permission": {"const": "asset_use_permitted"}}}
+          },
+          {
+            "if": {"properties": {"permission": {"const": "citation_only"}}},
+            "then": {"properties": {"use": {"const": "citation"}}}
+          },
+          {
+            "if": {"properties": {"permission": {"const": "style_analysis_only"}}},
+            "then": {"properties": {"use": {"const": "style_analysis"}}}
+          },
+          {
+            "if": {"properties": {"use": {"enum": ["style_analysis", "adaptation"]}}},
+            "then": {"properties": {"features": {"minItems": 1}, "purposes": {"minItems": 1}}}
+          },
+          {
+            "if": {"properties": {"use": {"const": "citation"}}},
+            "then": {"properties": {"features": {"maxItems": 0}, "purposes": {"maxItems": 0}}}
           }
-        }
+        ]
       },
       "uniqueItems": true
     },
@@ -165,14 +204,42 @@
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["row", "column"],
-            "properties": {"row": {"type": "integer", "minimum": 1}, "column": {"type": "integer", "minimum": 1}}
+            "required": ["row", "column", "viewport"],
+            "properties": {
+              "row": {"type": "integer", "minimum": 1},
+              "column": {"type": "integer", "minimum": 1},
+              "viewport": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x_mm", "y_mm", "width_mm", "height_mm"],
+                "properties": {
+                  "x_mm": {"type": "number", "minimum": 0},
+                  "y_mm": {"type": "number", "minimum": 0},
+                  "width_mm": {"type": "number", "exclusiveMinimum": 0},
+                  "height_mm": {"type": "number", "exclusiveMinimum": 0}
+                }
+              }
+            }
           }
         }
       }
     }
   },
   "$defs": {
-    "feature": {"enum": ["composition", "palette", "linework", "typography", "negative_space", "shape"]}
+    "feature": {
+      "enum": [
+        "composition",
+        "palette",
+        "linework",
+        "typography",
+        "negative_space",
+        "shape",
+        "depth",
+        "lighting",
+        "material",
+        "texture",
+        "perspective"
+      ]
+    }
   }
 }

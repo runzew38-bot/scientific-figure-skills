@@ -1,4 +1,4 @@
-"""Validate local M1.1 records and their links. No rendering, network or artifact I/O."""
+"""Validate local M1.2 records and their links. No rendering, network or artifact I/O."""
 import json
 import math
 import re
@@ -105,6 +105,8 @@ def check_links(bundle):
             "visual.ai_assets")
     require(panels["mother_scene"] == scene["scene_id"], "panels.mother_scene")
     check_design(visual, panels, scene)
+    references = {ref["reference_id"]: ref for ref in visual["style_references"]}
+    require(len(references) == len(visual["style_references"]), "Duplicate style reference ID")
     nodes = list(scene["objects"])
     for panel in panels["panels"]:
         require(set(panel["event"]["relation_ids"]) <= relations.keys(), f"{panel['id']}.event")
@@ -113,6 +115,12 @@ def check_links(bundle):
     for node in nodes:
         name = node["id"]
         require(set(node["scientific_ids"]) <= objects.keys(), f"{name}.scientific_ids")
+        if "reference_id" in node:
+            ref = references.get(node["reference_id"])
+            require(ref is not None, f"{name}: unknown reference_id")
+            asset = node["node_type"] == "image" and node["image"]["origin"] == "reference"
+            required_use = "asset_use" if asset else "adaptation"
+            require(ref["use"] == required_use, f"{name}: reference not cleared for {required_use}")
         if node["node_type"] == "image":
             image = node["image"]
             relative_path(image["path"])
@@ -122,13 +130,16 @@ def check_links(bundle):
         for field, tokens in (("fill", "colors"), ("stroke", "colors"), ("line", "lines")):
             token = node["style"][field]
             require(token is None or token in visual[tokens], f"{name}.style.{field}")
+    return nodes
 
 
 def panel_states(bundle):
     """Reconstruct read-only snapshots to test inheritance, changes and locks."""
     base = node_map(bundle["scene"]["objects"], "scene")
     relations = bundle["mechanism"]["relations"]
-    check_connectors(base, relations, "scene")
+    registry = component_registry(bundle["scene"])
+    canvas = bundle["scene"]["panel_canvas"]
+    check_connectors(base, relations, "scene", registry, canvas)
     states = {}
     retired_by_panel = {None: set()}
     used_ids = set(base)
@@ -149,13 +160,15 @@ def panel_states(bundle):
             if node["node_type"] == "connector":
                 require(node["connector"]["relation_id"] == previous["connector"]["relation_id"],
                         f"{key}.{name}: connector rebound")
-            edits = {field for field in node if node[field] != previous[field]}
+            if node["node_type"] == "component":
+                require(component_key(node) == component_key(previous), f"{key}.{name}: component rebound")
+            edits = {field for field in node.keys() | previous.keys() if node.get(field) != previous.get(field)}
             require(edits and edits <= set(previous["editable"]), f"{key}.{name}: invalid edit")
         after = {name: before[name] for name in panel["inherit"]}
         after.update(modified)
         after.update(added)
         retired_by_panel[key] = check_evolution(panel, before, after, relations, retired_by_panel[parent])
-        check_connectors(after, relations, key)
+        check_connectors(after, relations, key, registry, canvas)
         for lock in bundle["panels"]["invariants"]:
             name = lock["object_id"]
             require(name in base and name in after, f"{key}.{name}: absent invariant")
@@ -176,21 +189,146 @@ def check_design(visual, panels, scene):
         require(features == set(ref["purposes"]), "style reference: features outside declared purposes or missing")
     for field in ("primary_line", "secondary_line"):
         require(visual["hierarchy"][field] in visual["lines"], f"hierarchy.{field}")
+    check_layout(visual, panels, scene)
+
+
+def panel_to_figure(scene, viewport, point):
+    """Map a panel-local point to figure mm using the validated uniform scale."""
+    scale = viewport["width_mm"] / scene["panel_canvas"]["width_mm"]
+    return viewport["x_mm"] + scale * point[0], viewport["y_mm"] + scale * point[1]
+
+
+def check_layout(visual, panels, scene):
     layout = visual["composition"]
-    canvas = scene["canvas"]
-    require(math.isclose(layout["panel_aspect_ratio"], canvas["width_mm"] / canvas["height_mm"],
-                         rel_tol=1e-6), "composition.panel_aspect_ratio")
+    local, figure = scene["panel_canvas"], scene["figure_canvas"]
+    aspect = local["width_mm"] / local["height_mm"]
+    require(math.isclose(layout["panel_aspect_ratio"], aspect, rel_tol=1e-6),
+            "composition.panel_aspect_ratio")
     slots = layout["placement"]
-    require(set(slots) == {p["id"] for p in panels["panels"]}, "composition.placement")
+    order = [p["id"] for p in panels["panels"]]
+    require(set(slots) == set(order), "composition.placement")
+    rows, cols = layout["rows"], layout["columns"]
+    margin = visual["whitespace"]["margin_mm"]
+    gap = visual["whitespace"]["gutter_mm"]
+    width = (figure["width_mm"] - 2 * margin - (cols - 1) * gap) / cols
+    height = (figure["height_mm"] - 2 * margin - (rows - 1) * gap) / rows
+    require(width > 0 and height > 0 and math.isclose(width / height, aspect, rel_tol=1e-9),
+            "placement: grid cannot fit undistorted panels")
     used = set()
     for name, slot in slots.items():
         row, column = slot["row"], slot["column"]
-        require(row <= layout["rows"] and column <= layout["columns"]
-                and (row, column) not in used, f"placement.{name}")
+        require(row <= rows and column <= cols and (row, column) not in used, f"placement.{name}")
         used.add((row, column))
+        vp = slot["viewport"]
+        expected = {"x_mm": margin + (column - 1) * (width + gap),
+                    "y_mm": margin + (row - 1) * (height + gap),
+                    "width_mm": width, "height_mm": height}
+        for field, value in expected.items():
+            require(math.isclose(vp[field], value, abs_tol=1e-9), f"placement.{name}.{field}")
+        for axis, size in (("x_mm", "width_mm"), ("y_mm", "height_mm")):
+            require(vp[axis] + vp[size] <= figure[size] + 1e-9, f"placement.{name}: overflow")
+
+    direction = visual["reading_direction"]
+    if direction == "single_focus":
+        require(len(order) == 1, "single_focus requires one panel")
+        return
+
+    def reading_key(name):
+        row, col = slots[name]["row"], slots[name]["column"]
+        if direction == "top_to_bottom":
+            return col, row
+        if direction == "radial":
+            x = (2 * col - cols - 1) * (width + gap)
+            y = (2 * row - rows - 1) * (height + gap)
+            angle = math.atan2(x, -y) % math.tau if x or y else -1
+            return angle, math.hypot(x, y)
+        return row, -col if direction == "right_to_left" else col
+
+    require(order == sorted(slots, key=reading_key), "placement: reading direction conflicts with panel order")
 
 
-def check_connectors(nodes, relations, panel):
+def component_key(node):
+    geom = node["geometry"]
+    return geom["component"], geom["component_version"]
+
+
+def component_registry(scene):
+    entries = {}
+    for entry in scene["component_registry"]:
+        key = entry["component_id"], entry["component_version"]
+        require(key not in entries, f"Duplicate component registration: {key}")
+        entries[key] = entry
+    return entries
+
+
+def check_parameters(scene, nodes):
+    """Compile parameter schemas offline and validate every instance, including panel edits."""
+    from jsonschema import Draft202012Validator
+    from referencing import Registry, Resource
+
+    checks = {}
+    for key, entry in component_registry(scene).items():
+        spec = entry["parameter_schema"]
+        Draft202012Validator.check_schema(spec)
+        resource = Resource.from_contents(spec)
+        resolver = Registry().resolver_with_root(resource)
+        pending = [resource]
+        while pending:
+            part = pending.pop()
+            data = part.contents
+            if isinstance(data, dict):
+                require("$id" not in data and "$dynamicRef" not in data
+                        and data.get("$schema", DRAFT) == DRAFT, f"{key}: parameter schema scope")
+                if "$ref" in data:
+                    require(data["$ref"].startswith("#/$defs/"), f"{key}: local parameter refs only")
+                    resolver.lookup(data["$ref"])
+            pending.extend(part.subresources())
+        checks[key] = Draft202012Validator(spec, registry=Registry())
+    for node in nodes:
+        if node["node_type"] == "component":
+            key = component_key(node)
+            require(key in checks, f"{node['id']}: unregistered component {key}")
+            checks[key].validate(node["geometry"]["parameters"])
+
+
+def anchor_position(node, anchor, registry):
+    """Transform a named anchor from node-local to panel-local coordinates."""
+    anchors = node["anchors"]
+    if node["node_type"] == "component":
+        entry = registry[component_key(node)]
+        anchors = {**entry["default_anchors"], **anchors}
+    require(anchor in anchors, f"connector: missing anchor {node['id']}.{anchor}")
+    x, y = anchors[anchor]
+    transform = node["transform"]
+    px, py = transform["pivot"]
+    dx, dy = transform["translate"]
+    sx, sy = transform["scale"]
+    x, y = (x - px) * sx, (y - py) * sy
+    angle = math.radians(transform["rotate_deg"])
+    cosine, sine = math.cos(angle), math.sin(angle)
+    return px + dx + x * cosine - y * sine, py + dy + x * sine + y * cosine
+
+
+def check_route(edge, nodes, registry, canvas, loc):
+    ends = [anchor_position(nodes[edge[k]["node_id"]], edge[k]["anchor"], registry)
+            for k in ("start", "end")]
+    route = edge["routing"]
+    handles = route.get("control_points", route.get("waypoints", []))
+    points = [ends[0], *handles, ends[1]]
+    for x, y in points:
+        require(-1e-9 <= x <= canvas["width_mm"] + 1e-9 and -1e-9 <= y <= canvas["height_mm"] + 1e-9,
+                f"{loc}: routing outside panel")
+    require(math.dist(*ends) > 1e-9, f"{loc}: coincident anchors")
+    if route["type"] == "cubic_bezier":
+        return  # Coincident handles can define a valid cubic.
+    for a, b in zip(points, points[1:]):
+        require(math.dist(a, b) > 1e-9, f"{loc}: zero-length segment")
+        if route["type"] == "orthogonal":
+            require(abs(a[0] - b[0]) <= 1e-9 or abs(a[1] - b[1]) <= 1e-9,
+                    f"{loc}: diagonal orthogonal segment")
+
+
+def check_connectors(nodes, relations, panel, registry, canvas):
     for name, node in nodes.items():
         if node["node_type"] != "connector":
             continue
@@ -202,15 +340,15 @@ def check_connectors(nodes, relations, panel):
         require(edge["line_semantics"] == kind, f"{loc}.line_semantics")
         require(edge["arrow"] != "both" or kind in ("interaction", "association"), f"{loc}.arrow")
         require(kind != "merge" or edge["arrow"] == "none", f"{loc}.arrow: merge hub is the subject")
-        require(set(node["scientific_ids"]) == {relation["subject"], relation["object"]},
-                f"{loc}: mismatched scientific IDs")
+        if node["scientific_ids"]:
+            require(set(node["scientific_ids"]) == {relation["subject"], relation["object"]},
+                    f"{loc}: mismatched scientific IDs")
         for side, role in (("start", "subject"), ("end", "object")):
             endpoint = edge[side]
             target = nodes.get(endpoint["node_id"])
             require(target is not None and target["node_type"] != "connector"
-                    and endpoint["anchor"] in target["anchors"]
                     and relation[role] in target["scientific_ids"], f"{loc}.{side}")
-        require(edge["start"] != edge["end"], f"{loc}: coincident endpoint references")
+        check_route(edge, nodes, registry, canvas, loc)
 
 
 def check_evolution(panel, before, after, relations, retired_before):
@@ -233,7 +371,7 @@ def check_evolution(panel, before, after, relations, retired_before):
         science = {}
         for name in participants:
             node = before[name] if name in old else after[name]
-            require(node["node_type"] in ("path", "component", "image")
+            require(node["semantic_role"] == "scientific" and node["node_type"] in ("path", "component", "image")
                     and len(node["scientific_ids"]) == 1, f"{loc}.{name}: ambiguous identity")
             science[name] = node["scientific_ids"][0]
         require(len(set(science.values())) == len(science), f"{loc}: aliased identity")
@@ -273,6 +411,8 @@ def check_reviews(bundle, states):
             datetime.fromisoformat(time.replace("Z", "+00:00"))
     for output in qa["outputs"]:
         require(output["revision"] == qa["checked_revision"] == qa["revision"], "output.revision")
+        for field, size in bundle["scene"]["figure_canvas"].items():
+            require(math.isclose(output[field], size, abs_tol=1e-9), f"output.{field}: figure size mismatch")
         suffix = Path(output["path"]).suffix.lower().lstrip(".")
         require({"jpg": "jpeg", "tif": "tiff"}.get(suffix, suffix) == output["format"], "output.format")
         seen = set()
@@ -299,14 +439,15 @@ def validate_bundle(bundle, *, path_validator=None):
     """Raise on invalid records. Return unchecked SVG paths by panel/node, never a QA decision.
 
     path_validator(d) must return True only after parsing the entire path, including
-    command arities, arc flags and finite coordinates. No parser is supplied by M1.1.
+    command arities, arc flags and finite coordinates. No parser is supplied by M1.2.
     """
     require(set(bundle) == set(RECORDS), "Expected all five records")
     check_values(bundle)
     _, checks = validators()
     for key, validator in checks.items():
         validator.validate(bundle[key])
-    check_links(bundle)
+    nodes = check_links(bundle)
+    check_parameters(bundle["scene"], nodes)
     states = panel_states(bundle)
     check_reviews(bundle, states)
     unchecked = []

@@ -1,4 +1,4 @@
-"""M1.1 contracts. Resolve schema IDs from the local registry only."""
+"""M1.2 contracts. Resolve schema IDs from the local registry only."""
 import json
 import re
 import sys
@@ -28,7 +28,8 @@ def fixture(name):
 
 def style_reference():
     return {
-        "locator": "synthetic example",
+        "locator": "synthetic example", "reference_id": "sample",
+        "permission": "adaptation_permitted", "use": "adaptation",
         "source": {"title": "Test design", "authors": [], "year": None, "identifier": None,
                    "location": {"figure": "test", "panel": "a"}},
         "purposes": ["linework"],
@@ -43,7 +44,7 @@ def passing_report():
     output = {
         "path": "synthetic.svg", "sha256": "a" * 64, "format": "svg", "revision": report["revision"],
         "renderer": {"name": "synthetic", "version": "1"},
-        "width_mm": 85, "height_mm": 60,
+        "width_mm": 93, "height_mm": 68,
         "editable_objects": [{"panel_id": "a", "node_id": "label_mb", "fields": ["text"]}],
     }
     report.update(checked_revision=report["revision"], decision="pass",
@@ -72,7 +73,8 @@ class InterfaceTests(unittest.TestCase):
         for key, (stem, title) in RECORDS.items():
             schema = SCHEMAS[key]
             self.assertEqual(schema["$schema"], DRAFT)
-            self.assertTrue(schema["$id"].endswith(f"/{stem}.schema.json"))
+            self.assertEqual(schema["$id"],
+                             f"https://example.org/scientific-figure-designer/2.0-m1.2/{stem}.schema.json")
             self.assertEqual(schema["title"], title)
             self.assertEqual(set(schema["properties"]), set(schema["required"]))
 

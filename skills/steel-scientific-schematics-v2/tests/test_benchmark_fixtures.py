@@ -35,8 +35,9 @@ class BenchmarkTests(unittest.TestCase):
                         if node["node_type"] == "component":
                             self.assertEqual(node["geometry"]["component"], "symbol")
                             self.assertEqual(set(node["geometry"]["parameters"]), {"state"})
+                        offset = [20, 0] if node["id"] in ("mb", "label_mb") else [0, 0]
                         self.assertEqual(node["transform"], {
-                            "translate": [0, 0], "scale": [1, 1], "rotate_deg": 0, "pivot": [0, 0]
+                            "translate": offset, "scale": [1, 1], "rotate_deg": 0, "pivot": [0, 0]
                         })
                 self.assertEqual(visible_ids, set(model["objects"]))
                 qa = bundle["qa"]

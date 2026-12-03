@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/scientific-figure-designer/2.0-m1.1/qa-report.schema.json",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1.2/qa-report.schema.json",
   "title": "QAReport",
   "type": "object",
   "additionalProperties": false,

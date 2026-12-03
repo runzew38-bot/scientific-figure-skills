@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/scientific-figure-designer/2.0-m1.1/mechanism.schema.json",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1.2/mechanism.schema.json",
   "title": "MechanismSpec",
   "type": "object",
   "additionalProperties": false,
@@ -107,7 +107,40 @@
         "then": {"properties": {"value": {"type": "null"}}},
         "else": {
           "if": {"properties": {"kind": {"enum": ["angle", "distance", "length", "spacing"]}}},
-          "then": {"properties": {"value": {"$ref": "#/$defs/quantity"}}},
+          "then": {
+            "properties": {"value": {"$ref": "#/$defs/quantity"}},
+            "if": {"properties": {"kind": {"const": "angle"}}},
+            "then": {
+              "properties": {
+                "value": {
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "unit": {"enum": ["deg", "°", "degree", "degrees"]},
+                        "magnitude": {"minimum": -360, "maximum": 360}
+                      }
+                    },
+                    {
+                      "properties": {
+                        "unit": {"enum": ["rad", "radian", "radians"]},
+                        "magnitude": {"minimum": -6.283185307179586, "maximum": 6.283185307179586}
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "value": {
+                  "properties": {
+                    "magnitude": {"type": "number", "minimum": 0},
+                    "unit": {"not": {"enum": ["deg", "°", "degree", "degrees", "rad", "radian", "radians"]}}
+                  }
+                }
+              }
+            }
+          },
           "else": {
             "properties": {
               "value": {"oneOf": [{"type": "string", "pattern": "\\S"}, {"$ref": "#/$defs/quantity"}]}

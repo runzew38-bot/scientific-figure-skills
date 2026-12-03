@@ -1,7 +1,7 @@
 {
   "mechanism": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "question": "氢参与的沿晶裂纹如何继续推进？",
     "claim": {
       "text": "候选序列由 H 富集，经界面脱粘、位错发射与钝化、前方重新成核，发展为裂纹连接、新裂尖形成和 H 重新分布。",
@@ -184,7 +184,7 @@
   },
   "visual": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "style_references": [],
     "archetype": "同一晶界的连续演化",
     "reading_direction": "left_to_right",
@@ -209,21 +209,36 @@
     "rubric_version": "sfd-visual-1",
     "composition": {
       "panel_aspect_ratio": 1.416667,
-      "rows": 1,
-      "columns": 4,
+      "rows": 2,
+      "columns": 2,
       "placement": {
-        "a": {"row": 1, "column": 1},
-        "b": {"row": 1, "column": 2},
-        "c": {"row": 1, "column": 3},
-        "d": {"row": 1, "column": 4}
+        "a": {
+          "row": 1,
+          "column": 1,
+          "viewport": {"x_mm": 4, "y_mm": 4, "width_mm": 76.5, "height_mm": 54}
+        },
+        "b": {
+          "row": 1,
+          "column": 2,
+          "viewport": {"x_mm": 85.5, "y_mm": 4, "width_mm": 76.5, "height_mm": 54}
+        },
+        "c": {
+          "row": 2,
+          "column": 1,
+          "viewport": {"x_mm": 4, "y_mm": 63, "width_mm": 76.5, "height_mm": 54}
+        },
+        "d": {
+          "row": 2,
+          "column": 2,
+          "viewport": {"x_mm": 85.5, "y_mm": 63, "width_mm": 76.5, "height_mm": 54}
+        }
       }
     }
   },
   "scene": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "scene_id": "base",
-    "canvas": {"width_mm": 85, "height_mm": 60},
     "coordinates": {"units": "layout_mm", "origin": "top_left", "x_positive": "right", "y_positive": "down"},
     "layers": ["context", "focus"],
     "objects": [
@@ -240,7 +255,8 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "kappa",
@@ -255,7 +271,8 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "interface",
@@ -270,7 +287,8 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
       },
       {
         "id": "h",
@@ -285,13 +303,33 @@
         "style": {"fill": null, "stroke": "context", "line": "fine"},
         "anchors": {"origin": [0, 0]},
         "editable": ["geometry", "style"],
-        "node_type": "component"
+        "node_type": "component",
+        "semantic_role": "scientific"
+      }
+    ],
+    "panel_canvas": {"width_mm": 85, "height_mm": 60},
+    "figure_canvas": {"width_mm": 166, "height_mm": 121},
+    "component_registry": [
+      {
+        "component_id": "symbol",
+        "component_version": "symbol-1",
+        "parameter_schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["state"],
+          "properties": {"state": {"type": "string", "pattern": "\\S"}}
+        },
+        "default_anchors": {"origin": [0, 0]},
+        "coordinate_system": "node_local_mm",
+        "geometric_constraints": ["仅表示状态，不含实测或晶体学几何"],
+        "renderer_interface": "sfd.component.v1"
       }
     ]
   },
   "panels": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "mother_scene": "base",
     "invariants": [
       {
@@ -334,7 +372,8 @@
             "style": {"fill": null, "stroke": "accent", "line": "strong"},
             "anchors": {"origin": [0, 0]},
             "editable": ["geometry", "style"],
-            "node_type": "component"
+            "node_type": "component",
+            "semantic_role": "scientific"
           },
           {
             "id": "dislocations",
@@ -349,7 +388,8 @@
             "style": {"fill": null, "stroke": "context", "line": "fine"},
             "anchors": {"origin": [0, 0]},
             "editable": ["geometry", "style"],
-            "node_type": "component"
+            "node_type": "component",
+            "semantic_role": "scientific"
           }
         ],
         "remove": [],
@@ -367,7 +407,8 @@
             "style": {"fill": null, "stroke": "context", "line": "fine"},
             "anchors": {"origin": [0, 0]},
             "editable": ["geometry", "style"],
-            "node_type": "component"
+            "node_type": "component",
+            "semantic_role": "scientific"
           }
         ]
       },
@@ -390,7 +431,8 @@
             "style": {"fill": null, "stroke": "accent", "line": "strong"},
             "anchors": {"origin": [0, 0]},
             "editable": ["geometry", "style"],
-            "node_type": "component"
+            "node_type": "component",
+            "semantic_role": "scientific"
           }
         ],
         "remove": [],
@@ -418,7 +460,8 @@
             "style": {"fill": null, "stroke": "accent", "line": "strong"},
             "anchors": {"origin": [0, 0]},
             "editable": ["geometry", "style"],
-            "node_type": "component"
+            "node_type": "component",
+            "semantic_role": "scientific"
           }
         ],
         "remove": ["ahead"],
@@ -436,7 +479,8 @@
             "style": {"fill": null, "stroke": "accent", "line": "strong"},
             "anchors": {"origin": [0, 0]},
             "editable": ["geometry", "style"],
-            "node_type": "component"
+            "node_type": "component",
+            "semantic_role": "scientific"
           },
           {
             "id": "h",
@@ -451,7 +495,8 @@
             "style": {"fill": null, "stroke": "context", "line": "fine"},
             "anchors": {"origin": [0, 0]},
             "editable": ["geometry", "style"],
-            "node_type": "component"
+            "node_type": "component",
+            "semantic_role": "scientific"
           }
         ],
         "evolution": [
@@ -467,7 +512,7 @@
   },
   "qa": {
     "figure_id": "benchmark-hydrogen-cracking",
-    "revision": "fixture-2",
+    "revision": "fixture-3",
     "checked_revision": null,
     "outputs": [],
     "scientific": {"status": "not_checked", "findings": ["待核对完整原文"], "reviewed_by": null},

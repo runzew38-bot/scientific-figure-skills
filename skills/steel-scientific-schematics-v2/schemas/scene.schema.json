@@ -1,23 +1,24 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/scientific-figure-designer/2.0-m1.1/scene.schema.json",
+  "$id": "https://example.org/scientific-figure-designer/2.0-m1.2/scene.schema.json",
   "title": "SceneSpec",
   "type": "object",
   "additionalProperties": false,
-  "required": ["figure_id", "revision", "scene_id", "canvas", "coordinates", "layers", "objects"],
+  "required": [
+    "figure_id",
+    "revision",
+    "scene_id",
+    "coordinates",
+    "layers",
+    "objects",
+    "figure_canvas",
+    "panel_canvas",
+    "component_registry"
+  ],
   "properties": {
     "figure_id": {"$ref": "mechanism.schema.json#/$defs/id"},
     "revision": {"type": "string", "pattern": "\\S"},
     "scene_id": {"$ref": "mechanism.schema.json#/$defs/id"},
-    "canvas": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["width_mm", "height_mm"],
-      "properties": {
-        "width_mm": {"type": "number", "exclusiveMinimum": 0},
-        "height_mm": {"type": "number", "exclusiveMinimum": 0}
-      }
-    },
     "coordinates": {
       "type": "object",
       "additionalProperties": false,
@@ -35,12 +36,24 @@
       "minItems": 1,
       "uniqueItems": true
     },
-    "objects": {"type": "array", "items": {"$ref": "#/$defs/node"}, "minItems": 1, "uniqueItems": true}
+    "objects": {"type": "array", "items": {"$ref": "#/$defs/node"}, "minItems": 1, "uniqueItems": true},
+    "figure_canvas": {"$ref": "#/$defs/canvasSize"},
+    "panel_canvas": {"$ref": "#/$defs/canvasSize"},
+    "component_registry": {"type": "array", "items": {"$ref": "#/$defs/componentRegistration"}}
   },
   "$defs": {
     "node": {
       "type": "object",
-      "required": ["id", "scientific_ids", "layer", "transform", "style", "anchors", "editable"],
+      "required": [
+        "id",
+        "scientific_ids",
+        "layer",
+        "transform",
+        "style",
+        "anchors",
+        "editable",
+        "semantic_role"
+      ],
       "properties": {
         "id": {"$ref": "mechanism.schema.json#/$defs/id"},
         "scientific_ids": {"type": "array", "items": {"$ref": "mechanism.schema.json#/$defs/id"}, "uniqueItems": true},
@@ -78,7 +91,7 @@
         },
         "anchors": {
           "type": "object",
-          "minProperties": 1,
+          "minProperties": 0,
           "propertyNames": {"$ref": "mechanism.schema.json#/$defs/id"},
           "additionalProperties": {"$ref": "#/$defs/point"}
         },
@@ -88,7 +101,11 @@
             "enum": ["geometry", "transform", "style", "anchors", "layer", "text", "connector", "image"]
           },
           "uniqueItems": true
-        }
+        },
+        "semantic_role": {
+          "enum": ["scientific", "annotation", "panel_label", "legend", "scale_bar", "layout", "decoration"]
+        },
+        "reference_id": {"$ref": "mechanism.schema.json#/$defs/id"}
       },
       "unevaluatedProperties": false,
       "oneOf": [
@@ -97,6 +114,16 @@
         {"$ref": "#/$defs/textNode"},
         {"$ref": "#/$defs/connectorNode"},
         {"$ref": "#/$defs/imageNode"}
+      ],
+      "allOf": [
+        {
+          "if": {"properties": {"semantic_role": {"const": "scientific"}}},
+          "then": {"properties": {"scientific_ids": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"node_type": {"not": {"const": "component"}}}},
+          "then": {"properties": {"anchors": {"minProperties": 1}}}
+        }
       ]
     },
     "point": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
@@ -139,8 +166,7 @@
             }
           }
         },
-        "editable": {"items": {"enum": ["geometry", "layer", "transform", "anchors", "style"]}},
-        "scientific_ids": {"minItems": 1}
+        "editable": {"items": {"enum": ["geometry", "layer", "transform", "anchors", "style"]}}
       }
     },
     "componentNode": {
@@ -163,8 +189,7 @@
             "component_version": {"type": "string", "pattern": "\\S"}
           }
         },
-        "editable": {"items": {"enum": ["geometry", "layer", "transform", "anchors", "style"]}},
-        "scientific_ids": {"minItems": 1}
+        "editable": {"items": {"enum": ["geometry", "layer", "transform", "anchors", "style"]}}
       }
     },
     "textNode": {
@@ -182,8 +207,7 @@
             "align": {"enum": ["start", "middle", "end"]}
           }
         },
-        "editable": {"items": {"enum": ["text", "layer", "transform", "anchors", "style"]}},
-        "scientific_ids": {"minItems": 1}
+        "editable": {"items": {"enum": ["text", "layer", "transform", "anchors", "style"]}}
       }
     },
     "connectorNode": {
@@ -193,17 +217,58 @@
         "connector": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["relation_id", "start", "end", "arrow", "line_semantics"],
+          "required": ["relation_id", "start", "end", "arrow", "line_semantics", "routing"],
           "properties": {
             "relation_id": {"$ref": "mechanism.schema.json#/$defs/id"},
             "start": {"$ref": "#/$defs/endpoint"},
             "end": {"$ref": "#/$defs/endpoint"},
             "arrow": {"enum": ["none", "open", "filled", "both"]},
-            "line_semantics": {"$ref": "mechanism.schema.json#/$defs/relationType"}
+            "line_semantics": {"$ref": "mechanism.schema.json#/$defs/relationType"},
+            "routing": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type"],
+                  "properties": {"type": {"const": "straight"}}
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type", "waypoints"],
+                  "properties": {
+                    "type": {"const": "polyline"},
+                    "waypoints": {"type": "array", "items": {"$ref": "#/$defs/point"}, "minItems": 1}
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type", "control_points"],
+                  "properties": {
+                    "type": {"const": "cubic_bezier"},
+                    "control_points": {
+                      "type": "array",
+                      "items": {"$ref": "#/$defs/point"},
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["type", "waypoints"],
+                  "properties": {
+                    "type": {"const": "orthogonal"},
+                    "waypoints": {"type": "array", "items": {"$ref": "#/$defs/point"}}
+                  }
+                }
+              ]
+            }
           }
         },
         "editable": {"items": {"enum": ["connector", "layer", "style"]}},
-        "scientific_ids": {"minItems": 1},
         "style": {
           "properties": {
             "stroke": {"$ref": "mechanism.schema.json#/$defs/id"},
@@ -226,7 +291,7 @@
           "properties": {
             "path": {"type": "string", "pattern": "\\S"},
             "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$", "maxLength": 64},
-            "origin": {"enum": ["provided", "ai_generated"]},
+            "origin": {"enum": ["provided", "ai_generated", "reference"]},
             "role": {"enum": ["scientific_content", "decorative_texture", "non_scientific_background"]},
             "width_mm": {"type": "number", "exclusiveMinimum": 0},
             "height_mm": {"type": "number", "exclusiveMinimum": 0}
@@ -237,8 +302,59 @@
         "editable": {"items": {"enum": ["image", "layer", "transform", "anchors", "style"]}}
       },
       "if": {"properties": {"image": {"properties": {"role": {"const": "scientific_content"}}}}},
-      "then": {"properties": {"scientific_ids": {"minItems": 1}}},
-      "else": {"properties": {"scientific_ids": {"maxItems": 0}}}
+      "then": {"properties": {"semantic_role": {"const": "scientific"}}},
+      "else": {
+        "properties": {"scientific_ids": {"maxItems": 0}, "semantic_role": {"not": {"const": "scientific"}}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"image": {"properties": {"origin": {"const": "reference"}}}}},
+          "then": {"required": ["reference_id"]}
+        }
+      ]
+    },
+    "canvasSize": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width_mm", "height_mm"],
+      "properties": {
+        "width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "height_mm": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "componentRegistration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component_id",
+        "component_version",
+        "parameter_schema",
+        "default_anchors",
+        "coordinate_system",
+        "geometric_constraints",
+        "renderer_interface"
+      ],
+      "properties": {
+        "component_id": {"$ref": "mechanism.schema.json#/$defs/id"},
+        "component_version": {"type": "string", "pattern": "\\S"},
+        "parameter_schema": {
+          "type": "object",
+          "required": ["$schema", "type"],
+          "properties": {
+            "$schema": {"const": "https://json-schema.org/draft/2020-12/schema"},
+            "type": {"const": "object"}
+          }
+        },
+        "default_anchors": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {"$ref": "mechanism.schema.json#/$defs/id"},
+          "additionalProperties": {"$ref": "#/$defs/point"}
+        },
+        "coordinate_system": {"const": "node_local_mm"},
+        "geometric_constraints": {"type": "array", "items": {"type": "string", "pattern": "\\S"}, "uniqueItems": true},
+        "renderer_interface": {"const": "sfd.component.v1"}
+      }
     }
   }
 }
