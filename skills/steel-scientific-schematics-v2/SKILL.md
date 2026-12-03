@@ -2,16 +2,16 @@
 name: steel-scientific-schematics-v2
 description: 为钢铁与材料机理图建立或审查 Scientific Figure Designer 2.0 的科学论断、构图、可编辑场景、分图演化及验收记录。适用于结构化设计和接口核查。当前提供离线数据契约校验。
 metadata:
-  version: "2.0.0-m1.2"
+  version: "2.0.0-m2.0"
 ---
 
 # Scientific Figure Designer 2.0
 
-从科研问题和获准使用的说明开始。先确定读者要从形状和变化中辨认的关系，再选择视觉编码。M1.2 交付结构化规范与离线校验，实际绘制、导出和对图稿的验收留待相应能力可用时执行。
+从科研问题和获准使用的说明开始。先确定读者要从形状和变化中辨认的关系，再选择视觉编码。M2.0 在冻结的数据契约上提供 SVG 路径解析、坐标变换与离线校验。实际绘制、导出和验收留待后续阶段。
 
 ## 统一接口
 
-每个模块文首的 JSON 声明输入与输出。按下表取用同一份设计中的记录，未列入输出的记录只读。相邻模块可读取更早阶段的输出。外部 `Brief` 指用户说明、授权来源和用途。`Artifacts` 指实际产物清单，结构同 `QAReport.outputs`，M1.2 为空数组。
+每个模块文首的 JSON 声明输入与输出。按下表取用同一份设计中的记录，未列入输出的记录只读。相邻模块可读取更早阶段的输出。外部 `Brief` 指用户说明、授权来源和用途。`Artifacts` 指实际产物清单，结构同 `QAReport.outputs`，M2.0 为空数组。
 
 | 记录键 | 类型与规范 | 负责的模块 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ metadata:
 
 [DB 辅助 MB 形核](examples/benchmark-db-assisted-mb/fixture.json)使用单幅状态。[氢辅助沿晶开裂](examples/benchmark-hydrogen-cracking/fixture.json)使用四个相继状态。两例均来自任务说明。组件采用符号占位。案例 A 还含可编辑文字与关系连接器，案例 B 显式追踪裂纹合并。案例 A 平移 MB 及标签，给连接器留出两个不同的端点。案例 B 的四幅视口共用同一局部坐标空间。平移量、画布、字号与线宽均为版面测试值。几何和原文细节待核，验收为 `pending`。
 
-从本 Skill 的 `scripts/` 导入 [validate_bundle](scripts/validate_bundle.py)，调用 `validate_bundle(read_json(path))` 检查含五份记录的 JSON 文件。缺失验证库时该入口报错。异常表示违反契约，返回列表给出尚未核验语法的 SVG 路径位置。空列表只表示这些结构和引用检查已完成。校验器不读产物、不签核图稿。
+从本 Skill 的 `scripts/` 导入 [validate_bundle](scripts/validate_bundle.py)，调用 `validate_bundle(read_json(path))` 检查含五份记录的 JSON 文件。缺失验证库时该入口报错。校验器逐条解析母场景与分图新增、修改的路径。失败时给出图元 ID、字段位置和原因。成功仍返回空列表。校验器不读产物、不签核图稿。
 
 M1.2 冻结五个 Schema、跨记录校验规则和组件接口。后续不兼容变更须另立规范版本，并保留旧记录的解释方式。M1.1 的单幅 canvas 迁至 panel_canvas，另行声明整图、视口、语义角色、路由、参考权限和组件注册项。权限未知填 unknown。迁移旧记录时创建新修订，逐项补齐对象、关系与节点类型、来源定位、条件、版式、组件版本和受检元数据。缺乏依据的条件记录为 unknown，未做的审查重新置为 not_checked。
 

@@ -204,12 +204,12 @@ class AuditContractTests(unittest.TestCase):
         image["image"]["origin"] = "provided"
         validate_bundle(self.bundle)
 
-    def test_path_validation_hook_is_required_for_approval(self):
+    def test_builtin_parser_is_required_for_approval(self):
         bundle = synthetic_approval()
         obj = node(bundle, "db")
         obj.update(node_type="path", geometry={"svg_path": "M 0 0 L 1 1"})
-        with self.assertRaisesRegex(ValueError, "unchecked"):
-            validate_bundle(bundle)
+        self.assertEqual(validate_bundle(bundle), [])
+
         def accepts_control(data):
             return data == "M 0 0 L 1 1"
         self.assertEqual(validate_bundle(bundle, path_validator=accepts_control), [])
@@ -217,7 +217,8 @@ class AuditContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "svg_path"):
             validate_bundle(bundle, path_validator=accepts_control)
         bundle["qa"] = dict(self.bundle["qa"], figure_id="synthetic")
-        self.assertIn("a.db.geometry.svg_path", validate_bundle(bundle))
+        with self.assertRaisesRegex(ValueError, "svg_path"):
+            validate_bundle(bundle)
 
     def test_merge_requires_trace_and_matching_event(self):
         bundle = fixture(CASES[1])

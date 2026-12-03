@@ -84,7 +84,7 @@ class DrawingContracts(unittest.TestCase):
         bar.update(id="bar", node_type="path", semantic_role="scale_bar",
                    geometry={"svg_path": "M0 0 H5"}, scientific_ids=[])
         add_node(self.a, bar)
-        self.assertIn("a.bar.geometry.svg_path", validate_bundle(self.a))
+        self.assertEqual(validate_bundle(self.a), [])
         self.assertNotIn("bar", self.a["mechanism"]["objects"])
         bar["semantic_role"] = "scientific"
         self.assertFalse(self.checks["scene"].is_valid(self.a["scene"]))

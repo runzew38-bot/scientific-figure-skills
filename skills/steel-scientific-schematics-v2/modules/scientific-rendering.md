@@ -4,11 +4,19 @@
 {"inputs":["MechanismSpec","VisualSpec","SceneSpec","PanelStateSpec"],"outputs":["Artifacts"]}
 ```
 
-承接构图设计，向编辑审查交付实际文件清单。M1.2 只定义接口，返回空数组。
+承接构图设计，向编辑审查交付实际文件清单。M2.0 实现了路径和几何运算，此阶段的实际产物清单为空。
 
 1. 根据 [PanelStateSpec](../schemas/panel-state.schema.json) 展开父子状态，核对 [SceneSpec](../schemas/scene.schema.json) 引用、锚点、可编辑属性及 [VisualSpec](../schemas/visual-design.schema.json) 中的 Token。
-2. 对照 [MechanismSpec](../schemas/mechanism.schema.json) 检查关键几何。符号占位、未确认关系或未知组件无法直接作为正式输出。按 [校验接口](../scripts/validate_bundle.py) 传入 `path_validator(d)`。解析器须消费完整路径，核对命令参数个数、弧标志、有限坐标及非法尾部。合法返回 True，非法返回 False 或抛出异常。缺解析器时列出未检路径，阻止最终通过。M1.2 未内置解析器。组件版本、参数含义与输出边界须由实际使用的后端核对。
+2. 对照 [MechanismSpec](../schemas/mechanism.schema.json) 检查关键几何。符号占位、未确认关系或未知组件无法直接作为正式输出。[校验入口](../scripts/validate_bundle.py) 对每项路径声明强制运行内置解析器。可选 path_validator 回调只增加限制。路径错误包含母场景或分图、操作、图元 ID、字段及从零计数的字符偏移。组件版本、参数含义与输出边界须由实际使用的后端核对。
 3. 有实际产物时，按 [QAReport.outputs](../schemas/qa-report.schema.json) 逐文件记录相对路径、SHA-256、修订、格式、物理宽高、渲染工具及版本。重开文件后记录实际可编辑的分图、图元及字段。位图的 editable_objects 为空。
+
+## M2.0 几何接口
+
+[路径解析器](../scripts/svg_path.py) 的 `parse_path(d)` 返回不可变的路径段序列，各段含 command、args、start 和 end。绝对坐标输出使用 M/L/C/Q/A/Z，平滑曲线已展开反射控制点，弧保留 SVG 端点参数。解析覆盖大小写、重复参数组和紧排弧标志。非法数据抛出 PathDataError。`validate_path(d)` 返回语法与有限坐标检查结果；SVG 空路径合法。`path_validator(d)` 另要求场景路径至少含一个移动命令。采用 SVG 2 作者数字语法，按项目约定拒绝负弧半径和非有限值。[W3C 路径语法](https://www.w3.org/TR/SVG2/paths.html#PathDataBNF)
+
+[几何核心](../scripts/geometry_engine.py) 接受 M1.2 变换记录。`compose_transform(transform)` 生成仿射矩阵，`transform_point(point, transform)` 映射一个点。先绕 pivot 缩放，再旋转，最后平移。向下的 y 轴使正角在图上顺时针。`a.then(b)` 按先 a 后 b 的顺序合成，`inverse()` 返回反向映射。
+
+`transform_anchor(anchors, name, transform, default_anchors=...)` 优先使用实例同名锚点。`anchor_position(node, anchor, registry)` 按组件 ID 与版本查找默认锚点。`panel_to_figure(scene, viewport, point)` 与 `figure_to_panel(...)` 在同一等比例视口内互为反向映射。坐标采用有限双精度数，奇异变换、不可表示的逆矩阵或越界到无穷的结果会报错。浮点往返存在舍入误差。
 
 ## 组件注册接口
 

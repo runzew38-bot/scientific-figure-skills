@@ -1,10 +1,14 @@
-"""Validate local M1.2 records and their links. No rendering, network or artifact I/O."""
+"""Validate frozen M1.2 records, path data and their links. No rendering, network or artifact I/O."""
 import json
 import math
 import re
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
+
+
+from geometry_engine import GeometryError, anchor_position, compose_transform, panel_to_figure
+from svg_path import PathDataError, parse_path
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,6 +118,10 @@ def check_links(bundle):
         nodes.extend(panel["modify"])
     for node in nodes:
         name = node["id"]
+        try:
+            compose_transform(node["transform"])
+        except GeometryError as exc:
+            raise ValueError(f"{name}.transform: {exc}") from exc
         require(set(node["scientific_ids"]) <= objects.keys(), f"{name}.scientific_ids")
         if "reference_id" in node:
             ref = references.get(node["reference_id"])
@@ -192,12 +200,6 @@ def check_design(visual, panels, scene):
     check_layout(visual, panels, scene)
 
 
-def panel_to_figure(scene, viewport, point):
-    """Map a panel-local point to figure mm using the validated uniform scale."""
-    scale = viewport["width_mm"] / scene["panel_canvas"]["width_mm"]
-    return viewport["x_mm"] + scale * point[0], viewport["y_mm"] + scale * point[1]
-
-
 def check_layout(visual, panels, scene):
     layout = visual["composition"]
     local, figure = scene["panel_canvas"], scene["figure_canvas"]
@@ -225,8 +227,9 @@ def check_layout(visual, panels, scene):
                     "width_mm": width, "height_mm": height}
         for field, value in expected.items():
             require(math.isclose(vp[field], value, abs_tol=1e-9), f"placement.{name}.{field}")
-        for axis, size in (("x_mm", "width_mm"), ("y_mm", "height_mm")):
-            require(vp[axis] + vp[size] <= figure[size] + 1e-9, f"placement.{name}: overflow")
+        corner = panel_to_figure(scene, vp, (local["width_mm"], local["height_mm"]))
+        require(corner[0] <= figure["width_mm"] + 1e-9 and corner[1] <= figure["height_mm"] + 1e-9,
+                f"placement.{name}: overflow")
 
     direction = visual["reading_direction"]
     if direction == "single_focus":
@@ -289,24 +292,6 @@ def check_parameters(scene, nodes):
             key = component_key(node)
             require(key in checks, f"{node['id']}: unregistered component {key}")
             checks[key].validate(node["geometry"]["parameters"])
-
-
-def anchor_position(node, anchor, registry):
-    """Transform a named anchor from node-local to panel-local coordinates."""
-    anchors = node["anchors"]
-    if node["node_type"] == "component":
-        entry = registry[component_key(node)]
-        anchors = {**entry["default_anchors"], **anchors}
-    require(anchor in anchors, f"connector: missing anchor {node['id']}.{anchor}")
-    x, y = anchors[anchor]
-    transform = node["transform"]
-    px, py = transform["pivot"]
-    dx, dy = transform["translate"]
-    sx, sy = transform["scale"]
-    x, y = (x - px) * sx, (y - py) * sy
-    angle = math.radians(transform["rotate_deg"])
-    cosine, sine = math.cos(angle), math.sin(angle)
-    return px + dx + x * cosine - y * sine, py + dy + x * sine + y * cosine
 
 
 def check_route(edge, nodes, registry, canvas, loc):
@@ -427,6 +412,11 @@ def check_reviews(bundle, states):
 def check_values(value, depth=0):
     # Bound recursive parameter trees before invoking the schema validator.
     require(depth <= 32, "Record nesting exceeds 32 levels")
+    if isinstance(value, int) and value.bit_length() > 1023:
+        try:
+            value = float(value)
+        except OverflowError as exc:
+            raise ValueError("Number exceeds binary64 range") from exc
     if isinstance(value, float):
         require(math.isfinite(value), "Non-finite number")
     if isinstance(value, (dict, list)):
@@ -435,14 +425,52 @@ def check_values(value, depth=0):
             check_values(child, depth + 1)
 
 
-def validate_bundle(bundle, *, path_validator=None):
-    """Raise on invalid records. Return unchecked SVG paths by panel/node, never a QA decision.
+def _declared_nodes(bundle):
+    """Find definitions, including panel overrides. Leave malformed containers to JSON Schema."""
+    scene, panels = bundle["scene"], bundle["panels"]
+    groups = []
+    if isinstance(scene, dict):
+        groups.append(("scene.objects", scene.get("objects")))
+    if isinstance(panels, dict) and isinstance(panels.get("panels"), list):
+        for i, panel in enumerate(panels["panels"]):
+            if isinstance(panel, dict):
+                for op in ("add", "modify"):
+                    groups.append((f"panels.panels[{i}]({panel.get('id')}).{op}", panel.get(op)))
+    for location, nodes in groups:
+        if isinstance(nodes, list):
+            for index, node in enumerate(nodes):
+                if isinstance(node, dict):
+                    yield f"{location}[{index}]({node.get('id')})", node
 
-    path_validator(d) must return True only after parsing the entire path, including
-    command arities, arc flags and finite coordinates. No parser is supplied by M1.2.
+
+def _check_paths(bundle, extra_check):
+    for location, node in _declared_nodes(bundle):
+        if node.get("node_type") != "path":
+            continue
+        field = f"{location}.geometry.svg_path"
+        geometry = node.get("geometry")
+        data = geometry.get("svg_path") if isinstance(geometry, dict) else None
+        try:
+            if not parse_path(data):
+                raise PathDataError(0, "a scene path must contain at least one moveto")
+        except PathDataError as exc:
+            raise ValueError(f"{field}: {exc}") from exc
+        if extra_check is not None:
+            try:
+                accepted = extra_check(data)
+            except Exception as exc:
+                raise ValueError(f"{field}: additional path validator: {exc}") from exc
+            require(accepted is True, f"{field}: rejected by additional path validator")
+
+
+def validate_bundle(bundle, *, path_validator=None):
+    """Validate each declared path in full. The optional callback can only add restrictions.
+
+    Return the legacy empty list on success. Inherited path data is checked at its declaration.
     """
     require(set(bundle) == set(RECORDS), "Expected all five records")
     check_values(bundle)
+    _check_paths(bundle, path_validator)
     _, checks = validators()
     for key, validator in checks.items():
         validator.validate(bundle[key])
@@ -450,16 +478,8 @@ def validate_bundle(bundle, *, path_validator=None):
     check_parameters(bundle["scene"], nodes)
     states = panel_states(bundle)
     check_reviews(bundle, states)
-    unchecked = []
-    for label, nodes in [("mother", node_map(bundle["scene"]["objects"], "scene")), *states.items()]:
-        for name, node in nodes.items():
-            if node["node_type"] == "component" and node["geometry"]["component"] == "symbol":
-                require(bundle["qa"]["decision"] != "pass", f"{label}.{name}: placeholder")
-            if node["node_type"] == "path":
-                location = f"{label}.{name}.geometry.svg_path"
-                if path_validator is None:
-                    unchecked.append(location)
-                else:
-                    require(path_validator(node["geometry"]["svg_path"]) is True, location)
-    require(not unchecked or bundle["qa"]["decision"] != "pass", "SVG path syntax unchecked")
-    return unchecked
+    if bundle["qa"]["decision"] == "pass":
+        for node in nodes:
+            if node["node_type"] == "component":
+                require(node["geometry"]["component"] != "symbol", f"{node['id']}: placeholder")
+    return []
