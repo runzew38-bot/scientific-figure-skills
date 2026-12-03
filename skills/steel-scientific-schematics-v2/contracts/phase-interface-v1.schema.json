@@ -1,6 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/scientific-figure-designer/contracts/phase-interface-v1.schema.json",
   "title": "PhaseInterfaceSpec v1. Side A is the matrix and B the precipitate.",
   "type": "object",
   "properties": {
@@ -181,7 +180,8 @@
     "misfit_definition_reference",
     "termination",
     "source",
-    "evidence_status"
+    "evidence_status",
+    "qa"
   ],
   "additionalProperties": false,
   "$defs": {
