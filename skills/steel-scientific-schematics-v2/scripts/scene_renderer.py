@@ -42,7 +42,10 @@ def draw_node(doc, layer, node, panel, nodes, styles, registry, assets, mode):
     kind = node["node_type"]
     name = panel + "." + node["id"]
     attrs = styles.paint(node)
-    attrs.update(id="node." + name, transform=matrix(compose_transform(node["transform"])))
+    attrs["id"] = "node." + name
+    # Connector d is already in panel coordinates. Its only mapping is the parent viewport.
+    if kind != "connector":
+        attrs["transform"] = matrix(compose_transform(node["transform"]))
     attrs.update({"data-node": node["id"], "data-kind": kind, "data-role": node["semantic_role"],
                   "data-science": " ".join(node["scientific_ids"]),
                   "data-editable": " ".join(node["editable"]),

@@ -42,10 +42,18 @@ Python 入口 `render_svg(bundle, *, mode="diagnostic", asset_root=None, asset_g
 
 - 每个分图有独立裁剪框、局部到整图的等比例矩阵及按 SceneSpec 顺序排列的图层。继承或修改的图元保持原绘制顺序，新增图元排在本层已有图元之后。稳定的 `node.<panel>.<id>` 与 `data-science` 可追踪不同分图中的同一对象。
 - Path 使用已验证的原始 d。Text 以本地 `anchors.origin` 为文字基线位置，依次应用节点变换和视口变换。缺少 origin 会报错。线宽和字号从 pt 换算成整图的物理 mm，并补偿视口缩放，节点显式缩放仍生效。线型由 VisualSpec 指定；节点使用自己的颜色与线条 Token。文字显式字体优先于面板默认字体，实际字形取决于打开文件的系统字体。
-- Connector 依据展开后的对象计算端点，控制点和折点使用分图坐标。双向箭头使用两个实心箭头；merge 只画无箭头的线。SVG 中保留关系 ID、两端锚点和路由类型。
+- Connector 的起点和终点取自目标图元局部锚点，经各自节点矩阵映射到 Panel 坐标。控制点和折点本身就是 Panel 坐标。四类路由共用这套约定，输出的 path 只继承面板视口矩阵。M1.2 要求 Connector 自身采用单位变换。双向箭头使用两个实心箭头，merge 只画无箭头的线。SVG 中保留关系 ID、两端锚点和路由类型。
 - 位图只接受资源目录内的 PNG 或 JPEG，以原字节嵌入独立 image 元素。资源根与授权列表由操作者显式提供。命令行使用 `--asset-root <项目资源目录> --asset-grants <授权清单.json>`。授权 JSON 数组的每项包含 `path`、`sha256`、`origin`、`role`，涉及引用时还包含 `reference_id`。读取前核对授权与最终路径，读取后核对摘要和栅格文件标识。参考图片还须满足 VisualSpec 的 `asset_use` 与 `asset_use_permitted`。AI 素材只能用于获准的非科学角色。
 - `diagnostic` 输出带可见水印的布局检查图。受信任的 Python 渲染表仅实现 `symbol / symbol-1`，以带叉方框表示占位对象。独立诊断层列出本面板的占位 ID 和状态。重合锚点、边缘裁剪按原场景显示。
 - `publication` 对每个组件精确匹配真实后端。它要求本修订科学审查已通过、无失败决定或未解决问题，并检查论断、对象、关系、约束及条件的证据状态和可访问来源。合格输入可生成供视觉与出版审查的文件。实际交付仍须审查生成的那份文件并取得人工签核。
 - 样式中的层级记录在 `data-hierarchy`，造型语言写入文档说明。边距和间隔由已验证的视口体现。组件渲染器按注册版本接收参数和合并后的本地锚点，返回可编辑的局部 XML 几何与字段。项目记录无法注册可执行代码。
 
 [单面板占位预览](../examples/benchmark-db-assisted-mb/diagnostic.svg) · [四面板占位预览](../examples/benchmark-hydrogen-cracking/diagnostic.svg) · [合成 Path、Text 与 Connector 预览](../examples/synthetic-renderer-test/diagnostic.svg)
+
+## 文字基线与视口预检
+
+水平原生 SVG 文字的 `anchors.origin` 定位字母基线，`start/middle/end` 控制沿基线的对齐方式。字形通常向基线上方延伸。DB-assisted MB 的 MB 图元仍在 Panel 的 (20, 0) mm，标签以独立的 (2, 8) mm 偏移将基线放在 (22, 8) mm。编辑文字后可重新测量。
+
+在同步 Playwright Page 打开实际生成的独立 SVG 后，调用 [`preflight_text_bounds(page)`](../scripts/text_bounds.py)。它等候浏览器字体加载，读取各个原生 text 的未裁剪排版包围盒，用完整矩阵把四角映射到 Panel 空间，再与对应裁剪矩形比较。返回的 `bounds` 和 `viewport` 均按左、上、右、下排列，单位为 Panel 局部 mm。结果包含科学标签与诊断层文字。
+
+`inside` 表示当前引擎的排版包围盒落在视口内，`overflow` 表示包围盒越界。旋转后的包围盒可以包含字形周围的空白。无浏览器、缺少可用度量或有描边需检查墨迹时，返回 `requires_measurement`；无文字为 `not_applicable`。字体回退、字号、内容或变换改变后须在目标环境重新测量。该接口不修改 SVG 或 QA 记录。

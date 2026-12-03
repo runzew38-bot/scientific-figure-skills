@@ -2,7 +2,7 @@
 name: steel-scientific-schematics-v2
 description: 为钢铁与材料机理图建立或审查 Scientific Figure Designer 2.0 的科学论断、构图、可编辑场景、分图演化及验收记录。适用于结构化设计和接口核查。支持离线校验、可编辑 SVG 渲染和带水印的诊断预览。
 metadata:
-  version: "2.0.0-m2.1"
+  version: "2.0.0-m2.1.1"
 ---
 
 # Scientific Figure Designer 2.0
@@ -32,7 +32,7 @@ metadata:
 
 ## 案例与校验
 
-[DB 辅助 MB 形核](examples/benchmark-db-assisted-mb/fixture.json)使用单幅状态。[氢辅助沿晶开裂](examples/benchmark-hydrogen-cracking/fixture.json)使用四个相继状态。两例均来自任务说明。组件采用符号占位。案例 A 还含可编辑文字与关系连接器，案例 B 显式追踪裂纹合并。案例 A 平移 MB 及标签，给连接器留出两个不同的端点。案例 B 的四幅视口共用同一局部坐标空间。平移量、画布、字号与线宽均为版面测试值。几何和原文细节待核，验收为 `pending`。
+[DB 辅助 MB 形核](examples/benchmark-db-assisted-mb/fixture.json)使用单幅状态。[氢辅助沿晶开裂](examples/benchmark-hydrogen-cracking/fixture.json)使用四个相继状态。两例均来自任务说明。组件采用符号占位。案例 A 还含可编辑文字与关系连接器，案例 B 显式追踪裂纹合并。案例 A 的连接器绑定 DB 与 MB。MB 的标签采用独立的文字基线偏移，可用浏览器检查其分图边界。案例 B 的四幅视口共用同一局部坐标空间。平移量、画布、字号与线宽均为版面测试值。几何和原文细节待核，验收为 `pending`。
 
 从本 Skill 的 `scripts/` 导入 [validate_bundle](scripts/validate_bundle.py)，调用 `validate_bundle(read_json(path))` 检查含五份记录的 JSON 文件。缺失验证库时该入口报错。校验器逐条解析母场景与分图新增、修改的路径。失败时给出图元 ID、字段位置和原因。成功仍返回空列表。校验器不读产物、不签核图稿。
 
