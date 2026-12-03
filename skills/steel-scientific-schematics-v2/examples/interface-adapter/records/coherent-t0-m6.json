@@ -1,0 +1,4468 @@
+{
+  "atom_lineage": [
+    {
+      "atom_lineage_id": "lineage-6d9b84c77f539307c2d61c0d",
+      "candidates": [
+        {
+          "image_shift": [
+            0,
+            -1,
+            1
+          ],
+          "parent_atom_id": "parent-ffba594435274545981f1de0",
+          "residual_angstrom": 3.552713678800501e-15
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-19e83183c52b268a3418acbe",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730954,
+          1.414213562373095,
+          5.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.16666666666666666,
+          0.2085406301824213
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        0,
+        -1,
+        1
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          0.0,
+          -2.0,
+          6.0
+        ],
+        "fractional": [
+          0.0,
+          -0.5,
+          1.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-ffba594435274545981f1de0",
+      "provider_label": "parent-ffba594435274545981f1de0",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-3639effa4a18a2e768f42d78",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -2,
+            1
+          ],
+          "parent_atom_id": "parent-ffba594435274545981f1de0",
+          "residual_angstrom": 2.8435583831733384e-15
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-410007ffb989156d1506a6ad",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730963,
+          7.071067811865474,
+          5.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.8333333333333333,
+          0.2085406301824213
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -2,
+        1
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -4.0,
+          -6.0,
+          6.0
+        ],
+        "fractional": [
+          -1.0,
+          -1.5,
+          1.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-ffba594435274545981f1de0",
+      "provider_label": "parent-ffba594435274545981f1de0",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-8d9ddaa2fa6ad80720a4abf1",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -2,
+            2
+          ],
+          "parent_atom_id": "parent-ffba594435274545981f1de0",
+          "residual_angstrom": 3.688882027804963e-15
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-43d96c7f0b7a6f3fffa9631b",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730963,
+          7.071067811865474,
+          9.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.8333333333333333,
+          0.3743781094527364
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -2,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -4.0,
+          -6.0,
+          10.0
+        ],
+        "fractional": [
+          -1.0,
+          -1.5,
+          2.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-ffba594435274545981f1de0",
+      "provider_label": "parent-ffba594435274545981f1de0",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-aa24a3f8c37ed16410f3a13b",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            1
+          ],
+          "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+          "residual_angstrom": 3.580361673049448e-15
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-4514182924c2db2db1989473",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          4.242640687119285,
+          5.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.5,
+          0.2085406301824213
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        1
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -2.0,
+          -4.0,
+          6.0
+        ],
+        "fractional": [
+          -0.5,
+          -1.0,
+          1.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+      "provider_label": "parent-ffba594435274545981f1de0",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-af0022323116237690f3ad7f",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -2,
+            1
+          ],
+          "parent_atom_id": "parent-d387933638335b44a31bbe4e",
+          "residual_angstrom": 4.070144838902081e-15
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-4c6fccbc4dc6d78be94f63c6",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          7.071067811865473,
+          19.149999999999995
+        ],
+        "fractional": [
+          0.49999999999999983,
+          0.8333333333333331,
+          0.7939469320066335
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -2,
+        1
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -4.08,
+          -6.12,
+          6.12
+        ],
+        "fractional": [
+          -1.0,
+          -1.5,
+          1.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-d387933638335b44a31bbe4e",
+      "provider_label": "parent-d387933638335b44a31bbe4e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-00d0ef2b395b4306e6320339",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -2,
+            2
+          ],
+          "parent_atom_id": "parent-d387933638335b44a31bbe4e",
+          "residual_angstrom": 4.070144838902081e-15
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-51904e4abf272d75c70cc837",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          7.071067811865473,
+          15.069999999999993
+        ],
+        "fractional": [
+          0.49999999999999983,
+          0.8333333333333331,
+          0.624792703150912
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -2,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -4.08,
+          -6.12,
+          10.2
+        ],
+        "fractional": [
+          -1.0,
+          -1.5,
+          2.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-d387933638335b44a31bbe4e",
+      "provider_label": "parent-d387933638335b44a31bbe4e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-dd2b23a8e25567ff858b9d85",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            3
+          ],
+          "parent_atom_id": "parent-6fd1857803912c74ddc90e93",
+          "residual_angstrom": 4.3333264747371397e-16
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-547692a0c42cf6260f2b28f4",
+      "final_coordinates": {
+        "cartesian": [
+          4.548457722264113e-16,
+          2.82842712474619,
+          11.029999999999998
+        ],
+        "fractional": [
+          0.0,
+          0.3333333333333333,
+          0.45729684908789386
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        3
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -2.0,
+          -2.0,
+          12.0
+        ],
+        "fractional": [
+          -0.5,
+          -0.5,
+          3.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-6fd1857803912c74ddc90e93",
+      "provider_label": "parent-5e80c56f9e59eed812bbb6b9",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-36e9cbf3c2a0d2a50f4ff105",
+      "candidates": [
+        {
+          "image_shift": [
+            0,
+            0,
+            3
+          ],
+          "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+          "residual_angstrom": 0.0
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-5c02925d778b55db1d50cb39",
+      "final_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          11.029999999999998
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          0.45729684908789386
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        0,
+        0,
+        3
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          12.0
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+      "provider_label": "parent-5e80c56f9e59eed812bbb6b9",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-72fbae0073947b147a0e8010",
+      "candidates": [
+        {
+          "image_shift": [
+            0,
+            -1,
+            2
+          ],
+          "parent_atom_id": "parent-ffba594435274545981f1de0",
+          "residual_angstrom": 3.552713678800501e-15
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-607b04bd1eef5090acfdac21",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730954,
+          1.414213562373095,
+          9.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.16666666666666666,
+          0.3743781094527364
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        0,
+        -1,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          0.0,
+          -2.0,
+          10.0
+        ],
+        "fractional": [
+          0.0,
+          -0.5,
+          2.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-ffba594435274545981f1de0",
+      "provider_label": "parent-ffba594435274545981f1de0",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-59354552c517b57f20678af9",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            2
+          ],
+          "parent_atom_id": "parent-b51aeef935474e9168f99d7e",
+          "residual_angstrom": 1.8467344097328912e-15
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-6ea29b6e044a05defffa0674",
+      "final_coordinates": {
+        "cartesian": [
+          8.27307869561886e-16,
+          5.6568542494923815,
+          17.109999999999996
+        ],
+        "fractional": [
+          -2.9127027587224705e-17,
+          0.6666666666666669,
+          0.7093698175787728
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -4.08,
+          -4.08,
+          8.16
+        ],
+        "fractional": [
+          -1.0,
+          -1.0,
+          2.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-b51aeef935474e9168f99d7e",
+      "provider_label": "parent-b51aeef935474e9168f99d7e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-960432553bddc99838d2f7c0",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            2
+          ],
+          "parent_atom_id": "parent-a0ed25fa28381acf640e4a92",
+          "residual_angstrom": 9.233672048664456e-16
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-73301850c958b0aa6d85ae06",
+      "final_coordinates": {
+        "cartesian": [
+          4.13653934780943e-16,
+          2.8284271247461907,
+          17.109999999999996
+        ],
+        "fractional": [
+          -1.4563513793612353e-17,
+          0.3333333333333334,
+          0.7093698175787728
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -2.04,
+          -2.04,
+          8.16
+        ],
+        "fractional": [
+          -0.5,
+          -0.5,
+          2.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-a0ed25fa28381acf640e4a92",
+      "provider_label": "parent-b51aeef935474e9168f99d7e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-4a70e31cb0e5cf892930cd9a",
+      "candidates": [
+        {
+          "image_shift": [
+            0,
+            -1,
+            2
+          ],
+          "parent_atom_id": "parent-d387933638335b44a31bbe4e",
+          "residual_angstrom": 3.5596458096434965e-15
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-75324f57de5435e2a1c2e468",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730951,
+          1.4142135623730951,
+          15.069999999999993
+        ],
+        "fractional": [
+          0.49999999999999994,
+          0.16666666666666669,
+          0.624792703150912
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        0,
+        -1,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          0.0,
+          -2.04,
+          10.2
+        ],
+        "fractional": [
+          0.0,
+          -0.5,
+          2.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-d387933638335b44a31bbe4e",
+      "provider_label": "parent-d387933638335b44a31bbe4e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-90404a32d154b90ac1f28a71",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            3
+          ],
+          "parent_atom_id": "parent-a0ed25fa28381acf640e4a92",
+          "residual_angstrom": 2.0020116423005437e-15
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-889a13eecfed72570e75f8ae",
+      "final_coordinates": {
+        "cartesian": [
+          4.13653934780943e-16,
+          2.8284271247461907,
+          13.029999999999998
+        ],
+        "fractional": [
+          -1.4563513793612353e-17,
+          0.3333333333333334,
+          0.5402155887230514
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        3
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -2.04,
+          -2.04,
+          12.24
+        ],
+        "fractional": [
+          -0.5,
+          -0.5,
+          3.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-a0ed25fa28381acf640e4a92",
+      "provider_label": "parent-b51aeef935474e9168f99d7e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-f05fd337f19c9430e1cca04b",
+      "candidates": [
+        {
+          "image_shift": [
+            0,
+            0,
+            2
+          ],
+          "parent_atom_id": "parent-b51aeef935474e9168f99d7e",
+          "residual_angstrom": 0.0
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-bf58bbca6c131cad821eb9b4",
+      "final_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          17.109999999999996
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          0.7093698175787728
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        0,
+        0,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          8.16
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-b51aeef935474e9168f99d7e",
+      "provider_label": "parent-b51aeef935474e9168f99d7e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-862319919fe9850e2e4c6459",
+      "candidates": [
+        {
+          "image_shift": [
+            0,
+            0,
+            2
+          ],
+          "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+          "residual_angstrom": 1.7763568394002505e-15
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-c0f9598e898858ce5935cd97",
+      "final_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          7.029999999999999
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          0.2914593698175788
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        0,
+        0,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          8.0
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+      "provider_label": "parent-5e80c56f9e59eed812bbb6b9",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-fc34865412ac6e5690ad608c",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            2
+          ],
+          "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+          "residual_angstrom": 1.9765000263977634e-15
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-e59b47e58f6088997be0f035",
+      "final_coordinates": {
+        "cartesian": [
+          9.096915444528225e-16,
+          5.65685424949238,
+          7.029999999999999
+        ],
+        "fractional": [
+          0.0,
+          0.6666666666666666,
+          0.2914593698175788
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -4.0,
+          -4.0,
+          8.0
+        ],
+        "fractional": [
+          -1.0,
+          -1.0,
+          2.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+      "provider_label": "parent-5e80c56f9e59eed812bbb6b9",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-d21b40ee8acca8047fe8b9b6",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            1
+          ],
+          "parent_atom_id": "parent-b6110dcf3632eecc9ebb3252",
+          "residual_angstrom": 0.0
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-e6e4806ff29be3177817609e",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          4.242640687119285,
+          19.149999999999995
+        ],
+        "fractional": [
+          0.5,
+          0.5,
+          0.7939469320066335
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        1
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -2.04,
+          -4.08,
+          6.12
+        ],
+        "fractional": [
+          -0.5,
+          -1.0,
+          1.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-b6110dcf3632eecc9ebb3252",
+      "provider_label": "parent-d387933638335b44a31bbe4e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-06e61a6755b7b23d230a4632",
+      "candidates": [
+        {
+          "image_shift": [
+            0,
+            -1,
+            1
+          ],
+          "parent_atom_id": "parent-d387933638335b44a31bbe4e",
+          "residual_angstrom": 2.220446049250313e-16
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-e7fa5a4c08d1124cf65cb1be",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730951,
+          1.4142135623730951,
+          19.149999999999995
+        ],
+        "fractional": [
+          0.49999999999999994,
+          0.16666666666666669,
+          0.7939469320066335
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        0,
+        -1,
+        1
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          0.0,
+          -2.04,
+          6.12
+        ],
+        "fractional": [
+          0.0,
+          -0.5,
+          1.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-d387933638335b44a31bbe4e",
+      "provider_label": "parent-d387933638335b44a31bbe4e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-107ce941ab790a773f03215c",
+      "candidates": [
+        {
+          "image_shift": [
+            0,
+            0,
+            3
+          ],
+          "parent_atom_id": "parent-b51aeef935474e9168f99d7e",
+          "residual_angstrom": 1.7763568394002505e-15
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-e802cb90d66acbae33bb89df",
+      "final_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          13.029999999999998
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          0.5402155887230514
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        0,
+        0,
+        3
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          12.24
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-b51aeef935474e9168f99d7e",
+      "provider_label": "parent-b51aeef935474e9168f99d7e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-a160056d9adbd74d7bfd432b",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            2
+          ],
+          "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+          "residual_angstrom": 3.580361673049448e-15
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-eaef6dcf8b2d0c7654b5c4e0",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          4.242640687119285,
+          9.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.5,
+          0.3743781094527364
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -2.0,
+          -4.0,
+          10.0
+        ],
+        "fractional": [
+          -0.5,
+          -1.0,
+          2.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+      "provider_label": "parent-ffba594435274545981f1de0",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-b6d2233af15b34e28d682369",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            2
+          ],
+          "parent_atom_id": "parent-b6110dcf3632eecc9ebb3252",
+          "residual_angstrom": 3.552713678800501e-15
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-efc97df74f8ebe5b17db86b1",
+      "final_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          4.242640687119285,
+          15.069999999999993
+        ],
+        "fractional": [
+          0.5,
+          0.5,
+          0.624792703150912
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -2.04,
+          -4.08,
+          10.2
+        ],
+        "fractional": [
+          -0.5,
+          -1.0,
+          2.5
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-b6110dcf3632eecc9ebb3252",
+      "provider_label": "parent-d387933638335b44a31bbe4e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-22eabb10ec8d2b484b4b7b13",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            2
+          ],
+          "parent_atom_id": "parent-6fd1857803912c74ddc90e93",
+          "residual_angstrom": 1.8284476487585376e-15
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-f6a89b73ce635ef4fa5f4cf6",
+      "final_coordinates": {
+        "cartesian": [
+          4.548457722264113e-16,
+          2.82842712474619,
+          7.029999999999999
+        ],
+        "fractional": [
+          0.0,
+          0.3333333333333333,
+          0.2914593698175788
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        2
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -2.0,
+          -2.0,
+          8.0
+        ],
+        "fractional": [
+          -0.5,
+          -0.5,
+          2.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-6fd1857803912c74ddc90e93",
+      "provider_label": "parent-5e80c56f9e59eed812bbb6b9",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "atom_lineage_id": "lineage-7f19e9c9238f5376ee02b559",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            3
+          ],
+          "parent_atom_id": "parent-b51aeef935474e9168f99d7e",
+          "residual_angstrom": 2.562395676115525e-15
+        }
+      ],
+      "crystal_id": "film",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-f8ae2ce19aea5312c31f2347",
+      "final_coordinates": {
+        "cartesian": [
+          8.27307869561886e-16,
+          5.6568542494923815,
+          13.029999999999998
+        ],
+        "fractional": [
+          -2.9127027587224705e-17,
+          0.6666666666666669,
+          0.5402155887230514
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        3
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "strained",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -4.08,
+          -4.08,
+          12.24
+        ],
+        "fractional": [
+          -1.0,
+          -1.0,
+          3.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Ni",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-b51aeef935474e9168f99d7e",
+      "provider_label": "parent-b51aeef935474e9168f99d7e",
+      "side": "B",
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "atom_lineage_id": "lineage-b3884df63cd85d8238931a07",
+      "candidates": [
+        {
+          "image_shift": [
+            -1,
+            -1,
+            3
+          ],
+          "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+          "residual_angstrom": 8.666652949474279e-16
+        }
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "derived_atom_id": "atom-f9b29a0d5ff17df0754a90c5",
+      "final_coordinates": {
+        "cartesian": [
+          9.096915444528225e-16,
+          5.65685424949238,
+          11.029999999999998
+        ],
+        "fractional": [
+          0.0,
+          0.6666666666666666,
+          0.45729684908789386
+        ]
+      },
+      "final_occupancy": [
+        1.0
+      ],
+      "final_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "image_shift": [
+        -1,
+        -1,
+        3
+      ],
+      "mapping_status": "resolved",
+      "operation": "duplicated_by_periodicity",
+      "operations": [
+        "duplicated_by_periodicity",
+        "transformed",
+        "translated"
+      ],
+      "original_coordinates": {
+        "cartesian": [
+          -4.0,
+          -4.0,
+          12.0
+        ],
+        "fractional": [
+          -1.0,
+          -1.0,
+          3.0
+        ]
+      },
+      "original_occupancy": [
+        1.0
+      ],
+      "original_species": [
+        {
+          "element": "Cu",
+          "occupancy": 1.0
+        }
+      ],
+      "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+      "provider_label": "parent-5e80c56f9e59eed812bbb6b9",
+      "side": "A",
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    }
+  ],
+  "candidate_id": "candidate-5fc9e3ea7ca951b96519b38e",
+  "contract_version": "1.0",
+  "crystal_a": {
+    "atomic_sites": [
+      {
+        "atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+        "atomic_radius": "unknown",
+        "cartesian_coordinates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fractional_coordinates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_id": "Cu",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0,
+            "species_label": "Cu"
+          }
+        ]
+      },
+      {
+        "atom_id": "parent-ffba594435274545981f1de0",
+        "atomic_radius": "unknown",
+        "cartesian_coordinates": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "fractional_coordinates": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "source_id": "Cu",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0,
+            "species_label": "Cu"
+          }
+        ]
+      },
+      {
+        "atom_id": "parent-4873ce1c1ace6c24d3734200",
+        "atomic_radius": "unknown",
+        "cartesian_coordinates": [
+          2.0,
+          0.0,
+          2.0
+        ],
+        "fractional_coordinates": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "source_id": "Cu",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0,
+            "species_label": "Cu"
+          }
+        ]
+      },
+      {
+        "atom_id": "parent-6fd1857803912c74ddc90e93",
+        "atomic_radius": "unknown",
+        "cartesian_coordinates": [
+          2.0,
+          2.0,
+          0.0
+        ],
+        "fractional_coordinates": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "source_id": "Cu",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0,
+            "species_label": "Cu"
+          }
+        ]
+      }
+    ],
+    "coordinate_system": {
+      "angle_unit": "degree",
+      "basis": "rows a,b,c in right-handed Cartesian xyz",
+      "fractional_unit": "dimensionless",
+      "length_unit": "angstrom"
+    },
+    "crystal_id": "substrate",
+    "crystal_system": "unknown",
+    "evidence_status": "parsed_input",
+    "lattice_parameters": {
+      "a": 4.0,
+      "alpha": 90.0,
+      "b": 4.0,
+      "beta": 90.0,
+      "c": 4.0,
+      "gamma": 90.0
+    },
+    "lattice_vectors": [
+      [
+        4.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        4.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4.0
+      ]
+    ],
+    "pbc": [
+      true,
+      true,
+      true
+    ],
+    "revision": "fixture-1",
+    "source": {
+      "adapter": "pymatgen",
+      "adapter_version": "2026.5.4",
+      "conversion": "Parser Cartesian in angstrom; fractional = Cartesian @ inverse(row basis); no wrapping or refinement",
+      "core_version": "2026.7.31",
+      "format": "poscar",
+      "input_coordinates": "fractional",
+      "input_scale": [
+        1.0
+      ],
+      "input_units": "POSCAR scale applied by parser; resulting coordinates in angstrom",
+      "interface_symmetry_candidate": {
+        "angle_tolerance_deg": 0.01,
+        "applied_to_coordinates": false,
+        "number": 225,
+        "symprec_angstrom": 1e-05,
+        "type_convention": "distinct elemental occupancy signatures",
+        "version": "2.7.0"
+      },
+      "locator": "synthetic-substrate.vasp",
+      "origin": "synthetic_fixture",
+      "poscar_comment": "Cu",
+      "sha256": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6"
+    },
+    "space_group": "unknown",
+    "structure_type": "file_backed"
+  },
+  "crystal_b": {
+    "atomic_sites": [
+      {
+        "atom_id": "parent-b51aeef935474e9168f99d7e",
+        "atomic_radius": "unknown",
+        "cartesian_coordinates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fractional_coordinates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_id": "Ni",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0,
+            "species_label": "Ni"
+          }
+        ]
+      },
+      {
+        "atom_id": "parent-d387933638335b44a31bbe4e",
+        "atomic_radius": "unknown",
+        "cartesian_coordinates": [
+          0.0,
+          2.04,
+          2.04
+        ],
+        "fractional_coordinates": [
+          0.0,
+          0.5,
+          0.5
+        ],
+        "source_id": "Ni",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0,
+            "species_label": "Ni"
+          }
+        ]
+      },
+      {
+        "atom_id": "parent-b6110dcf3632eecc9ebb3252",
+        "atomic_radius": "unknown",
+        "cartesian_coordinates": [
+          2.04,
+          0.0,
+          2.04
+        ],
+        "fractional_coordinates": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "source_id": "Ni",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0,
+            "species_label": "Ni"
+          }
+        ]
+      },
+      {
+        "atom_id": "parent-a0ed25fa28381acf640e4a92",
+        "atomic_radius": "unknown",
+        "cartesian_coordinates": [
+          2.04,
+          2.04,
+          0.0
+        ],
+        "fractional_coordinates": [
+          0.5,
+          0.5,
+          0.0
+        ],
+        "source_id": "Ni",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0,
+            "species_label": "Ni"
+          }
+        ]
+      }
+    ],
+    "coordinate_system": {
+      "angle_unit": "degree",
+      "basis": "rows a,b,c in right-handed Cartesian xyz",
+      "fractional_unit": "dimensionless",
+      "length_unit": "angstrom"
+    },
+    "crystal_id": "film",
+    "crystal_system": "unknown",
+    "evidence_status": "parsed_input",
+    "lattice_parameters": {
+      "a": 4.08,
+      "alpha": 90.0,
+      "b": 4.08,
+      "beta": 90.0,
+      "c": 4.08,
+      "gamma": 90.0
+    },
+    "lattice_vectors": [
+      [
+        4.08,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        4.08,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4.08
+      ]
+    ],
+    "pbc": [
+      true,
+      true,
+      true
+    ],
+    "revision": "fixture-1",
+    "source": {
+      "adapter": "pymatgen",
+      "adapter_version": "2026.5.4",
+      "conversion": "Parser Cartesian in angstrom; fractional = Cartesian @ inverse(row basis); no wrapping or refinement",
+      "core_version": "2026.7.31",
+      "format": "poscar",
+      "input_coordinates": "fractional",
+      "input_scale": [
+        1.0
+      ],
+      "input_units": "POSCAR scale applied by parser; resulting coordinates in angstrom",
+      "interface_symmetry_candidate": {
+        "angle_tolerance_deg": 0.01,
+        "applied_to_coordinates": false,
+        "number": 225,
+        "symprec_angstrom": 1e-05,
+        "type_convention": "distinct elemental occupancy signatures",
+        "version": "2.7.0"
+      },
+      "locator": "synthetic-film.vasp",
+      "origin": "synthetic_fixture",
+      "poscar_comment": "Ni",
+      "sha256": "0bfddc9a897834fd14826fadd0be97cc3a477af53658edc6f60ba2b086c7a005"
+    },
+    "space_group": "unknown",
+    "structure_type": "file_backed"
+  },
+  "deletion_log": [],
+  "displacement_log": [
+    {
+      "delta_cartesian_angstrom": [
+        1.4142135623730954,
+        3.414213562373095,
+        -0.9699999999999989
+      ],
+      "derived_atom_id": "atom-19e83183c52b268a3418acbe",
+      "from_coordinates": {
+        "cartesian": [
+          0.0,
+          -2.0,
+          6.0
+        ],
+        "fractional": [
+          0.0,
+          -0.5,
+          1.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730954,
+          1.414213562373095,
+          5.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.16666666666666666,
+          0.2085406301824213
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        5.414213562373096,
+        13.071067811865474,
+        -0.9699999999999989
+      ],
+      "derived_atom_id": "atom-410007ffb989156d1506a6ad",
+      "from_coordinates": {
+        "cartesian": [
+          -4.0,
+          -6.0,
+          6.0
+        ],
+        "fractional": [
+          -1.0,
+          -1.5,
+          1.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730963,
+          7.071067811865474,
+          5.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.8333333333333333,
+          0.2085406301824213
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        5.414213562373096,
+        13.071067811865474,
+        -0.9699999999999989
+      ],
+      "derived_atom_id": "atom-43d96c7f0b7a6f3fffa9631b",
+      "from_coordinates": {
+        "cartesian": [
+          -4.0,
+          -6.0,
+          10.0
+        ],
+        "fractional": [
+          -1.0,
+          -1.5,
+          2.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730963,
+          7.071067811865474,
+          9.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.8333333333333333,
+          0.3743781094527364
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        3.414213562373096,
+        8.242640687119284,
+        -0.9699999999999989
+      ],
+      "derived_atom_id": "atom-4514182924c2db2db1989473",
+      "from_coordinates": {
+        "cartesian": [
+          -2.0,
+          -4.0,
+          6.0
+        ],
+        "fractional": [
+          -0.5,
+          -1.0,
+          1.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          4.242640687119285,
+          5.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.5,
+          0.2085406301824213
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        5.494213562373096,
+        13.191067811865473,
+        13.029999999999994
+      ],
+      "derived_atom_id": "atom-4c6fccbc4dc6d78be94f63c6",
+      "from_coordinates": {
+        "cartesian": [
+          -4.08,
+          -6.12,
+          6.12
+        ],
+        "fractional": [
+          -1.0,
+          -1.5,
+          1.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          7.071067811865473,
+          19.149999999999995
+        ],
+        "fractional": [
+          0.49999999999999983,
+          0.8333333333333331,
+          0.7939469320066335
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        5.494213562373096,
+        13.191067811865473,
+        4.869999999999994
+      ],
+      "derived_atom_id": "atom-51904e4abf272d75c70cc837",
+      "from_coordinates": {
+        "cartesian": [
+          -4.08,
+          -6.12,
+          10.2
+        ],
+        "fractional": [
+          -1.0,
+          -1.5,
+          2.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          7.071067811865473,
+          15.069999999999993
+        ],
+        "fractional": [
+          0.49999999999999983,
+          0.8333333333333331,
+          0.624792703150912
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        2.0000000000000004,
+        4.82842712474619,
+        -0.9700000000000024
+      ],
+      "derived_atom_id": "atom-547692a0c42cf6260f2b28f4",
+      "from_coordinates": {
+        "cartesian": [
+          -2.0,
+          -2.0,
+          12.0
+        ],
+        "fractional": [
+          -0.5,
+          -0.5,
+          3.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          4.548457722264113e-16,
+          2.82842712474619,
+          11.029999999999998
+        ],
+        "fractional": [
+          0.0,
+          0.3333333333333333,
+          0.45729684908789386
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        0.0,
+        0.0,
+        -0.9700000000000024
+      ],
+      "derived_atom_id": "atom-5c02925d778b55db1d50cb39",
+      "from_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          12.0
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          11.029999999999998
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          0.45729684908789386
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        1.4142135623730954,
+        3.414213562373095,
+        -0.9699999999999989
+      ],
+      "derived_atom_id": "atom-607b04bd1eef5090acfdac21",
+      "from_coordinates": {
+        "cartesian": [
+          0.0,
+          -2.0,
+          10.0
+        ],
+        "fractional": [
+          0.0,
+          -0.5,
+          2.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730954,
+          1.414213562373095,
+          9.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.16666666666666666,
+          0.3743781094527364
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        4.080000000000001,
+        9.736854249492382,
+        8.949999999999996
+      ],
+      "derived_atom_id": "atom-6ea29b6e044a05defffa0674",
+      "from_coordinates": {
+        "cartesian": [
+          -4.08,
+          -4.08,
+          8.16
+        ],
+        "fractional": [
+          -1.0,
+          -1.0,
+          2.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          8.27307869561886e-16,
+          5.6568542494923815,
+          17.109999999999996
+        ],
+        "fractional": [
+          -2.9127027587224705e-17,
+          0.6666666666666669,
+          0.7093698175787728
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        2.0400000000000005,
+        4.868427124746191,
+        8.949999999999996
+      ],
+      "derived_atom_id": "atom-73301850c958b0aa6d85ae06",
+      "from_coordinates": {
+        "cartesian": [
+          -2.04,
+          -2.04,
+          8.16
+        ],
+        "fractional": [
+          -0.5,
+          -0.5,
+          2.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          4.13653934780943e-16,
+          2.8284271247461907,
+          17.109999999999996
+        ],
+        "fractional": [
+          -1.4563513793612353e-17,
+          0.3333333333333334,
+          0.7093698175787728
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        1.4142135623730951,
+        3.454213562373095,
+        4.869999999999994
+      ],
+      "derived_atom_id": "atom-75324f57de5435e2a1c2e468",
+      "from_coordinates": {
+        "cartesian": [
+          0.0,
+          -2.04,
+          10.2
+        ],
+        "fractional": [
+          0.0,
+          -0.5,
+          2.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730951,
+          1.4142135623730951,
+          15.069999999999993
+        ],
+        "fractional": [
+          0.49999999999999994,
+          0.16666666666666669,
+          0.624792703150912
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        2.0400000000000005,
+        4.868427124746191,
+        0.7899999999999974
+      ],
+      "derived_atom_id": "atom-889a13eecfed72570e75f8ae",
+      "from_coordinates": {
+        "cartesian": [
+          -2.04,
+          -2.04,
+          12.24
+        ],
+        "fractional": [
+          -0.5,
+          -0.5,
+          3.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          4.13653934780943e-16,
+          2.8284271247461907,
+          13.029999999999998
+        ],
+        "fractional": [
+          -1.4563513793612353e-17,
+          0.3333333333333334,
+          0.5402155887230514
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        0.0,
+        0.0,
+        8.949999999999996
+      ],
+      "derived_atom_id": "atom-bf58bbca6c131cad821eb9b4",
+      "from_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          8.16
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          17.109999999999996
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          0.7093698175787728
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        0.0,
+        0.0,
+        -0.9700000000000006
+      ],
+      "derived_atom_id": "atom-c0f9598e898858ce5935cd97",
+      "from_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          8.0
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          7.029999999999999
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          0.2914593698175788
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        4.000000000000001,
+        9.65685424949238,
+        -0.9700000000000006
+      ],
+      "derived_atom_id": "atom-e59b47e58f6088997be0f035",
+      "from_coordinates": {
+        "cartesian": [
+          -4.0,
+          -4.0,
+          8.0
+        ],
+        "fractional": [
+          -1.0,
+          -1.0,
+          2.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          9.096915444528225e-16,
+          5.65685424949238,
+          7.029999999999999
+        ],
+        "fractional": [
+          0.0,
+          0.6666666666666666,
+          0.2914593698175788
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        3.454213562373096,
+        8.322640687119286,
+        13.029999999999994
+      ],
+      "derived_atom_id": "atom-e6e4806ff29be3177817609e",
+      "from_coordinates": {
+        "cartesian": [
+          -2.04,
+          -4.08,
+          6.12
+        ],
+        "fractional": [
+          -0.5,
+          -1.0,
+          1.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          4.242640687119285,
+          19.149999999999995
+        ],
+        "fractional": [
+          0.5,
+          0.5,
+          0.7939469320066335
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        1.4142135623730951,
+        3.454213562373095,
+        13.029999999999994
+      ],
+      "derived_atom_id": "atom-e7fa5a4c08d1124cf65cb1be",
+      "from_coordinates": {
+        "cartesian": [
+          0.0,
+          -2.04,
+          6.12
+        ],
+        "fractional": [
+          0.0,
+          -0.5,
+          1.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730951,
+          1.4142135623730951,
+          19.149999999999995
+        ],
+        "fractional": [
+          0.49999999999999994,
+          0.16666666666666669,
+          0.7939469320066335
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        0.0,
+        0.0,
+        0.7899999999999974
+      ],
+      "derived_atom_id": "atom-e802cb90d66acbae33bb89df",
+      "from_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          12.24
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          3.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          0.0,
+          0.0,
+          13.029999999999998
+        ],
+        "fractional": [
+          0.0,
+          0.0,
+          0.5402155887230514
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        3.414213562373096,
+        8.242640687119284,
+        -0.9699999999999989
+      ],
+      "derived_atom_id": "atom-eaef6dcf8b2d0c7654b5c4e0",
+      "from_coordinates": {
+        "cartesian": [
+          -2.0,
+          -4.0,
+          10.0
+        ],
+        "fractional": [
+          -0.5,
+          -1.0,
+          2.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          4.242640687119285,
+          9.030000000000001
+        ],
+        "fractional": [
+          0.5,
+          0.5,
+          0.3743781094527364
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        3.454213562373096,
+        8.322640687119286,
+        4.869999999999994
+      ],
+      "derived_atom_id": "atom-efc97df74f8ebe5b17db86b1",
+      "from_coordinates": {
+        "cartesian": [
+          -2.04,
+          -4.08,
+          10.2
+        ],
+        "fractional": [
+          -0.5,
+          -1.0,
+          2.5
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          1.4142135623730958,
+          4.242640687119285,
+          15.069999999999993
+        ],
+        "fractional": [
+          0.5,
+          0.5,
+          0.624792703150912
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        2.0000000000000004,
+        4.82842712474619,
+        -0.9700000000000006
+      ],
+      "derived_atom_id": "atom-f6a89b73ce635ef4fa5f4cf6",
+      "from_coordinates": {
+        "cartesian": [
+          -2.0,
+          -2.0,
+          8.0
+        ],
+        "fractional": [
+          -0.5,
+          -0.5,
+          2.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          4.548457722264113e-16,
+          2.82842712474619,
+          7.029999999999999
+        ],
+        "fractional": [
+          0.0,
+          0.3333333333333333,
+          0.2914593698175788
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        4.080000000000001,
+        9.736854249492382,
+        0.7899999999999974
+      ],
+      "derived_atom_id": "atom-f8ae2ce19aea5312c31f2347",
+      "from_coordinates": {
+        "cartesian": [
+          -4.08,
+          -4.08,
+          12.24
+        ],
+        "fractional": [
+          -1.0,
+          -1.0,
+          3.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          8.27307869561886e-16,
+          5.6568542494923815,
+          13.029999999999998
+        ],
+        "fractional": [
+          -2.9127027587224705e-17,
+          0.6666666666666669,
+          0.5402155887230514
+        ]
+      },
+      "transformation_id": "transform-546750e4dd2a4bf9364240fc"
+    },
+    {
+      "delta_cartesian_angstrom": [
+        4.000000000000001,
+        9.65685424949238,
+        -0.9700000000000024
+      ],
+      "derived_atom_id": "atom-f9b29a0d5ff17df0754a90c5",
+      "from_coordinates": {
+        "cartesian": [
+          -4.0,
+          -4.0,
+          12.0
+        ],
+        "fractional": [
+          -1.0,
+          -1.0,
+          3.0
+        ]
+      },
+      "to_coordinates": {
+        "cartesian": [
+          9.096915444528225e-16,
+          5.65685424949238,
+          11.029999999999998
+        ],
+        "fractional": [
+          0.0,
+          0.6666666666666666,
+          0.45729684908789386
+        ]
+      },
+      "transformation_id": "transform-9a40ef1b268bee782e02d0e5"
+    }
+  ],
+  "evidence_status": "generated_candidate",
+  "generation_status": "generated",
+  "interface_id": "coherent",
+  "interface_normal": [
+    -6.123233995736766e-17,
+    -6.123233995736765e-17,
+    1.0
+  ],
+  "interface_plane_a": [
+    0,
+    0,
+    1
+  ],
+  "interface_plane_b": [
+    0,
+    0,
+    1
+  ],
+  "interface_revision": "1",
+  "interface_translation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mapping_status": "resolved",
+  "orientation_a": [
+    [
+      0.7071067811865475,
+      -0.7071067811865476,
+      6.123233995736766e-17
+    ],
+    [
+      -0.7071067811865476,
+      -0.7071067811865475,
+      6.123233995736766e-17
+    ],
+    [
+      0.0,
+      -8.659560562354933e-17,
+      -1.0
+    ]
+  ],
+  "orientation_b": [
+    [
+      0.7071067811865475,
+      -0.7071067811865477,
+      1.6434602192104417e-32
+    ],
+    [
+      -0.7071067811865477,
+      -0.7071067811865474,
+      -6.807435120176249e-33
+    ],
+    [
+      1.6434602192104417e-32,
+      -6.807435120176249e-33,
+      -1.0
+    ]
+  ],
+  "output_sha256": "9c9a6b103ce8650587fe2a3046852699002272ffebc00bc09456bb375e98d65d",
+  "provider_evidence": {},
+  "qa": {
+    "checks": {
+      "atom_ids": {
+        "findings": [],
+        "status": "pass"
+      },
+      "atom_sources": {
+        "findings": [],
+        "status": "pass"
+      },
+      "cell_volume": {
+        "computed_angstrom3": 578.8799999999999,
+        "findings": [],
+        "status": "pass"
+      },
+      "coordinate_frames": {
+        "findings": [],
+        "status": "pass"
+      },
+      "cross_interface_distances": {
+        "cross_pairs_evaluated": 144,
+        "findings": [
+          {
+            "message": "One or more element pairs lack a verified local bulk reference; see unknown_species_pairs",
+            "status": "requires_confirmation"
+          }
+        ],
+        "minimum_pair": {
+          "distance_angstrom": 1.9999999999999998,
+          "first": {
+            "derived_atom_id": "atom-547692a0c42cf6260f2b28f4",
+            "parent_atom_id": "parent-6fd1857803912c74ddc90e93",
+            "parent_image_shift": [
+              -1,
+              -1,
+              3
+            ],
+            "side": "A"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "second": {
+            "derived_atom_id": "atom-889a13eecfed72570e75f8ae",
+            "parent_atom_id": "parent-a0ed25fa28381acf640e4a92",
+            "parent_image_shift": [
+              -1,
+              -1,
+              3
+            ],
+            "side": "B"
+          }
+        },
+        "status": "requires_confirmation",
+        "unknown_species_pairs": [
+          {
+            "closest_pair": {
+              "distance_angstrom": 1.9999999999999998,
+              "first": {
+                "derived_atom_id": "atom-547692a0c42cf6260f2b28f4",
+                "parent_atom_id": "parent-6fd1857803912c74ddc90e93",
+                "parent_image_shift": [
+                  -1,
+                  -1,
+                  3
+                ],
+                "side": "A"
+              },
+              "pair_pbc_shift": [
+                0,
+                0,
+                0
+              ],
+              "second": {
+                "derived_atom_id": "atom-889a13eecfed72570e75f8ae",
+                "parent_atom_id": "parent-a0ed25fa28381acf640e4a92",
+                "parent_image_shift": [
+                  -1,
+                  -1,
+                  3
+                ],
+                "side": "B"
+              }
+            },
+            "count": 144,
+            "elements": [
+              "Cu",
+              "Ni"
+            ],
+            "status": "unknown"
+          }
+        ]
+      },
+      "deletions": {
+        "findings": [],
+        "inventory_reconciled": false,
+        "logged": 0,
+        "scope": "reported removals and surviving mapped images",
+        "side_counts": {
+          "A": {
+            "expected_before_deletions": 12,
+            "observed": 12,
+            "removed": 0
+          },
+          "B": {
+            "expected_before_deletions": 12,
+            "observed": 12,
+            "removed": 0
+          }
+        },
+        "status": "pass"
+      },
+      "displacements": {
+        "findings": [],
+        "logged": 24,
+        "status": "pass"
+      },
+      "interface_normal": {
+        "angle_to_output_ab_normal_deg": 0.0,
+        "findings": [],
+        "parent_plane_angles_deg": {
+          "A": 0.0,
+          "B": 0.0
+        },
+        "status": "pass"
+      },
+      "orientations": {
+        "findings": [],
+        "status": "pass"
+      },
+      "overlap": {
+        "findings": [],
+        "minimum_pair": {
+          "distance_angstrom": 1.9999999999999998,
+          "first": {
+            "derived_atom_id": "atom-547692a0c42cf6260f2b28f4",
+            "parent_atom_id": "parent-6fd1857803912c74ddc90e93",
+            "parent_image_shift": [
+              -1,
+              -1,
+              3
+            ],
+            "side": "A"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "second": {
+            "derived_atom_id": "atom-889a13eecfed72570e75f8ae",
+            "parent_atom_id": "parent-a0ed25fa28381acf640e4a92",
+            "parent_image_shift": [
+              -1,
+              -1,
+              3
+            ],
+            "side": "B"
+          }
+        },
+        "status": "pass"
+      },
+      "periodic_images": {
+        "findings": [],
+        "status": "pass"
+      },
+      "sha256": {
+        "evidence": {
+          "A": {
+            "declared": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6",
+            "independently_hashed_bytes": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6",
+            "parent_source": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6"
+          },
+          "B": {
+            "declared": "0bfddc9a897834fd14826fadd0be97cc3a477af53658edc6f60ba2b086c7a005",
+            "independently_hashed_bytes": "0bfddc9a897834fd14826fadd0be97cc3a477af53658edc6f60ba2b086c7a005",
+            "parent_source": "0bfddc9a897834fd14826fadd0be97cc3a477af53658edc6f60ba2b086c7a005"
+          },
+          "output": {
+            "canonical_structure_digest": "9c9a6b103ce8650587fe2a3046852699002272ffebc00bc09456bb375e98d65d",
+            "declared": "9c9a6b103ce8650587fe2a3046852699002272ffebc00bc09456bb375e98d65d"
+          }
+        },
+        "findings": [],
+        "status": "pass"
+      },
+      "species_occupancies": {
+        "findings": [],
+        "status": "pass"
+      },
+      "transformations": {
+        "findings": [],
+        "status": "pass"
+      }
+    },
+    "policy": {
+      "advisory_contact_ratio": 0.9,
+      "distance_tolerance_angstrom": 1e-05,
+      "image_budget_exceeded": "stop exact enumeration; distance unknown; requires_confirmation",
+      "max_image_shifts_per_pair": 100000,
+      "missing_pair_reference": "unknown; requires_confirmation; no unlike-pair interpolation",
+      "normal_tolerance_deg": 0.1,
+      "pair_shift_convention": "add the reported integer shift to the SECOND site in fractional coordinates",
+      "reference_aggregation": "minimum of available endpoint-local parent nearest occupied neighbors of the partner element; includes periodic self images",
+      "reference_distance_basis": "unstrained input parent lattices in angstrom",
+      "scope": "structural consistency of the recorded candidate; scientific acceptance is separate",
+      "short_contact_ratio": 0.75
+    },
+    "short_contacts": [],
+    "status": "requires_confirmation"
+  },
+  "qa_status": "requires_confirmation",
+  "scientific_review": "pending",
+  "source": {
+    "inputs": {
+      "A": {
+        "ase_validation": "bijective species, occupancy and periodic site comparison",
+        "locator": "synthetic-substrate.vasp",
+        "sha256": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6"
+      },
+      "B": {
+        "ase_validation": "bijective species, occupancy and periodic site comparison",
+        "locator": "synthetic-film.vasp",
+        "sha256": "0bfddc9a897834fd14826fadd0be97cc3a477af53658edc6f60ba2b086c7a005"
+      }
+    },
+    "model_type": "synthetic",
+    "parameters": {
+      "film_miller": [
+        0,
+        0,
+        1
+      ],
+      "film_thickness": 2,
+      "filter_out_sym_slabs": true,
+      "gap": 2,
+      "gap_and_vacuum_unit": "angstrom",
+      "in_layers": true,
+      "label_index": true,
+      "mapping_method": "unreduced-slab origin and all species-compatible parent-cell images",
+      "mapping_tolerance_angstrom": 1e-05,
+      "match": {
+        "applied_strain": {
+          "film_green_lagrange_dimensionless": [
+            [
+              -0.019415609381007504,
+              2.5421251889319204e-17,
+              -8.056177545149222e-33
+            ],
+            [
+              2.5421251889319204e-17,
+              -0.01941560938100728,
+              4.24488262860536e-17
+            ],
+            [
+              -8.056177545149222e-33,
+              4.24488262860536e-17,
+              0.0
+            ]
+          ],
+          "reference": "each unstrained matched slab before joining",
+          "status": "applied_in_generated_geometry",
+          "substrate_green_lagrange_dimensionless": [
+            [
+              -2.220446049250313e-16,
+              1.1185571585378691e-17,
+              0.0
+            ],
+            [
+              1.1185571585378691e-17,
+              1.1102230246251565e-16,
+              -4.3297802811774664e-17
+            ],
+            [
+              0.0,
+              -4.3297802811774664e-17,
+              0.0
+            ]
+          ]
+        },
+        "atom_counts": {
+          "film": 12,
+          "substrate": 12
+        },
+        "film": {
+          "area_angstrom2": 24.9696,
+          "enumeration_matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "input_vectors_angstrom": [
+            [
+              2.04,
+              -2.04,
+              0.0
+            ],
+            [
+              0.0,
+              4.08,
+              0.0
+            ]
+          ],
+          "supercell_matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              -3,
+              -3
+            ]
+          ],
+          "vectors_angstrom": [
+            [
+              2.04,
+              -2.04,
+              0.0
+            ],
+            [
+              -6.12,
+              -6.12,
+              -0.0
+            ]
+          ]
+        },
+        "match_index": 6,
+        "natural_mismatch": {
+          "angle_difference_degrees": 0.0,
+          "length_fraction": [
+            0.020000000000000018,
+            0.020000000000000018
+          ],
+          "reference": "substrate vector lengths and included angle"
+        },
+        "required_coherency": {
+          "film_green_lagrange_dimensionless": [
+            [
+              -0.019415609381007226,
+              2.667779278703279e-17,
+              0.0
+            ],
+            [
+              2.667779278703279e-17,
+              -0.019415609381007337,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "film_length_change_fraction": [
+            -0.019607843137254832,
+            -0.019607843137254943
+          ],
+          "film_to_substrate_cartesian_matrix": [
+            [
+              0.9803921568627452,
+              5.442269728554689e-17,
+              -0.0
+            ],
+            [
+              -0.0,
+              0.9803921568627451,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              1.0
+            ]
+          ],
+          "reference": "unstrained film reduced vectors, rigid substrate"
+        },
+        "residual_mismatch": {
+          "angle_difference_degrees": 0.0,
+          "length_fraction": [
+            0.0,
+            0.0
+          ],
+          "reference": "substrate vector lengths and included angle",
+          "status": "measured_in_generated_geometry",
+          "vector_difference_angstrom": [
+            [
+              0.0,
+              0.0,
+              4.930380657631324e-32
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "substrate": {
+          "area_angstrom2": 24.0,
+          "enumeration_matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "input_vectors_angstrom": [
+            [
+              2.0,
+              -2.0,
+              0.0
+            ],
+            [
+              0.0,
+              4.0,
+              0.0
+            ]
+          ],
+          "supercell_matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              -3,
+              -3
+            ]
+          ],
+          "vectors_angstrom": [
+            [
+              2.0,
+              -2.0,
+              0.0
+            ],
+            [
+              -6.0,
+              -6.0,
+              -0.0
+            ]
+          ]
+        }
+      },
+      "match_count": 14,
+      "parent_sha256": {
+        "A": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6",
+        "B": "0bfddc9a897834fd14826fadd0be97cc3a477af53658edc6f60ba2b086c7a005"
+      },
+      "provider": "pymatgen.CoherentInterfaceBuilder",
+      "pymatgen_core_version": "2026.7.31",
+      "pymatgen_version": "2026.5.4",
+      "search_area_unit": "angstrom^2",
+      "search_bounds": {
+        "bidirectional": false,
+        "max_angle_tol": 0.002,
+        "max_area": 32,
+        "max_area_ratio_tol": 0.1,
+        "max_length_tol": 0.03
+      },
+      "search_tolerance_unit": "dimensionless",
+      "slab_construction": {
+        "center_slab": true,
+        "construction_vacuum_size": 3,
+        "construction_vacuum_unit": "unit_planes",
+        "primitive": true,
+        "reorient_lattice": false
+      },
+      "stack_construction": {
+        "center_slab": true,
+        "film_fractional_c_sign": -1,
+        "in_plane_offset_fractional": [
+          0,
+          0
+        ]
+      },
+      "substrate_miller": [
+        0,
+        0,
+        1
+      ],
+      "substrate_thickness": 2,
+      "termination_count": 1,
+      "termination_ftol_angstrom": 0.25,
+      "termination_index": 0,
+      "termination_options": [
+        [
+          "1_Ni_P4/mmm_1",
+          "1_Cu_P4/mmm_1"
+        ]
+      ],
+      "thickness_unit": "unit_planes",
+      "translation_reference": "film in-plane registry shift (output Cartesian angstrom)",
+      "truncated": false,
+      "vacuum_over_film": 10
+    },
+    "versions": {
+      "ase": "3.29.0",
+      "pymatgen": "2026.5.4",
+      "pymatgen-core": "2026.7.31",
+      "spglib": "2.7.0"
+    }
+  },
+  "structure": {
+    "lattice_vectors": [
+      [
+        2.8284271247461903,
+        0.0,
+        1.7319121124709868e-16
+      ],
+      [
+        1.364537316679234e-15,
+        8.48528137423857,
+        5.195736337412959e-16
+      ],
+      [
+        0.0,
+        0.0,
+        24.119999999999994
+      ]
+    ],
+    "pbc": [
+      true,
+      true,
+      true
+    ],
+    "sites": [
+      {
+        "cartesian_coordinates": [
+          1.4142135623730954,
+          1.414213562373095,
+          5.030000000000001
+        ],
+        "derived_atom_id": "atom-19e83183c52b268a3418acbe",
+        "fractional_coordinates": [
+          0.5,
+          0.16666666666666666,
+          0.2085406301824213
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-ffba594435274545981f1de0"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730963,
+          7.071067811865474,
+          5.030000000000001
+        ],
+        "derived_atom_id": "atom-410007ffb989156d1506a6ad",
+        "fractional_coordinates": [
+          0.5,
+          0.8333333333333333,
+          0.2085406301824213
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-ffba594435274545981f1de0"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730963,
+          7.071067811865474,
+          9.030000000000001
+        ],
+        "derived_atom_id": "atom-43d96c7f0b7a6f3fffa9631b",
+        "fractional_coordinates": [
+          0.5,
+          0.8333333333333333,
+          0.3743781094527364
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-ffba594435274545981f1de0"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730958,
+          4.242640687119285,
+          5.030000000000001
+        ],
+        "derived_atom_id": "atom-4514182924c2db2db1989473",
+        "fractional_coordinates": [
+          0.5,
+          0.5,
+          0.2085406301824213
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-ffba594435274545981f1de0"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730958,
+          7.071067811865473,
+          19.149999999999995
+        ],
+        "derived_atom_id": "atom-4c6fccbc4dc6d78be94f63c6",
+        "fractional_coordinates": [
+          0.49999999999999983,
+          0.8333333333333331,
+          0.7939469320066335
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-d387933638335b44a31bbe4e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730958,
+          7.071067811865473,
+          15.069999999999993
+        ],
+        "derived_atom_id": "atom-51904e4abf272d75c70cc837",
+        "fractional_coordinates": [
+          0.49999999999999983,
+          0.8333333333333331,
+          0.624792703150912
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-d387933638335b44a31bbe4e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          4.548457722264113e-16,
+          2.82842712474619,
+          11.029999999999998
+        ],
+        "derived_atom_id": "atom-547692a0c42cf6260f2b28f4",
+        "fractional_coordinates": [
+          0.0,
+          0.3333333333333333,
+          0.45729684908789386
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-5e80c56f9e59eed812bbb6b9"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          0.0,
+          0.0,
+          11.029999999999998
+        ],
+        "derived_atom_id": "atom-5c02925d778b55db1d50cb39",
+        "fractional_coordinates": [
+          0.0,
+          0.0,
+          0.45729684908789386
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-5e80c56f9e59eed812bbb6b9"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730954,
+          1.414213562373095,
+          9.030000000000001
+        ],
+        "derived_atom_id": "atom-607b04bd1eef5090acfdac21",
+        "fractional_coordinates": [
+          0.5,
+          0.16666666666666666,
+          0.3743781094527364
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-ffba594435274545981f1de0"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          8.27307869561886e-16,
+          5.6568542494923815,
+          17.109999999999996
+        ],
+        "derived_atom_id": "atom-6ea29b6e044a05defffa0674",
+        "fractional_coordinates": [
+          -2.9127027587224705e-17,
+          0.6666666666666669,
+          0.7093698175787728
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-b51aeef935474e9168f99d7e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          4.13653934780943e-16,
+          2.8284271247461907,
+          17.109999999999996
+        ],
+        "derived_atom_id": "atom-73301850c958b0aa6d85ae06",
+        "fractional_coordinates": [
+          -1.4563513793612353e-17,
+          0.3333333333333334,
+          0.7093698175787728
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-b51aeef935474e9168f99d7e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730951,
+          1.4142135623730951,
+          15.069999999999993
+        ],
+        "derived_atom_id": "atom-75324f57de5435e2a1c2e468",
+        "fractional_coordinates": [
+          0.49999999999999994,
+          0.16666666666666669,
+          0.624792703150912
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-d387933638335b44a31bbe4e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          4.13653934780943e-16,
+          2.8284271247461907,
+          13.029999999999998
+        ],
+        "derived_atom_id": "atom-889a13eecfed72570e75f8ae",
+        "fractional_coordinates": [
+          -1.4563513793612353e-17,
+          0.3333333333333334,
+          0.5402155887230514
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-b51aeef935474e9168f99d7e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          0.0,
+          0.0,
+          17.109999999999996
+        ],
+        "derived_atom_id": "atom-bf58bbca6c131cad821eb9b4",
+        "fractional_coordinates": [
+          0.0,
+          0.0,
+          0.7093698175787728
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-b51aeef935474e9168f99d7e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          0.0,
+          0.0,
+          7.029999999999999
+        ],
+        "derived_atom_id": "atom-c0f9598e898858ce5935cd97",
+        "fractional_coordinates": [
+          0.0,
+          0.0,
+          0.2914593698175788
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-5e80c56f9e59eed812bbb6b9"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          9.096915444528225e-16,
+          5.65685424949238,
+          7.029999999999999
+        ],
+        "derived_atom_id": "atom-e59b47e58f6088997be0f035",
+        "fractional_coordinates": [
+          0.0,
+          0.6666666666666666,
+          0.2914593698175788
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-5e80c56f9e59eed812bbb6b9"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730958,
+          4.242640687119285,
+          19.149999999999995
+        ],
+        "derived_atom_id": "atom-e6e4806ff29be3177817609e",
+        "fractional_coordinates": [
+          0.5,
+          0.5,
+          0.7939469320066335
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-d387933638335b44a31bbe4e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730951,
+          1.4142135623730951,
+          19.149999999999995
+        ],
+        "derived_atom_id": "atom-e7fa5a4c08d1124cf65cb1be",
+        "fractional_coordinates": [
+          0.49999999999999994,
+          0.16666666666666669,
+          0.7939469320066335
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-d387933638335b44a31bbe4e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          0.0,
+          0.0,
+          13.029999999999998
+        ],
+        "derived_atom_id": "atom-e802cb90d66acbae33bb89df",
+        "fractional_coordinates": [
+          0.0,
+          0.0,
+          0.5402155887230514
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-b51aeef935474e9168f99d7e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730958,
+          4.242640687119285,
+          9.030000000000001
+        ],
+        "derived_atom_id": "atom-eaef6dcf8b2d0c7654b5c4e0",
+        "fractional_coordinates": [
+          0.5,
+          0.5,
+          0.3743781094527364
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-ffba594435274545981f1de0"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          1.4142135623730958,
+          4.242640687119285,
+          15.069999999999993
+        ],
+        "derived_atom_id": "atom-efc97df74f8ebe5b17db86b1",
+        "fractional_coordinates": [
+          0.5,
+          0.5,
+          0.624792703150912
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-d387933638335b44a31bbe4e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          4.548457722264113e-16,
+          2.82842712474619,
+          7.029999999999999
+        ],
+        "derived_atom_id": "atom-f6a89b73ce635ef4fa5f4cf6",
+        "fractional_coordinates": [
+          0.0,
+          0.3333333333333333,
+          0.2914593698175788
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-5e80c56f9e59eed812bbb6b9"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          8.27307869561886e-16,
+          5.6568542494923815,
+          13.029999999999998
+        ],
+        "derived_atom_id": "atom-f8ae2ce19aea5312c31f2347",
+        "fractional_coordinates": [
+          -2.9127027587224705e-17,
+          0.6666666666666669,
+          0.5402155887230514
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "film",
+          "parent_atom": "parent-b51aeef935474e9168f99d7e"
+        },
+        "provider_species": {
+          "Ni": 1.0
+        },
+        "side": "B",
+        "species": [
+          {
+            "element": "Ni",
+            "occupancy": 1.0
+          }
+        ]
+      },
+      {
+        "cartesian_coordinates": [
+          9.096915444528225e-16,
+          5.65685424949238,
+          11.029999999999998
+        ],
+        "derived_atom_id": "atom-f9b29a0d5ff17df0754a90c5",
+        "fractional_coordinates": [
+          0.0,
+          0.6666666666666666,
+          0.45729684908789386
+        ],
+        "provider_properties": {
+          "bulk_equivalent": 0,
+          "bulk_wyckoff": "a",
+          "interface_label": "substrate",
+          "parent_atom": "parent-5e80c56f9e59eed812bbb6b9"
+        },
+        "provider_species": {
+          "Cu": 1.0
+        },
+        "side": "A",
+        "species": [
+          {
+            "element": "Cu",
+            "occupancy": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "termination": {
+    "film_label": "1_Ni_P4/mmm_1",
+    "film_shift": 0.25,
+    "shift_reference": "fractional c of each unstrained oriented bulk cell",
+    "substrate_label": "1_Cu_P4/mmm_1",
+    "substrate_shift": 0.25
+  },
+  "transformation_a": {
+    "matrix": [
+      [
+        0.7071067811865472,
+        -0.7071067811865477,
+        0.0
+      ],
+      [
+        -0.7071067811865475,
+        -0.7071067811865475,
+        0.0
+      ],
+      [
+        -0.0,
+        -8.659560562354933e-17,
+        1.0
+      ]
+    ],
+    "matrix_convention": "output_xyz = matrix @ parent_image_xyz + translation_angstrom",
+    "orientation": [
+      [
+        0.7071067811865475,
+        -0.7071067811865476,
+        6.123233995736766e-17
+      ],
+      [
+        -0.7071067811865476,
+        -0.7071067811865475,
+        6.123233995736766e-17
+      ],
+      [
+        0.0,
+        -8.659560562354933e-17,
+        -1.0
+      ]
+    ],
+    "parent_integer_supercell_matrix": null,
+    "parent_integer_supercell_reason": "primitive surface rows need fractional bulk coefficients",
+    "parent_to_centered_slab_origin_angstrom": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "parent_to_expanded_slab_rows": [
+      [
+        0.5,
+        -0.5,
+        0.0
+      ],
+      [
+        -1.5,
+        -1.5,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        5.0
+      ]
+    ],
+    "reflection_before_proper_polar": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0
+      ]
+    ],
+    "supercell_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        -3,
+        -3,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "supercell_matrix_basis": "unstrained primitive slab rows, including construction vacuum",
+    "transformation_id": "transform-9a40ef1b268bee782e02d0e5",
+    "translation_angstrom": [
+      0.0,
+      0.0,
+      -0.9700000000000024
+    ],
+    "unstrained_expanded_slab_lattice_angstrom": [
+      [
+        2.0,
+        -2.0,
+        0.0
+      ],
+      [
+        -6.0,
+        -6.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        20.0
+      ]
+    ]
+  },
+  "transformation_b": {
+    "matrix": [
+      [
+        0.6932419423397522,
+        -0.6932419423397526,
+        0.0
+      ],
+      [
+        -0.6932419423397524,
+        -0.6932419423397524,
+        0.0
+      ],
+      [
+        1.6112355090298444e-32,
+        -8.48976525721072e-17,
+        -1.0
+      ]
+    ],
+    "matrix_convention": "output_xyz = matrix @ parent_image_xyz + translation_angstrom",
+    "orientation": [
+      [
+        0.7071067811865475,
+        -0.7071067811865477,
+        1.6434602192104417e-32
+      ],
+      [
+        -0.7071067811865477,
+        -0.7071067811865474,
+        -6.807435120176249e-33
+      ],
+      [
+        1.6434602192104417e-32,
+        -6.807435120176249e-33,
+        -1.0
+      ]
+    ],
+    "parent_integer_supercell_matrix": null,
+    "parent_integer_supercell_reason": "primitive surface rows need fractional bulk coefficients",
+    "parent_to_centered_slab_origin_angstrom": [
+      0.0,
+      0.0,
+      1.0200000000000018
+    ],
+    "parent_to_expanded_slab_rows": [
+      [
+        0.5,
+        -0.5,
+        0.0
+      ],
+      [
+        -1.5,
+        -1.5,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        5.0
+      ]
+    ],
+    "reflection_before_proper_polar": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "supercell_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        -3,
+        -3,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "supercell_matrix_basis": "unstrained primitive slab rows, including construction vacuum",
+    "transformation_id": "transform-546750e4dd2a4bf9364240fc",
+    "translation_angstrom": [
+      0.0,
+      0.0,
+      25.269999999999996
+    ],
+    "unstrained_expanded_slab_lattice_angstrom": [
+      [
+        2.04,
+        -2.04,
+        0.0
+      ],
+      [
+        -6.12,
+        -6.12,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        20.4
+      ]
+    ]
+  }
+}

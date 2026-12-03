@@ -1,0 +1,298 @@
+{
+  "square_net": {
+    "half_percent": {
+      "area_unit": "angstrom^2",
+      "enumeration": "all pymatgen ZSL matches within the stated bounds",
+      "film_vectors_angstrom": [
+        [
+          4.08,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.08,
+          0.0
+        ]
+      ],
+      "match_count": 0,
+      "matches": [],
+      "pymatgen_version": "2026.5.4",
+      "search_bounds": {
+        "bidirectional": false,
+        "max_angle_tol": 0.002,
+        "max_area": 25,
+        "max_area_ratio_tol": 0.1,
+        "max_length_tol": 0.005
+      },
+      "substrate_vectors_angstrom": [
+        [
+          4.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "tolerance_unit": "dimensionless",
+      "truncated": false
+    },
+    "three_percent": {
+      "area_unit": "angstrom^2",
+      "enumeration": "all pymatgen ZSL matches within the stated bounds",
+      "film_vectors_angstrom": [
+        [
+          4.08,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.08,
+          0.0
+        ]
+      ],
+      "match_count": 1,
+      "matches": [
+        {
+          "applied_strain": {
+            "reason": "surface-net search only",
+            "status": "not_applied"
+          },
+          "atom_counts": {
+            "film": "unknown",
+            "substrate": "unknown"
+          },
+          "film": {
+            "area_angstrom2": 16.6464,
+            "enumeration_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "input_vectors_angstrom": [
+              [
+                4.08,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                4.08,
+                0.0
+              ]
+            ],
+            "supercell_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "vectors_angstrom": [
+              [
+                4.08,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                4.08,
+                0.0
+              ]
+            ]
+          },
+          "match_index": 0,
+          "natural_mismatch": {
+            "angle_difference_degrees": 0.0,
+            "length_fraction": [
+              0.020000000000000018,
+              0.020000000000000018
+            ],
+            "reference": "substrate vector lengths and included angle"
+          },
+          "required_coherency": {
+            "film_green_lagrange_dimensionless": [
+              [
+                -0.019415609381007337,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                -0.019415609381007337,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "film_length_change_fraction": [
+              -0.019607843137254943,
+              -0.019607843137254943
+            ],
+            "film_to_substrate_cartesian_matrix": [
+              [
+                0.9803921568627451,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.9803921568627451,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "reference": "unstrained film reduced vectors, rigid substrate"
+          },
+          "residual_mismatch": {
+            "reason": "surface-net search only",
+            "status": "not_measured"
+          },
+          "substrate": {
+            "area_angstrom2": 16.0,
+            "enumeration_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "input_vectors_angstrom": [
+              [
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                4.0,
+                0.0
+              ]
+            ],
+            "supercell_matrix": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "vectors_angstrom": [
+              [
+                4.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                4.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "pymatgen_version": "2026.5.4",
+      "search_bounds": {
+        "bidirectional": false,
+        "max_angle_tol": 0.002,
+        "max_area": 25,
+        "max_area_ratio_tol": 0.1,
+        "max_length_tol": 0.03
+      },
+      "substrate_vectors_angstrom": [
+        [
+          4.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "tolerance_unit": "dimensionless",
+      "truncated": false
+    }
+  },
+  "substrate_analyzer": {
+    "elastic_constants_supplied": false,
+    "matches": [
+      {
+        "film_plane": [
+          0,
+          0,
+          1
+        ],
+        "green_lagrange": [
+          [
+            -0.019415609381007337,
+            -7.279687526376745e-35,
+            2.1185229388259594e-33
+          ],
+          [
+            -7.279687526376745e-35,
+            -0.019415609381007337,
+            1.925929944387236e-33
+          ],
+          [
+            2.1185229388259594e-33,
+            1.925929944387236e-33,
+            1.4559375052753493e-34
+          ]
+        ],
+        "substrate_plane": [
+          0,
+          0,
+          1
+        ],
+        "von_mises": 0.012943739587338224
+      }
+    ],
+    "parameters": {
+      "film_millers": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "lowest": false,
+      "max_angle_tol": 0.002,
+      "max_area": 32,
+      "max_length_tol": 0.03,
+      "substrate_millers": [
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  }
+}

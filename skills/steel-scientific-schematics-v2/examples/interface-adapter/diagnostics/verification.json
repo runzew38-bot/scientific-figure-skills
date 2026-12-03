@@ -1,0 +1,257 @@
+{
+  "arrow_mode": "explicit",
+  "mode": "diagnostic",
+  "scientific_review": "pending",
+  "versions": {
+    "chrome": "158.0.8127.37",
+    "librsvg": "2.63.2",
+    "libvips": "8.18.7",
+    "node": "24.22.3",
+    "playwright": "1.64.1",
+    "sharp": "0.35.5"
+  },
+  "views": {
+    "coherent": {
+      "candidate_id": "candidate-f03c5dfd9ddc6060710e89bb",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            887,
+            515
+          ],
+          [
+            24,
+            24,
+            887,
+            515
+          ]
+        ],
+        "ink_mae": 0.09009057951092196,
+        "ink_pixels": 17830,
+        "iou": 0.8528883903533371
+      },
+      "editable_atoms": 8,
+      "qa_status": "requires_confirmation",
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 90.0,
+        "pixels": [
+          912,
+          540
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 152.0
+      },
+      "record": "coherent-t0-m0.json",
+      "sha256": {
+        "coherent-chrome.png": "ece18821645a6697f89196dd134bea40ce76ba5511bacb4b27c32d8924d843a3",
+        "coherent.png": "2e01f8eccbc1a4b2c70192fcf88dc60bcfb6c7ac7974fb6b8120107dadc94283",
+        "coherent.svg": "8ebec359553dd9106616e263300dd9da464c23abfdaa22dbc9b5a0017982a574"
+      },
+      "view": {
+        "highlighted": [
+          "atom-0dba519ad386493590fee6b5",
+          "atom-55f8f5e4c8f2445f4d8b4f4b"
+        ],
+        "midgap_coordinate_angstrom": 12.029999999999998,
+        "normal": [
+          -6.123233995736766e-17,
+          -6.123233995736765e-17,
+          1.0
+        ],
+        "projection": "orthographic edge-on",
+        "scale_mm_per_angstrom": 5.949008498583572,
+        "short_pair": null,
+        "tangent": [
+          0.9375563557891605,
+          0.34783340799777857,
+          7.870742299392236e-17
+        ]
+      }
+    },
+    "sigma3": {
+      "candidate_id": "candidate-7aa4170fa3efdaf25f27242a",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            887,
+            515
+          ],
+          [
+            24,
+            24,
+            887,
+            515
+          ]
+        ],
+        "ink_mae": 0.07704293532846199,
+        "ink_pixels": 18631,
+        "iou": 0.8718801996672213
+      },
+      "editable_atoms": 48,
+      "qa_status": "pass",
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 90.0,
+        "pixels": [
+          912,
+          540
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 152.0
+      },
+      "record": "sigma3.json",
+      "sha256": {
+        "sigma3-chrome.png": "fb7b48a441dae2fddd9ca7d603293c99d8d34f7d433e7e239d583b71eb2bde03",
+        "sigma3.png": "0b4b1e5cfae7081394b089d85d9e267328702d38f107adb9fcbe6aa7a3362c33",
+        "sigma3.svg": "191f2d5314c5e82d17f2675d7db213906c698163d93bf4a70b7fe0b91bf8a6c7"
+      },
+      "view": {
+        "highlighted": [],
+        "midgap_coordinate_angstrom": 12.701706384051981,
+        "normal": [
+          0.5773502691896257,
+          0.5773502691896257,
+          0.5773502691896257
+        ],
+        "projection": "orthographic edge-on",
+        "scale_mm_per_angstrom": 3.3066423305717727,
+        "short_pair": null,
+        "tangent": [
+          0.8075863714940021,
+          -0.5079718276697274,
+          -0.29961454382427477
+        ]
+      }
+    },
+    "sigma5": {
+      "candidate_id": "candidate-f5be376100082871e9ba8be8",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            887,
+            515
+          ],
+          [
+            24,
+            24,
+            887,
+            515
+          ]
+        ],
+        "ink_mae": 0.08246722430808666,
+        "ink_pixels": 18221,
+        "iou": 0.862795675319686
+      },
+      "editable_atoms": 80,
+      "qa_status": "blocked",
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 90.0,
+        "pixels": [
+          912,
+          540
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 152.0
+      },
+      "record": "sigma5.json",
+      "sha256": {
+        "sigma5-chrome.png": "f55f6355d46030ebeb599d5f90cac7f03413b0c0abdf85eecb17b779166bd920",
+        "sigma5.png": "0af332154d03348ee9f4430e192e82ec3ff735e6139d6585ff81c986b98c4b3c",
+        "sigma5.svg": "74bd2eed369f4af87e7341504c44a68397664ccc795737b7c89e3a64e1717bdf"
+      },
+      "view": {
+        "highlighted": [
+          "atom-3d02b5cf436b7148e9c49495",
+          "atom-d98d50bb3a53e9589139982b"
+        ],
+        "midgap_coordinate_angstrom": 12.33288287465668,
+        "normal": [
+          0.9486832980505138,
+          0.31622776601683794,
+          -0.0
+        ],
+        "projection": "orthographic edge-on",
+        "scale_mm_per_angstrom": 1.5952810594609925,
+        "short_pair": {
+          "distance_angstrom": 1.26491106406735,
+          "distance_ratio": 0.4472135954999573,
+          "elements": [
+            "Cu",
+            "Cu"
+          ],
+          "first": {
+            "derived_atom_id": "atom-3d02b5cf436b7148e9c49495",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              1,
+              -5,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "reason": "short_relative_to_parent",
+          "reference_distance_angstrom": 2.8284271247461903,
+          "reference_neighbors": [
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "B"
+            },
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "A"
+            }
+          ],
+          "reference_status": "observed_parent_pair",
+          "second": {
+            "derived_atom_id": "atom-d98d50bb3a53e9589139982b",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              0,
+              -1,
+              0
+            ],
+            "side": "A"
+          },
+          "threshold_angstrom": 2.121320343559643
+        },
+        "tangent": [
+          0.24066516000527946,
+          -0.7219954800158384,
+          0.6486931536530444
+        ]
+      }
+    }
+  }
+}

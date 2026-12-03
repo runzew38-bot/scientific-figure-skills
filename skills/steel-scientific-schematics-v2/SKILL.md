@@ -2,7 +2,7 @@
 name: steel-scientific-schematics-v2
 description: 为钢铁与材料机理图建立或审查 Scientific Figure Designer 2.0 的科学论断、构图、可编辑场景、分图演化及验收记录。支持可编辑 SVG、带水印的诊断预览、按尺寸导出 PNG、跨引擎测量与出版预检。
 metadata:
-  version: "2.0.0-m3.2"
+  version: "2.0.0-m3.3.1"
 ---
 
 # Scientific Figure Designer 2.0
@@ -10,6 +10,8 @@ metadata:
 从科研问题和获准使用的说明开始。先确定读者要从形状和变化中辨认的关系，再选择视觉编码。M2.1 支持将经校验的场景和分图状态输出为独立 SVG。渲染模式、素材授权与出版前置条件见[科学渲染接口](modules/scientific-rendering.md)。
 
 位错和滑移使用[位错模型与组件接口](references/dislocations.md)。按带表征的原子文件、显式理想场或概念示意登记证据。在三维晶格中校验线、面、Burgers 矢量和运动，再投影。
+
+界面候选、双侧父原子与周期映像追踪使用[界面生成适配器](references/interface-candidates.md)。先复核结构 QA 和来源，再决定可用于哪些科学说明。
 
 ## 统一接口
 

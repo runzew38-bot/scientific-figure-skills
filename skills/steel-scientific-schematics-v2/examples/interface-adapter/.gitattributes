@@ -1,0 +1,5 @@
+inputs/*.vasp -text
+diagnostics/*.svg -text
+diagnostics/*.png -text
+*.json text eol=lf
+*.jsonl text eol=lf

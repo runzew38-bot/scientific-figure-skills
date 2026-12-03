@@ -1,0 +1,524 @@
+{
+  "scope": "Three synthetic, single-panel diagnostic SVGs, explicit paths, native text. Panel alignment has zero cross-panel comparisons.",
+  "tools": {
+    "illustrator": "30.1.0",
+    "chrome": {
+      "chrome": "158.0.8127.37",
+      "playwright": "1.64.1"
+    },
+    "pywin32": "312",
+    "pypdf": "6.21.4",
+    "driver_python": "3.13.15",
+    "legacy_python": "3.12.16",
+    "pymupdf": "1.28.2",
+    "pymupdf_declared_license": "Dual Licensed - GNU AFFERO GPL 3.0 or Artifex Commercial License"
+  },
+  "legacy": {
+    "v1_commit": "68f9355f3f0481f71cd97bd5722243f39086e5ab",
+    "scripts_sha256": {
+      "audit_figure_collisions.py": "df28894024a7f0edd493508f0f79882e2c7a09267c4fadce413a2d58f28d1a6a",
+      "audit_panel_alignment.py": "914bcc0d3dc8af7802a14d15ef37323603a1d9ec7d113ba1fd15188e08496a71",
+      "audit_pdf_text.py": "536c316a1af71731aeb0690563b20706fc9e4012985d128ab6bbffc4f476ba8a"
+    },
+    "community_upstream_commit": "c6ae86c742705fd968b13c79db1a8518a84089d4",
+    "scripts_license": "Apache-2.0",
+    "scripts_license_file": "Nature-Skills-Apache-2.0.txt",
+    "scripts_license_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+    "pymupdf_runtime_license": "AGPL or commercial"
+  },
+  "evidence_note": "The raw PDF hashes identify this execution. Browser PDF metadata can vary on rerun.",
+  "results": {
+    "sigma3": {
+      "svg_sha256": "191f2d5314c5e82d17f2675d7db213906c698163d93bf4a70b7fe0b91bf8a6c7",
+      "illustrator": {
+        "passed": true,
+        "total_path_items": 56,
+        "total_text_frames": 11,
+        "source_atoms": 48,
+        "editable_atom_paths": 48,
+        "atom_ids_failed": [],
+        "normal_shaft": [
+          {
+            "points": 2,
+            "closed": false,
+            "stroked": true,
+            "filled": false,
+            "editable": true,
+            "edit_and_restore": true
+          }
+        ],
+        "explicit_arrowhead": [
+          {
+            "points": 3,
+            "closed": true,
+            "stroked": false,
+            "filled": true,
+            "editable": true,
+            "edit_and_restore": true
+          }
+        ],
+        "editable_text_frames": 11,
+        "missing_source_text": [],
+        "text_frames": [
+          {
+            "text": "DIAGNOSTIC PREVIEW · a",
+            "editable": true
+          },
+          {
+            "text": "Synthetic  ·  scientific review pending",
+            "editable": true
+          },
+          {
+            "text": "QA passed",
+            "editable": true
+          },
+          {
+            "text": "Geometry checks passed",
+            "editable": true
+          },
+          {
+            "text": "48 resolved sites",
+            "editable": true
+          },
+          {
+            "text": "Σ3   [111]   60°",
+            "editable": true
+          },
+          {
+            "text": "Side B   Cu",
+            "editable": true
+          },
+          {
+            "text": "Side A   Cu",
+            "editable": true
+          },
+          {
+            "text": "Candidate check",
+            "editable": true
+          },
+          {
+            "text": "n",
+            "editable": true
+          },
+          {
+            "text": "Σ3 coherent twin",
+            "editable": true
+          }
+        ]
+      },
+      "printed": {
+        "measurement": {
+          "id": "a",
+          "frame_css_px": [
+            574.484375,
+            340.15625
+          ],
+          "measured_objects": [
+            "node.a.page",
+            "diagnostic.a/rect"
+          ],
+          "panel_css_px": [
+            15.118009567260742,
+            15.118523597717285,
+            559.3664226531982,
+            325.0377130508423
+          ]
+        },
+        "manifest": {
+          "schema_version": 1,
+          "backend": "V2 Chrome rendered full-panel page and diagnostic border",
+          "figure": {
+            "width_pt": 430.86328125,
+            "height_pt": 255.1171875
+          },
+          "panels": [
+            {
+              "id": "a",
+              "bbox_pt": [
+                11.338507175445557,
+                11.338902711868286,
+                419.5248169898987,
+                243.77829480171204
+              ],
+              "grid_id": "g",
+              "row_start": 0,
+              "row_stop": 1,
+              "col_start": 0,
+              "col_stop": 1
+            }
+          ]
+        },
+        "pdf_cropbox_mm": [
+          152.06132627777777,
+          90.00066666666666
+        ],
+        "pdf_text_runs": 179,
+        "pdf_sha256": "b3eabb5d399b7e1d47fd7be626baa1fd34a4528d4776813d6bca95e5bae9a9a2"
+      },
+      "legacy_qa": {
+        "audit_figure_collisions.py": {
+          "returncode": 0,
+          "auditable": true,
+          "verdict": "PASS",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "contained_fill_overlays": 0,
+            "contained_image_overlays": 0
+          },
+          "findings": []
+        },
+        "audit_panel_alignment.py": {
+          "returncode": 0,
+          "auditable": false,
+          "verdict": "NOT APPLICABLE",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "comparisons": 0,
+            "exemptions": 0
+          },
+          "findings": [],
+          "errors": []
+        },
+        "audit_pdf_text.py": {
+          "returncode": 0,
+          "auditable": true,
+          "minimum_required_pt": 5.0,
+          "minimum_found_pt": 7.079999405000012,
+          "text_run_count": 9,
+          "below_minimum_count": 0,
+          "warnings": []
+        }
+      }
+    },
+    "sigma5": {
+      "svg_sha256": "74bd2eed369f4af87e7341504c44a68397664ccc795737b7c89e3a64e1717bdf",
+      "illustrator": {
+        "passed": true,
+        "total_path_items": 91,
+        "total_text_frames": 11,
+        "source_atoms": 80,
+        "editable_atom_paths": 80,
+        "atom_ids_failed": [],
+        "normal_shaft": [
+          {
+            "points": 2,
+            "closed": false,
+            "stroked": true,
+            "filled": false,
+            "editable": true,
+            "edit_and_restore": true
+          }
+        ],
+        "explicit_arrowhead": [
+          {
+            "points": 3,
+            "closed": true,
+            "stroked": false,
+            "filled": true,
+            "editable": true,
+            "edit_and_restore": true
+          }
+        ],
+        "editable_text_frames": 11,
+        "missing_source_text": [],
+        "text_frames": [
+          {
+            "text": "DIAGNOSTIC PREVIEW · a",
+            "editable": true
+          },
+          {
+            "text": "Synthetic  ·  scientific review pending",
+            "editable": true
+          },
+          {
+            "text": "QA blocked",
+            "editable": true
+          },
+          {
+            "text": "Bulk reference  2.828 Å",
+            "editable": true
+          },
+          {
+            "text": "1.265 Å  /  Cu–Cu",
+            "editable": true
+          },
+          {
+            "text": "Short contact",
+            "editable": true
+          },
+          {
+            "text": "Side B   Cu",
+            "editable": true
+          },
+          {
+            "text": "Side A   Cu",
+            "editable": true
+          },
+          {
+            "text": "Candidate check",
+            "editable": true
+          },
+          {
+            "text": "n",
+            "editable": true
+          },
+          {
+            "text": "Σ5 tilt boundary",
+            "editable": true
+          }
+        ]
+      },
+      "printed": {
+        "measurement": {
+          "id": "a",
+          "frame_css_px": [
+            574.484375,
+            340.15625
+          ],
+          "measured_objects": [
+            "node.a.page",
+            "diagnostic.a/rect"
+          ],
+          "panel_css_px": [
+            15.118009567260742,
+            15.118523597717285,
+            559.3664226531982,
+            325.0377130508423
+          ]
+        },
+        "manifest": {
+          "schema_version": 1,
+          "backend": "V2 Chrome rendered full-panel page and diagnostic border",
+          "figure": {
+            "width_pt": 430.86328125,
+            "height_pt": 255.1171875
+          },
+          "panels": [
+            {
+              "id": "a",
+              "bbox_pt": [
+                11.338507175445557,
+                11.338902711868286,
+                419.5248169898987,
+                243.77829480171204
+              ],
+              "grid_id": "g",
+              "row_start": 0,
+              "row_stop": 1,
+              "col_start": 0,
+              "col_stop": 1
+            }
+          ]
+        },
+        "pdf_cropbox_mm": [
+          152.06132627777777,
+          90.00066666666666
+        ],
+        "pdf_text_runs": 178,
+        "pdf_sha256": "42768cd6c45766eb35dae8d4c0a90e1c39669beab9a9e1f10f8f0dca75809ffd"
+      },
+      "legacy_qa": {
+        "audit_figure_collisions.py": {
+          "returncode": 0,
+          "auditable": true,
+          "verdict": "PASS",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "contained_fill_overlays": 0,
+            "contained_image_overlays": 0
+          },
+          "findings": []
+        },
+        "audit_panel_alignment.py": {
+          "returncode": 0,
+          "auditable": false,
+          "verdict": "NOT APPLICABLE",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "comparisons": 0,
+            "exemptions": 0
+          },
+          "findings": [],
+          "errors": []
+        },
+        "audit_pdf_text.py": {
+          "returncode": 0,
+          "auditable": true,
+          "minimum_required_pt": 5.0,
+          "minimum_found_pt": 7.079999405000012,
+          "text_run_count": 9,
+          "below_minimum_count": 0,
+          "warnings": []
+        }
+      }
+    },
+    "coherent": {
+      "svg_sha256": "8ebec359553dd9106616e263300dd9da464c23abfdaa22dbc9b5a0017982a574",
+      "illustrator": {
+        "passed": true,
+        "total_path_items": 18,
+        "total_text_frames": 11,
+        "source_atoms": 8,
+        "editable_atom_paths": 8,
+        "atom_ids_failed": [],
+        "normal_shaft": [
+          {
+            "points": 2,
+            "closed": false,
+            "stroked": true,
+            "filled": false,
+            "editable": true,
+            "edit_and_restore": true
+          }
+        ],
+        "explicit_arrowhead": [
+          {
+            "points": 3,
+            "closed": true,
+            "stroked": false,
+            "filled": true,
+            "editable": true,
+            "edit_and_restore": true
+          }
+        ],
+        "editable_text_frames": 11,
+        "missing_source_text": [],
+        "text_frames": [
+          {
+            "text": "DIAGNOSTIC PREVIEW · a",
+            "editable": true
+          },
+          {
+            "text": "Synthetic  ·  scientific review pending",
+            "editable": true
+          },
+          {
+            "text": "QA needs confirmation",
+            "editable": true
+          },
+          {
+            "text": "Cu–Ni reference pending",
+            "editable": true
+          },
+          {
+            "text": "2 periodic images",
+            "editable": true
+          },
+          {
+            "text": "Same parent site",
+            "editable": true
+          },
+          {
+            "text": "Side B   Ni",
+            "editable": true
+          },
+          {
+            "text": "Side A   Cu",
+            "editable": true
+          },
+          {
+            "text": "Candidate check",
+            "editable": true
+          },
+          {
+            "text": "n",
+            "editable": true
+          },
+          {
+            "text": "Tracing a periodic image",
+            "editable": true
+          }
+        ]
+      },
+      "printed": {
+        "measurement": {
+          "id": "a",
+          "frame_css_px": [
+            574.484375,
+            340.15625
+          ],
+          "measured_objects": [
+            "node.a.page",
+            "diagnostic.a/rect"
+          ],
+          "panel_css_px": [
+            15.118009567260742,
+            15.118523597717285,
+            559.3664226531982,
+            325.0377130508423
+          ]
+        },
+        "manifest": {
+          "schema_version": 1,
+          "backend": "V2 Chrome rendered full-panel page and diagnostic border",
+          "figure": {
+            "width_pt": 430.86328125,
+            "height_pt": 255.1171875
+          },
+          "panels": [
+            {
+              "id": "a",
+              "bbox_pt": [
+                11.338507175445557,
+                11.338902711868286,
+                419.5248169898987,
+                243.77829480171204
+              ],
+              "grid_id": "g",
+              "row_start": 0,
+              "row_stop": 1,
+              "col_start": 0,
+              "col_stop": 1
+            }
+          ]
+        },
+        "pdf_cropbox_mm": [
+          152.06132627777777,
+          90.00066666666666
+        ],
+        "pdf_text_runs": 200,
+        "pdf_sha256": "4ba93c8b8a85bb8d0a8c67d4869d148125fcd9637d057f5b453c40a32ed03c3c"
+      },
+      "legacy_qa": {
+        "audit_figure_collisions.py": {
+          "returncode": 0,
+          "auditable": true,
+          "verdict": "PASS",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "contained_fill_overlays": 0,
+            "contained_image_overlays": 0
+          },
+          "findings": []
+        },
+        "audit_panel_alignment.py": {
+          "returncode": 0,
+          "auditable": false,
+          "verdict": "NOT APPLICABLE",
+          "summary": {
+            "fail": 0,
+            "warn": 0,
+            "comparisons": 0,
+            "exemptions": 0
+          },
+          "findings": [],
+          "errors": []
+        },
+        "audit_pdf_text.py": {
+          "returncode": 0,
+          "auditable": true,
+          "minimum_required_pt": 5.0,
+          "minimum_found_pt": 7.079999405000012,
+          "text_run_count": 9,
+          "below_minimum_count": 0,
+          "warnings": []
+        }
+      }
+    }
+  }
+}
