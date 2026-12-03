@@ -1,0 +1,31 @@
+{
+  "matrix": {
+    "direction": [
+      2,
+      1,
+      0
+    ],
+    "plane": [
+      0,
+      0,
+      1
+    ],
+    "role": "matrix"
+  },
+  "name": "custom",
+  "precipitate": {
+    "direction": [
+      1,
+      0,
+      0
+    ],
+    "plane": [
+      0,
+      0,
+      1
+    ],
+    "role": "precipitate"
+  },
+  "source": "Declared signed parent indices of synthetic Cu/Ni geometry",
+  "variant_id": "fixture-(001)-[2, 1, 0]"
+}

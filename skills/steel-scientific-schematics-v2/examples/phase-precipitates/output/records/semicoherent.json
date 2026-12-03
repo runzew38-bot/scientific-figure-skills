@@ -1,0 +1,359 @@
+{
+  "resources": {
+    "film": {
+      "id": "film",
+      "kind": "CrystalStructure",
+      "resource_digest": "9b25ad1a66323e88e56b8bbee1e90d82c01944abbb0077de5d383159ba807417",
+      "revision": "fixture-1"
+    },
+    "ideal-semicoherent/applied_strain": {
+      "id": "ideal-semicoherent/applied_strain",
+      "kind": "applied_strain",
+      "resource_digest": "3603b64dddd4da33719307e92e39b7bbbf73e1d0104b83f78c6f36ad52c829a8",
+      "revision": "1"
+    },
+    "ideal-semicoherent/misfit_definition_reference": {
+      "id": "ideal-semicoherent/misfit_definition_reference",
+      "kind": "M32Definition",
+      "resource_digest": "ba4d48e8001641448826042ea3113bf11ae00775029976b04970919bafbc5ce9",
+      "revision": "1"
+    },
+    "ideal-semicoherent/misfit_dislocation_reference": {
+      "id": "ideal-semicoherent/misfit_dislocation_reference",
+      "kind": "BoundM32Dislocation",
+      "resource_digest": "41e43951eb726312635e500ebb7cd1b11db1b41200398cd2acb02adb85141d62",
+      "revision": "1"
+    },
+    "ideal-semicoherent/natural_mismatch": {
+      "id": "ideal-semicoherent/natural_mismatch",
+      "kind": "natural_mismatch",
+      "resource_digest": "fe8cc4279609351dfc9038222685422b44723e41b545e8261890151bdb3f7e35",
+      "revision": "1"
+    },
+    "ideal-semicoherent/orientation_relationship": {
+      "id": "ideal-semicoherent/orientation_relationship",
+      "kind": "OrientationRelationship",
+      "resource_digest": "e715119da656f19a2cbaeb930f5353a36ad3f1f4b64d4dce03bc09c1166d6b1c",
+      "revision": "1"
+    },
+    "ideal-semicoherent/registry_reference": {
+      "id": "ideal-semicoherent/registry_reference",
+      "kind": "IndexedSurfaceRegistry",
+      "resource_digest": "0baaa6b8d3bbd71e33726f69aa33f70f762366b104b8b061722d6ec7f9199abf",
+      "revision": "1"
+    },
+    "ideal-semicoherent/residual_mismatch": {
+      "id": "ideal-semicoherent/residual_mismatch",
+      "kind": "residual_mismatch",
+      "resource_digest": "ed66133745537723337e7a73adb777670860cb6950584cd512cf6ccb2c0bb801",
+      "revision": "1"
+    },
+    "substrate": {
+      "id": "substrate",
+      "kind": "CrystalStructure",
+      "resource_digest": "2e0e84411ee4091b97f68d1026cf7ce25fc25dbe7d3490a63c43339a43c30b14",
+      "revision": "fixture-1"
+    }
+  },
+  "spec": {
+    "ZSL_candidate": null,
+    "applied_strain": {
+      "id": "ideal-semicoherent/applied_strain",
+      "revision": "1",
+      "sha256": "3603b64dddd4da33719307e92e39b7bbbf73e1d0104b83f78c6f36ad52c829a8"
+    },
+    "atom_lineage_reference": null,
+    "candidate_reference": null,
+    "contract_version": "1.0",
+    "evidence_status": "ideal_geometry",
+    "interface_id": "ideal-semicoherent",
+    "interface_normal": [
+      0,
+      0,
+      1
+    ],
+    "matrix_crystal": {
+      "id": "substrate",
+      "revision": "fixture-1",
+      "sha256": "2e0e84411ee4091b97f68d1026cf7ce25fc25dbe7d3490a63c43339a43c30b14"
+    },
+    "matrix_interface_plane": [
+      0,
+      0,
+      1
+    ],
+    "matrix_orientation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "matrix_phase": "synthetic fcc Cu",
+    "misfit_definition_reference": {
+      "id": "ideal-semicoherent/misfit_definition_reference",
+      "revision": "1",
+      "sha256": "ba4d48e8001641448826042ea3113bf11ae00775029976b04970919bafbc5ce9"
+    },
+    "misfit_dislocation_reference": {
+      "id": "ideal-semicoherent/misfit_dislocation_reference",
+      "revision": "1",
+      "sha256": "41e43951eb726312635e500ebb7cd1b11db1b41200398cd2acb02adb85141d62"
+    },
+    "natural_mismatch": {
+      "id": "ideal-semicoherent/natural_mismatch",
+      "revision": "1",
+      "sha256": "fe8cc4279609351dfc9038222685422b44723e41b545e8261890151bdb3f7e35"
+    },
+    "orientation_relationship": {
+      "id": "ideal-semicoherent/orientation_relationship",
+      "revision": "1",
+      "sha256": "e715119da656f19a2cbaeb930f5353a36ad3f1f4b64d4dce03bc09c1166d6b1c"
+    },
+    "precipitate_crystal": {
+      "id": "film",
+      "revision": "fixture-1",
+      "sha256": "9b25ad1a66323e88e56b8bbee1e90d82c01944abbb0077de5d383159ba807417"
+    },
+    "precipitate_interface_plane": [
+      0,
+      0,
+      1
+    ],
+    "precipitate_orientation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "precipitate_phase": "synthetic fcc Ni",
+    "provider_reference": null,
+    "qa": {
+      "checks": {
+        "atom_lineage": {
+          "reason": "Indexed planes and row vectors only; no assembled atomic sites",
+          "status": "not_applicable"
+        },
+        "contact_reference": {
+          "reason": "No cross-interface atomic pairs",
+          "status": "not_applicable"
+        },
+        "cross_interface_geometry": {
+          "reason": "No assembled atom positions",
+          "status": "not_applicable"
+        },
+        "misfit_dislocation": {
+          "dislocation_id": "misfit-cu-edge-01",
+          "model_type": "ideal",
+          "occurrences": 3,
+          "scope": "ideal imposed disregistry; line and slip signs fixed",
+          "signed_relief_component_angstrom": 2.8284271247461903,
+          "spacing_angstrom": 144.24978336205493,
+          "status": "pass"
+        },
+        "orientation_relationship": {
+          "convention": "signed hkl reciprocal normals and uvw direct vectors; x_matrix = R x_precipitate",
+          "direction_error_deg": 0.0,
+          "ideal_rotation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_frame_rows": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "custom",
+          "observed_rotation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "plane_error_deg": 0.0,
+          "precipitate_frame_rows": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rotation_error_deg": 0.0,
+          "scientific_acceptance": "pending",
+          "source": "Declared signed parent indices of synthetic Cu/Ni geometry",
+          "status": "pass",
+          "tolerance_deg": 1.0,
+          "variant_id": "fixture-(001)-[1, 0, 0]"
+        },
+        "orientations_planes": {
+          "convention": "active parent Cartesian to lab",
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "status": "pass"
+        },
+        "parent_structures": {
+          "sides": {
+            "A": {
+              "origin": "synthetic_fixture",
+              "site_count": 4,
+              "status": "pass"
+            },
+            "B": {
+              "origin": "synthetic_fixture",
+              "site_count": 4,
+              "status": "pass"
+            }
+          },
+          "status": "pass"
+        },
+        "periodic_contact_coverage": {
+          "reason": "No assembled atom positions",
+          "status": "not_applicable"
+        },
+        "references": {
+          "count": 9,
+          "status": "pass"
+        },
+        "registry": {
+          "core_positions_angstrom": [
+            0.0,
+            144.2497833620557,
+            288.4995667241114
+          ],
+          "matrix_repeats": 51,
+          "method": "declared indexed surface nets; signed phase measured along m, matched t repeat",
+          "patch_centers_angstrom": [
+            72.12489168102785,
+            216.37467504308353
+          ],
+          "patch_half_width_angstrom": 11.539982668964456,
+          "period_angstrom": 144.24978336205493,
+          "phase_offset_cycles": 0.5,
+          "plane_point_lab_angstrom": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "precipitate_repeats": 50,
+          "registry_tolerance_cycles": 0.08,
+          "scope": "ideal projected stripe registry; no resolved core atoms",
+          "status": "pass"
+        },
+        "source": {
+          "kind": "ideal_indexed",
+          "locator": "phase_interface_adapter._indexed_controls / 51:50 ideal single-family stripes",
+          "origin": "synthetic_fixture",
+          "status": "pass"
+        },
+        "tensor_chain": {
+          "measured_atom_displacements": false,
+          "scope": "exactly recomputed M3.3.2.1 tensors on defined indexed nets",
+          "status": "pass"
+        },
+        "termination": {
+          "scope": "indexed geometry only",
+          "selection": null,
+          "status": "requires_confirmation"
+        },
+        "zsl": {
+          "reason": "No provider-supercell claim for independently indexed surfaces",
+          "status": "not_applicable"
+        }
+      },
+      "classification": "semi_coherent_candidate",
+      "geometry_status": "pass",
+      "policy": "phase-interface-qa/1",
+      "record_binding_sha256": "a716e3dd2b8bc043e229678c86c16cbe5ebfa17f77b8fd7c39afffb54749a532",
+      "scientific_review": "pending",
+      "scope": "Geometry of the declared source model; real-interface character, energy and stability require independent evidence",
+      "status": "requires_confirmation"
+    },
+    "registry_reference": {
+      "id": "ideal-semicoherent/registry_reference",
+      "revision": "1",
+      "sha256": "0baaa6b8d3bbd71e33726f69aa33f70f762366b104b8b061722d6ec7f9199abf"
+    },
+    "residual_mismatch": {
+      "id": "ideal-semicoherent/residual_mismatch",
+      "revision": "1",
+      "sha256": "ed66133745537723337e7a73adb777670860cb6950584cd512cf6ccb2c0bb801"
+    },
+    "revision": "1",
+    "source": {
+      "kind": "ideal_indexed",
+      "locator": "phase_interface_adapter._indexed_controls / 51:50 ideal single-family stripes",
+      "origin": "synthetic_fixture"
+    },
+    "termination": null
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "arrow_mode": "explicit",
+  "mode": "diagnostic",
+  "scientific_review": "pending",
+  "tools": {
+    "chrome": "158.0.8127.37",
+    "librsvg": "2.63.2",
+    "libvips": "8.18.7",
+    "node": "24.22.3",
+    "playwright": "1.64.1",
+    "sharp": "0.35.5"
+  },
+  "views": {
+    "coherent": {
+      "component": "coherent_interface",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.0497699795792938,
+        "ink_pixels": 49450,
+        "iou": 0.904994944388271
+      },
+      "native_atom_views": 112,
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "185df086455d899e6eab393c7a8b830720f8a10dbad40d44f9c0619c758c3988",
+        "sharp": "d5849300886e7c95abb39950cd220e13e5b1e7dd75b44a75e112fb4ec4a6daae",
+        "svg": "5a4520259fdb54b0613e70efbfbe7f47984da3d986830e9fa3ec82ffbdf019ff"
+      },
+      "unique_xml_ids": 144
+    },
+    "incoherent": {
+      "component": "incoherent_interface",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.06333087012123728,
+        "ink_pixels": 42614,
+        "iou": 0.8913737269441967
+      },
+      "native_atom_views": 0,
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "f8f3264983b07caae6f118776b1cc58381ab32cffb5ce779361a86bbd36dfcae",
+        "sharp": "84943fafca00315939682b9c603f941e42509a2fe9fc80b5973ab9b10037b886",
+        "svg": "f15d78840ecdf76f43b54d55c78cf7302d621fc4682d3d47a12bb21e420743ee"
+      },
+      "unique_xml_ids": 66
+    },
+    "misfit-overlay": {
+      "component": "interface_misfit_overlay",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.03370478676490817,
+        "ink_pixels": 72698,
+        "iou": 0.9406311040193678
+      },
+      "native_atom_views": 0,
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "d3e79610f1f7674820c21e2f2bb5dc3413f9bdbfc3be0f9e73acdda08ce34cff",
+        "sharp": "380d703ccb7a72c7dc3d20304e8a7c09076f04b6617b9ef0f07a3ff58845fb6b",
+        "svg": "321709645f0e9e205b7a803046ca401e58159274cd0ef75f9a7315480de553bd"
+      },
+      "unique_xml_ids": 62
+    },
+    "plate": {
+      "component": "precipitate_morphology",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.01652986647771796,
+        "ink_pixels": 118440,
+        "iou": 0.9668270854441067
+      },
+      "native_atom_views": 0,
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "9f508299c86580ca426f214fe3bfed94ff9dd9b1c42b410cb54260f6c96212e9",
+        "sharp": "13393177fbbf27c2d587c4d6dce52e62720538ad35e50ca023394de05fc0d174",
+        "svg": "790ce459bb11a1935344ed806796d773b54672b37499c794fd8bb86effe1a2e4"
+      },
+      "unique_xml_ids": 29
+    },
+    "semicoherent": {
+      "component": "semi_coherent_interface",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.06767929222883498,
+        "ink_pixels": 40929,
+        "iou": 0.8927899533338219
+      },
+      "native_atom_views": 0,
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "96eb265d88081de41970cc77cc0778b1fd3ed8ceb86440a9b6c4312c120b416d",
+        "sharp": "a309df88847ddc2319f2b2b9ab1659b108790350fe2bdbf0a01f38b5aa853f25",
+        "svg": "0f85afc747dd3e8502b794eb0a85d808af695aaf60287d5c0afc0e9f21a7d7d1"
+      },
+      "unique_xml_ids": 72
+    },
+    "sphere": {
+      "component": "precipitate",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.030304099828591845,
+        "ink_pixels": 69444,
+        "iou": 0.9429900351362249
+      },
+      "native_atom_views": 0,
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "f539a6484e664baced0ee9f27d93b97884dae00ace590550dfa076bd1eb3b9fc",
+        "sharp": "dd2e24200837cfdcd19a4cd41dfc3276afd3faee313498a4f2a3e40b263781d9",
+        "svg": "8d094b688cd23c1fc041e2dc1c9b2ac6cf74395945261fd93ad4af9650ea4e10"
+      },
+      "unique_xml_ids": 31
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/scientific-figure-designer/contracts/phase-interface-v1.schema.json",
+  "title": "PhaseInterfaceSpec v1. Side A is the matrix and B the precipitate.",
+  "type": "object",
+  "properties": {
+    "contract_version": {"const": "1.0"},
+    "interface_id": {"$ref": "#/$defs/id"},
+    "revision": {"$ref": "#/$defs/id"},
+    "matrix_phase": {"$ref": "#/$defs/id"},
+    "precipitate_phase": {"$ref": "#/$defs/id"},
+    "interface_normal": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/vector"}]},
+    "matrix_interface_plane": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/indices"}]},
+    "precipitate_interface_plane": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/indices"}]},
+    "matrix_orientation": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/rotation"}]},
+    "precipitate_orientation": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/rotation"}]},
+    "matrix_crystal": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "precipitate_crystal": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "orientation_relationship": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "ZSL_candidate": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "natural_mismatch": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "applied_strain": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "residual_mismatch": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "misfit_dislocation_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "atom_lineage_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "candidate_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "provider_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "registry_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "misfit_definition_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/reference"}]},
+    "termination": {"type": ["object", "null"]},
+    "source": {
+      "type": "object",
+      "required": ["kind", "locator", "origin"],
+      "properties": {
+        "kind": {"enum": ["atomic_candidate", "ideal_indexed", "file_indexed", "schematic"]},
+        "origin": {"enum": ["synthetic_fixture", "defined_model", "experimental_reported", "computed", "unverified"]},
+        "locator": {"$ref": "#/$defs/id"},
+        "method": {"$ref": "#/$defs/id"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "evidence_status": {"enum": ["generated_candidate", "ideal_geometry", "file_supported", "conceptual"]},
+    "qa": {
+      "type": "object",
+      "required": [
+        "policy",
+        "classification",
+        "status",
+        "geometry_status",
+        "checks",
+        "scientific_review",
+        "scope",
+        "record_binding_sha256"
+      ],
+      "properties": {
+        "policy": {"const": "phase-interface-qa/1"},
+        "classification": {"enum": ["coherent_candidate", "semi_coherent_candidate", "incoherent_candidate", "interface_only"]},
+        "status": {"$ref": "#/$defs/status"},
+        "geometry_status": {"$ref": "#/$defs/status"},
+        "scientific_review": {"const": "pending"},
+        "scope": {"$ref": "#/$defs/id"},
+        "record_binding_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "checks": {
+          "type": "object",
+          "properties": {
+            "references": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "source": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "parent_structures": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "orientations_planes": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "orientation_relationship": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "zsl": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "tensor_chain": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "atom_lineage": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "termination": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "cross_interface_geometry": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "periodic_contact_coverage": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "contact_reference": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "registry": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            },
+            "misfit_dislocation": {
+              "type": "object",
+              "required": ["status"],
+              "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked", "not_applicable"]}}
+            }
+          },
+          "required": [
+            "references",
+            "source",
+            "parent_structures",
+            "orientations_planes",
+            "orientation_relationship",
+            "zsl",
+            "tensor_chain",
+            "atom_lineage",
+            "termination",
+            "cross_interface_geometry",
+            "periodic_contact_coverage",
+            "contact_reference",
+            "registry",
+            "misfit_dislocation"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "required": [
+    "contract_version",
+    "interface_id",
+    "revision",
+    "matrix_phase",
+    "precipitate_phase",
+    "interface_normal",
+    "matrix_interface_plane",
+    "precipitate_interface_plane",
+    "matrix_orientation",
+    "precipitate_orientation",
+    "matrix_crystal",
+    "precipitate_crystal",
+    "orientation_relationship",
+    "ZSL_candidate",
+    "natural_mismatch",
+    "applied_strain",
+    "residual_mismatch",
+    "misfit_dislocation_reference",
+    "atom_lineage_reference",
+    "candidate_reference",
+    "provider_reference",
+    "registry_reference",
+    "misfit_definition_reference",
+    "termination",
+    "source",
+    "evidence_status"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "status": {"enum": ["pass", "warning", "requires_confirmation", "blocked"]},
+    "id": {"type": "string", "minLength": 1},
+    "reference": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "revision": {"$ref": "#/$defs/id"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "required": ["id", "revision", "sha256"],
+      "additionalProperties": false
+    },
+    "vector": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "indices": {"type": "array", "items": {"type": "integer"}, "minItems": 3, "maxItems": 3},
+    "rotation": {"type": "array", "items": {"$ref": "#/$defs/vector"}, "minItems": 3, "maxItems": 3}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"source": {"properties": {"kind": {"const": "atomic_candidate"}}}}},
+      "then": {
+        "properties": {
+          "evidence_status": {"const": "generated_candidate"},
+          "registry_reference": {"type": "null"},
+          "misfit_definition_reference": {"type": "null"},
+          "misfit_dislocation_reference": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"source": {"properties": {"kind": {"const": "ideal_indexed"}}}}},
+      "then": {
+        "properties": {
+          "evidence_status": {"const": "ideal_geometry"},
+          "candidate_reference": {"type": "null"},
+          "provider_reference": {"type": "null"},
+          "atom_lineage_reference": {"type": "null"},
+          "ZSL_candidate": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"source": {"properties": {"kind": {"const": "file_indexed"}}}}},
+      "then": {
+        "properties": {
+          "evidence_status": {"const": "file_supported"},
+          "source": {"required": ["method", "sha256"]},
+          "candidate_reference": {"type": "null"},
+          "provider_reference": {"type": "null"},
+          "atom_lineage_reference": {"type": "null"},
+          "ZSL_candidate": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"source": {"properties": {"kind": {"const": "schematic"}}}}},
+      "then": {
+        "properties": {
+          "evidence_status": {"const": "conceptual"},
+          "candidate_reference": {"type": "null"},
+          "provider_reference": {"type": "null"},
+          "atom_lineage_reference": {"type": "null"},
+          "ZSL_candidate": {"type": "null"}
+        }
+      }
+    }
+  ]
+}

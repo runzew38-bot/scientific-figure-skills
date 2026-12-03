@@ -9,6 +9,7 @@ from crystal_structure import PROTOTYPES
 from dislocation_components import render as render_dislocation
 from dislocation_model import IMPLEMENTED
 from grain_boundary_components import COMPONENTS as BOUNDARIES, descriptor as boundary_descriptor, render as render_boundary
+from phase_components import COMPONENTS as PHASES, descriptor as phase_descriptor, render as render_phase
 from render_errors import RenderError
 from style_resolver import number
 from svg_document import child
@@ -68,13 +69,22 @@ for component in BOUNDARIES:
     RENDERERS[component, VERSION] = partial(boundary_geometry, component)
 
 
+def phase_geometry(name, parameters, anchors, *, require_confirmed=False):
+    element = render_phase(name, parameters, anchors, require_confirmed=require_confirmed)
+    return LocalGeometry(element, tuple(phase_descriptor(name)["editable_fields"]))
+
+
+for component in PHASES:
+    RENDERERS[component, VERSION] = partial(phase_geometry, component)
+
+
 def lookup_renderer(key, mode):
     renderer = RENDERERS.get(key)
     if renderer is None:
         raise RenderError(f"unregistered component renderer {key}")
     if key[0] == "symbol" and mode != "diagnostic":
         raise RenderError("symbol placeholder requires diagnostic mode")
-    if (key[0] in PROTOTYPES or key[0] in IMPLEMENTED or key[0] in BOUNDARIES) and mode == "publication":
+    if (key[0] in PROTOTYPES or key[0] in IMPLEMENTED or key[0] in BOUNDARIES or key[0] in PHASES) and mode == "publication":
         return partial(renderer, require_confirmed=True)
     return renderer
 

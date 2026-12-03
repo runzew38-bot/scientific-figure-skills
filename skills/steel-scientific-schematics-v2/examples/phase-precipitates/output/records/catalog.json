@@ -1,0 +1,128 @@
+{
+  "0baaa6b8d3bbd71e33726f69aa33f70f762366b104b8b061722d6ec7f9199abf": {
+    "base": "records",
+    "file": "resource-0baaa6b8d3bbd71e33726f69aa33f70f762366b104b8b061722d6ec7f9199abf.json",
+    "keys": []
+  },
+  "2b67825196571cf5329bf361b5885c950dfafb86ce67aaaadc86d4b0eb8afe2f": {
+    "base": "records",
+    "file": "resource-2b67825196571cf5329bf361b5885c950dfafb86ce67aaaadc86d4b0eb8afe2f.json",
+    "keys": []
+  },
+  "2e0e84411ee4091b97f68d1026cf7ce25fc25dbe7d3490a63c43339a43c30b14": {
+    "base": "skill",
+    "file": "examples/interface-adapter/records/coherent-t0-m0.json",
+    "keys": [
+      "crystal_a"
+    ]
+  },
+  "3603b64dddd4da33719307e92e39b7bbbf73e1d0104b83f78c6f36ad52c829a8": {
+    "base": "records",
+    "file": "resource-3603b64dddd4da33719307e92e39b7bbbf73e1d0104b83f78c6f36ad52c829a8.json",
+    "keys": []
+  },
+  "41e43951eb726312635e500ebb7cd1b11db1b41200398cd2acb02adb85141d62": {
+    "base": "records",
+    "file": "resource-41e43951eb726312635e500ebb7cd1b11db1b41200398cd2acb02adb85141d62.json",
+    "keys": []
+  },
+  "46db91865187aa097d8c92c0ef236ce80d2148db978a1c498320ff54f95acba5": {
+    "base": "skill",
+    "file": "examples/interface-validation/diagnostic.json",
+    "keys": [
+      "provider",
+      "candidates",
+      5,
+      "natural_mismatch"
+    ]
+  },
+  "5032a102ff7bcd8e8e35fcd1840113c30e4830bed33b21c6f8062cddf7c8c251": {
+    "base": "records",
+    "file": "resource-5032a102ff7bcd8e8e35fcd1840113c30e4830bed33b21c6f8062cddf7c8c251.json",
+    "keys": []
+  },
+  "57d6fbc761b543078b0d4e3913d725cc0c607727dbbf281066bafa7fb48f09fe": {
+    "base": "skill",
+    "file": "examples/interface-validation/diagnostic.json",
+    "keys": [
+      "provider",
+      "candidates",
+      5,
+      "residual_mismatch"
+    ]
+  },
+  "797eaa791166bf0adabc32d437de44eb77b8a00796383541656a5d6980ddc11b": {
+    "base": "skill",
+    "file": "examples/interface-adapter/records/coherent-t0-m5.json",
+    "keys": []
+  },
+  "89b6c30a9cfad2e170c6c59547961c64cc452b7f3bafb0f00c71a78a099173d1": {
+    "base": "records",
+    "file": "resource-89b6c30a9cfad2e170c6c59547961c64cc452b7f3bafb0f00c71a78a099173d1.json",
+    "keys": []
+  },
+  "9b25ad1a66323e88e56b8bbee1e90d82c01944abbb0077de5d383159ba807417": {
+    "base": "skill",
+    "file": "examples/interface-adapter/records/coherent-t0-m0.json",
+    "keys": [
+      "crystal_b"
+    ]
+  },
+  "ba4d48e8001641448826042ea3113bf11ae00775029976b04970919bafbc5ce9": {
+    "base": "records",
+    "file": "resource-ba4d48e8001641448826042ea3113bf11ae00775029976b04970919bafbc5ce9.json",
+    "keys": []
+  },
+  "d189029d7a70c163a337efbfe6e142c4cafa2884d7f87278d273df016ce750f3": {
+    "base": "skill",
+    "file": "examples/interface-validation/diagnostic.json",
+    "keys": [
+      "provider",
+      "candidates",
+      5,
+      "applied_strain"
+    ]
+  },
+  "ddb252d622deecd769ea904f1bfcacb662c807172491698466ff6e9b9a0f0d16": {
+    "base": "records",
+    "file": "resource-ddb252d622deecd769ea904f1bfcacb662c807172491698466ff6e9b9a0f0d16.json",
+    "keys": []
+  },
+  "ddec23a1f81afc341f4843276293c0c9451b9db80763257a3e7a6099e80b7191": {
+    "base": "skill",
+    "file": "examples/interface-adapter/records/coherent-t0-m5.json",
+    "keys": [
+      "atom_lineage"
+    ]
+  },
+  "dea503b36403dfc3e5c938b898777aee53b88bb0bb1dd8fb4a2ef0984e8f6cf4": {
+    "base": "records",
+    "file": "resource-dea503b36403dfc3e5c938b898777aee53b88bb0bb1dd8fb4a2ef0984e8f6cf4.json",
+    "keys": []
+  },
+  "e715119da656f19a2cbaeb930f5353a36ad3f1f4b64d4dce03bc09c1166d6b1c": {
+    "base": "records",
+    "file": "resource-e715119da656f19a2cbaeb930f5353a36ad3f1f4b64d4dce03bc09c1166d6b1c.json",
+    "keys": []
+  },
+  "ed66133745537723337e7a73adb777670860cb6950584cd512cf6ccb2c0bb801": {
+    "base": "records",
+    "file": "resource-ed66133745537723337e7a73adb777670860cb6950584cd512cf6ccb2c0bb801.json",
+    "keys": []
+  },
+  "f35d800b2fee224709c3778894614c95cabe06c073a7ab0f0cccba80d4cc2261": {
+    "base": "records",
+    "file": "resource-f35d800b2fee224709c3778894614c95cabe06c073a7ab0f0cccba80d4cc2261.json",
+    "keys": []
+  },
+  "f80acc8ab71abb92034d23f7d34f0353dbd5672494c60869cf5f0c7900e1714f": {
+    "base": "records",
+    "file": "resource-f80acc8ab71abb92034d23f7d34f0353dbd5672494c60869cf5f0c7900e1714f.json",
+    "keys": []
+  },
+  "fe8cc4279609351dfc9038222685422b44723e41b545e8261890151bdb3f7e35": {
+    "base": "records",
+    "file": "resource-fe8cc4279609351dfc9038222685422b44723e41b545e8261890151bdb3f7e35.json",
+    "keys": []
+  }
+}

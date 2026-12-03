@@ -1,0 +1,102 @@
+{
+  "A1": [
+    [
+      2.82842712474619,
+      0.0
+    ],
+    [
+      0.0,
+      2.82842712474619
+    ]
+  ],
+  "B1": [
+    [
+      2.580418570697397,
+      -1.2902092853486988
+    ],
+    [
+      1.2902092853486988,
+      2.580418570697397
+    ]
+  ],
+  "Green_Lagrange_strain": [
+    [
+      0.020199999999999996,
+      3.6510399297971254e-18
+    ],
+    [
+      3.6510399297971254e-18,
+      0.020199999999999996
+    ]
+  ],
+  "angle_change": 0.0,
+  "angle_change_unit": "degree",
+  "angle_shear_summary": {
+    "angle_change_deg": 0.0,
+    "green_lagrange_E_xy": 3.6510399297971254e-18,
+    "reference_included_angle_deg": 90.0,
+    "target_included_angle_deg": 90.0,
+    "twice_green_lagrange_E_xy": 7.302079859594251e-18
+  },
+  "area_mismatch": 0.04039999999999977,
+  "area_ratio": 1.0403999999999998,
+  "deformation_gradient_F_res": [
+    [
+      0.9123157348199141,
+      -0.4561578674099572
+    ],
+    [
+      0.4561578674099572,
+      0.9123157348199141
+    ]
+  ],
+  "length_unit": "angstrom",
+  "mapping_direction": "A1_to_B1",
+  "principal_strains": [
+    0.020200000000000017,
+    0.020200000000000017
+  ],
+  "principal_stretches": [
+    1.02,
+    1.02
+  ],
+  "reference_area_angstrom2": 7.999999999999998,
+  "reference_frame": {
+    "ex": [
+      0.7071067811865475,
+      -0.7071067811865475,
+      0.0
+    ],
+    "ey": [
+      0.7071067811865475,
+      0.7071067811865475,
+      0.0
+    ],
+    "normal": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "origin_angstrom": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "right_Cauchy_Green_tensor": [
+    [
+      1.0404,
+      7.302079859594251e-18
+    ],
+    [
+      7.302079859594251e-18,
+      1.0404
+    ]
+  ],
+  "scalar_summary": {
+    "max_abs_principal_strain": 0.020200000000000017,
+    "max_abs_stretch_minus_one": 0.020000000000000018
+  },
+  "status": "calculated_from_supplied_bases",
+  "target_area_angstrom2": 8.3232
+}

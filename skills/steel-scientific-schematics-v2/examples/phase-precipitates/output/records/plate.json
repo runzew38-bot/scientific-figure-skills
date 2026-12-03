@@ -1,0 +1,254 @@
+{
+  "resources": {
+    "film": {
+      "id": "film",
+      "kind": "crystal",
+      "resource_digest": "9b25ad1a66323e88e56b8bbee1e90d82c01944abbb0077de5d383159ba807417",
+      "revision": "fixture-1"
+    },
+    "substrate": {
+      "id": "substrate",
+      "kind": "crystal",
+      "resource_digest": "2e0e84411ee4091b97f68d1026cf7ce25fc25dbe7d3490a63c43339a43c30b14",
+      "revision": "fixture-1"
+    }
+  },
+  "spec": {
+    "atom_lineage_reference": null,
+    "atom_selection": null,
+    "atomic_sites_reference": null,
+    "contract_version": "1.0",
+    "crystal_id": "film",
+    "crystal_revision": "fixture-1",
+    "crystal_structure_reference": {
+      "id": "film",
+      "revision": "fixture-1",
+      "sha256": "9b25ad1a66323e88e56b8bbee1e90d82c01944abbb0077de5d383159ba807417"
+    },
+    "dimensions": {
+      "length": 14,
+      "thickness": 2,
+      "unit": "angstrom",
+      "width": 9
+    },
+    "evidence_status": "synthetic_fixture",
+    "geometry_mode": "morphology_envelope",
+    "interface_reference": null,
+    "lattice_mismatch_reference": null,
+    "matrix_crystal_id": "substrate",
+    "matrix_crystal_reference": {
+      "id": "substrate",
+      "revision": "fixture-1",
+      "sha256": "2e0e84411ee4091b97f68d1026cf7ce25fc25dbe7d3490a63c43339a43c30b14"
+    },
+    "matrix_revision": "fixture-1",
+    "morphology": "plate",
+    "morphology_parameters": {
+      "boundary": {
+        "kind": "elliptic_cylinder",
+        "source": "examples/phase-precipitates/generate.py / prescribed envelope"
+      },
+      "dimensions_angstrom": [
+        14,
+        9,
+        2
+      ],
+      "long_axis_matrix_cartesian": [
+        0.8660254037844387,
+        0.49999999999999994,
+        0
+      ],
+      "shape_rotation": [
+        [
+          0.8660254037844387,
+          -0.49999999999999994,
+          0
+        ],
+        [
+          0.49999999999999994,
+          0.8660254037844387,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "orientation_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "orientation_relationship": {
+      "matrix": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "plane": [
+          0,
+          0,
+          1
+        ],
+        "role": "matrix"
+      },
+      "name": "custom",
+      "precipitate": {
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "plane": [
+          0,
+          0,
+          1
+        ],
+        "role": "precipitate"
+      },
+      "source": "Synthetic cube-on-cube matrix/particle design",
+      "variant_id": "cube-on-cube"
+    },
+    "phase_id": "ni",
+    "precipitate_id": "synthetic-ni-plate",
+    "precipitate_revision": "1",
+    "qa": {
+      "checks": {
+        "geometry_and_lineage": {
+          "site_count": 0,
+          "status": "pass"
+        },
+        "identity_and_source": {
+          "status": "pass"
+        },
+        "linked_references": {
+          "status": "pass",
+          "unresolved": []
+        },
+        "morphology": {
+          "dimensions_angstrom": [
+            14,
+            9,
+            2
+          ],
+          "length_axis_unique": true,
+          "representation": "elliptic_cylinder",
+          "status": "pass"
+        },
+        "orientation_relationship": {
+          "convention": "signed hkl reciprocal normals and uvw direct vectors; x_matrix = R x_precipitate",
+          "direction_error_deg": 0.0,
+          "ideal_rotation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_frame_rows": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "custom",
+          "observed_rotation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "plane_error_deg": 0.0,
+          "precipitate_frame_rows": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rotation_error_deg": 0.0,
+          "scientific_acceptance": "pending",
+          "source": "Synthetic cube-on-cube matrix/particle design",
+          "status": "pass",
+          "tolerance_deg": 1.0,
+          "variant_id": "cube-on-cube"
+        },
+        "parent_structure": {
+          "scope": "normalized record digests and optionally supplied original file bytes",
+          "source_file_bytes": {
+            "matrix": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6",
+            "precipitate": "0bfddc9a897834fd14826fadd0be97cc3a477af53658edc6f60ba2b086c7a005"
+          },
+          "status": "pass",
+          "unavailable_records": []
+        }
+      },
+      "record_binding_sha256": "e5e59c1d966e787cf2fba96d1f7f846b2e775285c911e8322d429428acb67c42",
+      "scientific_acceptance": "pending",
+      "status": "pass"
+    },
+    "revision": "1",
+    "source": {
+      "locator": "examples/phase-precipitates/generate.py / prescribed envelope",
+      "origin": "synthetic_fixture"
+    },
+    "structure_type": "file_backed"
+  }
+}

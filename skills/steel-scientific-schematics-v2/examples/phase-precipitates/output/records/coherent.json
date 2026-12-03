@@ -1,0 +1,506 @@
+{
+  "resources": {
+    "candidate-4c46a37a4157c5ed2e76bc03": {
+      "id": "candidate-4c46a37a4157c5ed2e76bc03",
+      "kind": "InterfaceCandidate",
+      "resource_digest": "797eaa791166bf0adabc32d437de44eb77b8a00796383541656a5d6980ddc11b",
+      "revision": "1"
+    },
+    "coherent/ZSL_candidate": {
+      "id": "coherent/ZSL_candidate",
+      "kind": "ZSLMatch",
+      "resource_digest": "f35d800b2fee224709c3778894614c95cabe06c073a7ab0f0cccba80d4cc2261",
+      "revision": "1"
+    },
+    "coherent/applied_strain": {
+      "id": "coherent/applied_strain",
+      "kind": "applied_strain",
+      "resource_digest": "d189029d7a70c163a337efbfe6e142c4cafa2884d7f87278d273df016ce750f3",
+      "revision": "1"
+    },
+    "coherent/atom_lineage_reference": {
+      "id": "coherent/atom_lineage_reference",
+      "kind": "AtomLineage",
+      "resource_digest": "ddec23a1f81afc341f4843276293c0c9451b9db80763257a3e7a6099e80b7191",
+      "revision": "1"
+    },
+    "coherent/natural_mismatch": {
+      "id": "coherent/natural_mismatch",
+      "kind": "natural_mismatch",
+      "resource_digest": "46db91865187aa097d8c92c0ef236ce80d2148db978a1c498320ff54f95acba5",
+      "revision": "1"
+    },
+    "coherent/orientation_relationship": {
+      "id": "coherent/orientation_relationship",
+      "kind": "OrientationRelationship",
+      "resource_digest": "e715119da656f19a2cbaeb930f5353a36ad3f1f4b64d4dce03bc09c1166d6b1c",
+      "revision": "1"
+    },
+    "coherent/provider_reference": {
+      "id": "coherent/provider_reference",
+      "kind": "ProviderMeasurement",
+      "resource_digest": "5032a102ff7bcd8e8e35fcd1840113c30e4830bed33b21c6f8062cddf7c8c251",
+      "revision": "1"
+    },
+    "coherent/residual_mismatch": {
+      "id": "coherent/residual_mismatch",
+      "kind": "residual_mismatch",
+      "resource_digest": "57d6fbc761b543078b0d4e3913d725cc0c607727dbbf281066bafa7fb48f09fe",
+      "revision": "1"
+    },
+    "film": {
+      "id": "film",
+      "kind": "CrystalStructure",
+      "resource_digest": "9b25ad1a66323e88e56b8bbee1e90d82c01944abbb0077de5d383159ba807417",
+      "revision": "fixture-1"
+    },
+    "substrate": {
+      "id": "substrate",
+      "kind": "CrystalStructure",
+      "resource_digest": "2e0e84411ee4091b97f68d1026cf7ce25fc25dbe7d3490a63c43339a43c30b14",
+      "revision": "fixture-1"
+    }
+  },
+  "spec": {
+    "ZSL_candidate": {
+      "id": "coherent/ZSL_candidate",
+      "revision": "1",
+      "sha256": "f35d800b2fee224709c3778894614c95cabe06c073a7ab0f0cccba80d4cc2261"
+    },
+    "applied_strain": {
+      "id": "coherent/applied_strain",
+      "revision": "1",
+      "sha256": "d189029d7a70c163a337efbfe6e142c4cafa2884d7f87278d273df016ce750f3"
+    },
+    "atom_lineage_reference": {
+      "id": "coherent/atom_lineage_reference",
+      "revision": "1",
+      "sha256": "ddec23a1f81afc341f4843276293c0c9451b9db80763257a3e7a6099e80b7191"
+    },
+    "candidate_reference": {
+      "id": "candidate-4c46a37a4157c5ed2e76bc03",
+      "revision": "1",
+      "sha256": "797eaa791166bf0adabc32d437de44eb77b8a00796383541656a5d6980ddc11b"
+    },
+    "contract_version": "1.0",
+    "evidence_status": "generated_candidate",
+    "interface_id": "coherent",
+    "interface_normal": [
+      -6.123233995736766e-17,
+      -6.123233995736765e-17,
+      1.0
+    ],
+    "matrix_crystal": {
+      "id": "substrate",
+      "revision": "fixture-1",
+      "sha256": "2e0e84411ee4091b97f68d1026cf7ce25fc25dbe7d3490a63c43339a43c30b14"
+    },
+    "matrix_interface_plane": [
+      0,
+      0,
+      1
+    ],
+    "matrix_orientation": [
+      [
+        2.220446049250313e-16,
+        -1.0000000000000004,
+        -1.0465668728631623e-18
+      ],
+      [
+        1.0,
+        2.0728736040537436e-16,
+        -5.351365849207686e-17
+      ],
+      [
+        6.123233995736766e-17,
+        -1.0797824285047153e-16,
+        0.9999999999999999
+      ]
+    ],
+    "matrix_phase": "synthetic fcc Cu",
+    "misfit_definition_reference": null,
+    "misfit_dislocation_reference": null,
+    "natural_mismatch": {
+      "id": "coherent/natural_mismatch",
+      "revision": "1",
+      "sha256": "46db91865187aa097d8c92c0ef236ce80d2148db978a1c498320ff54f95acba5"
+    },
+    "orientation_relationship": {
+      "id": "coherent/orientation_relationship",
+      "revision": "1",
+      "sha256": "e715119da656f19a2cbaeb930f5353a36ad3f1f4b64d4dce03bc09c1166d6b1c"
+    },
+    "precipitate_crystal": {
+      "id": "film",
+      "revision": "fixture-1",
+      "sha256": "9b25ad1a66323e88e56b8bbee1e90d82c01944abbb0077de5d383159ba807417"
+    },
+    "precipitate_interface_plane": [
+      0,
+      0,
+      1
+    ],
+    "precipitate_orientation": [
+      [
+        2.220446049250313e-16,
+        -1.0000000000000009,
+        -2.3026310863411195e-17
+      ],
+      [
+        1.0000000000000002,
+        -2.2204460492503123e-16,
+        -6.123233995736776e-17
+      ],
+      [
+        6.123233995736767e-17,
+        -1.2833783682534449e-16,
+        1.0
+      ]
+    ],
+    "precipitate_phase": "synthetic fcc Ni",
+    "provider_reference": {
+      "id": "coherent/provider_reference",
+      "revision": "1",
+      "sha256": "5032a102ff7bcd8e8e35fcd1840113c30e4830bed33b21c6f8062cddf7c8c251"
+    },
+    "qa": {
+      "checks": {
+        "atom_lineage": {
+          "audit_source_status": "pass",
+          "count": 16,
+          "status": "pass",
+          "structural_checks": {
+            "atom_ids": "pass",
+            "atom_sources": "pass",
+            "cell_volume": "pass",
+            "coordinate_frames": "pass",
+            "cross_interface_distances": "requires_confirmation",
+            "deletions": "pass",
+            "displacements": "pass",
+            "interface_normal": "pass",
+            "orientations": "pass",
+            "overlap": "pass",
+            "periodic_images": "pass",
+            "sha256": "pass",
+            "species_occupancies": "pass",
+            "transformations": "pass"
+          }
+        },
+        "contact_reference": {
+          "pair_statistics": [
+            {
+              "closest_by_reference_state": {
+                "missing": "contact-1b1ddd1f99e9ad81f632c472"
+              },
+              "closest_contact_id": "contact-1b1ddd1f99e9ad81f632c472",
+              "comparisons": 64,
+              "decision_counts": {
+                "requires_confirmation": 64
+              },
+              "elements": [
+                "Cu",
+                "Ni"
+              ],
+              "flagged_contact_ids": [],
+              "reference_ids": [],
+              "reference_states": {
+                "missing": 64
+              }
+            }
+          ],
+          "status": "requires_confirmation"
+        },
+        "cross_interface_geometry": {
+          "exact_coverage": true,
+          "pairs_evaluated": 64,
+          "status": "requires_confirmation"
+        },
+        "misfit_dislocation": {
+          "reason": "No dislocation family claimed",
+          "status": "not_applicable"
+        },
+        "orientation_relationship": {
+          "convention": "signed hkl reciprocal normals and uvw direct vectors; x_matrix = R x_precipitate",
+          "direction_error_deg": 9.542014923595766e-16,
+          "ideal_rotation_matrix": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "matrix_frame_rows": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "name": "custom",
+          "observed_rotation_matrix": [
+            [
+              1.0000000000000002,
+              -4.440892098500627e-16,
+              -9.860761315262648e-32
+            ],
+            [
+              -1.4757244519657e-17,
+              1.0000000000000013,
+              -8.495193198706033e-17
+            ],
+            [
+              7.718681465290793e-18,
+              -1.272912699524813e-16,
+              0.9999999999999999
+            ]
+          ],
+          "plane_error_deg": 4.867387164340975e-15,
+          "precipitate_frame_rows": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rotation_error_deg": 1.2361095831794735e-14,
+          "scientific_acceptance": "pending",
+          "source": "Declared signed parent indices of synthetic Cu/Ni geometry",
+          "status": "pass",
+          "tolerance_deg": 1.0,
+          "variant_id": "fixture-(001)-[1, 0, 0]"
+        },
+        "orientations_planes": {
+          "convention": "active parent Cartesian to lab",
+          "normal": [
+            -6.123233995736766e-17,
+            -6.123233995736765e-17,
+            1.0
+          ],
+          "status": "pass"
+        },
+        "parent_structures": {
+          "sides": {
+            "A": {
+              "origin": "synthetic_fixture",
+              "site_count": 4,
+              "status": "pass"
+            },
+            "B": {
+              "origin": "synthetic_fixture",
+              "site_count": 4,
+              "status": "pass"
+            }
+          },
+          "status": "pass"
+        },
+        "periodic_contact_coverage": {
+          "exact_coverage": true,
+          "reference_only_gap": true,
+          "shortest_distance_angstrom": 1.9999999999999998,
+          "status": "pass"
+        },
+        "references": {
+          "count": 10,
+          "status": "pass"
+        },
+        "registry": {
+          "face_levels_angstrom": [
+            11.029999999999998,
+            13.029999999999998
+          ],
+          "maximum_lateral_residual_angstrom": 1.7319121124709863e-16,
+          "method": "registered supercell and projected occupied termination-site bijection",
+          "pairs": [
+            {
+              "A": "atom-6d69cbf1bfb7c64ac9702787",
+              "B": "atom-1594520d576175c293fa84bd",
+              "lateral_residual_angstrom": 1.7319121124709863e-16
+            },
+            {
+              "A": "atom-7bba13a1cefd9ba7cc3529de",
+              "B": "atom-ac78c3c4ad1a46b153677542",
+              "lateral_residual_angstrom": 1.7319121124709863e-16
+            }
+          ],
+          "plane_point_lab_angstrom": [
+            -7.366250496871328e-16,
+            -7.366250496871326e-16,
+            12.029999999999998
+          ],
+          "status": "pass",
+          "tolerance_angstrom": 1e-07
+        },
+        "source": {
+          "kind": "atomic_candidate",
+          "locator": "candidate-4c46a37a4157c5ed2e76bc03",
+          "origin": "synthetic_fixture",
+          "status": "pass"
+        },
+        "tensor_chain": {
+          "gradient_tolerance": 1e-09,
+          "length_tolerance_angstrom": 1e-07,
+          "mapping_closure": {
+            "atol": 1e-09,
+            "identity": "Fres @ FA = FB @ F0",
+            "max_abs_difference": 0.0,
+            "rtol": 1e-09,
+            "status": "pass",
+            "via_A1": [
+              [
+                2.4650988989304417e-16,
+                -1.0000000000000002
+              ],
+              [
+                1.0,
+                7.042124904994958e-17
+              ]
+            ],
+            "via_B0": [
+              [
+                2.4650988989304417e-16,
+                -1.0000000000000002
+              ],
+              [
+                1.0,
+                7.042124904994958e-17
+              ]
+            ]
+          },
+          "side_witnesses": {
+            "A": {
+              "count": 8,
+              "fit_rank": 2,
+              "maximum_residual_angstrom": 4.965068306494546e-16
+            },
+            "B": {
+              "count": 8,
+              "fit_rank": 2,
+              "maximum_residual_angstrom": 5.551115123125783e-16
+            }
+          },
+          "status": "pass"
+        },
+        "termination": {
+          "scope": "provider termination on unrelaxed synthetic or ideal geometry",
+          "selection": {
+            "film_label": "1_Ni_P4/mmm_1",
+            "film_shift": 0.25,
+            "shift_reference": "fractional c of each unstrained oriented bulk cell",
+            "substrate_label": "1_Cu_P4/mmm_1",
+            "substrate_shift": 0.25
+          },
+          "status": "pass"
+        },
+        "zsl": {
+          "bounded_search": {
+            "bidirectional": false,
+            "max_angle_tol": 0.002,
+            "max_area": 32,
+            "max_area_ratio_tol": 0.1,
+            "max_length_tol": 0.03
+          },
+          "indices": {
+            "A": 2,
+            "B": 2
+          },
+          "match_index": 5,
+          "status": "pass"
+        }
+      },
+      "classification": "coherent_candidate",
+      "geometry_status": "pass",
+      "policy": "phase-interface-qa/1",
+      "record_binding_sha256": "e7ee2a6b3586aca7746bcd6b9c08b506f3087b63a487ae0f36a1dc2299d8dc86",
+      "scientific_review": "pending",
+      "scope": "Geometry of the declared source model; real-interface character, energy and stability require independent evidence",
+      "status": "requires_confirmation"
+    },
+    "registry_reference": null,
+    "residual_mismatch": {
+      "id": "coherent/residual_mismatch",
+      "revision": "1",
+      "sha256": "57d6fbc761b543078b0d4e3913d725cc0c607727dbbf281066bafa7fb48f09fe"
+    },
+    "revision": "1",
+    "source": {
+      "kind": "atomic_candidate",
+      "locator": "candidate-4c46a37a4157c5ed2e76bc03",
+      "model_type": "synthetic",
+      "origin": "synthetic_fixture",
+      "provider_run": {
+        "emitted_candidates": 14,
+        "input_sha256": {
+          "film": "0bfddc9a897834fd14826fadd0be97cc3a477af53658edc6f60ba2b086c7a005",
+          "substrate": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6"
+        },
+        "search_bounds": {
+          "bidirectional": false,
+          "max_angle_tol": 0.002,
+          "max_area": 32,
+          "max_area_ratio_tol": 0.1,
+          "max_length_tol": 0.03
+        },
+        "selected_match_index": 5,
+        "substrate_analyzer_count": 1,
+        "substrate_analyzer_search_bounds": {
+          "bidirectional": false,
+          "max_angle_tol": 0.002,
+          "max_area": 32,
+          "max_area_ratio_tol": 0.09,
+          "max_length_tol": 0.03
+        },
+        "versions": {
+          "ase": "3.29.0",
+          "numpy": "2.5.3",
+          "pymatgen": "2026.5.4",
+          "pymatgen-core": "2026.7.31",
+          "spglib": "2.7.0"
+        }
+      },
+      "scope": "generated unrelaxed interface; observed by provider",
+      "versions": {
+        "ase": "3.29.0",
+        "pymatgen": "2026.5.4",
+        "pymatgen-core": "2026.7.31",
+        "spglib": "2.7.0"
+      }
+    },
+    "termination": {
+      "film_label": "1_Ni_P4/mmm_1",
+      "film_shift": 0.25,
+      "shift_reference": "fractional c of each unstrained oriented bulk cell",
+      "substrate_label": "1_Cu_P4/mmm_1",
+      "substrate_shift": 0.25
+    }
+  }
+}

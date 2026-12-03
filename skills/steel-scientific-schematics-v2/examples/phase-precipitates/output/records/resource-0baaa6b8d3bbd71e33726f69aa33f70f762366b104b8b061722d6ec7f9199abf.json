@@ -1,0 +1,96 @@
+{
+  "axes_lab": [
+    [
+      0.7071067811865475,
+      -0.7071067811865475,
+      0.0
+    ],
+    [
+      0.7071067811865475,
+      0.7071067811865475,
+      0.0
+    ]
+  ],
+  "core_positions_angstrom": [
+    0.0,
+    144.2497833620557,
+    288.4995667241114
+  ],
+  "imposed_condition": "B transverse pitch free; B repeat along line t fixed to A; B phase offset +1/2 transverse pitch",
+  "kind": "periodic_disregistry_stripes",
+  "matrix_rows_lab_angstrom": [
+    [
+      2.0,
+      -2.0,
+      0.0
+    ],
+    [
+      2.0,
+      2.0,
+      0.0
+    ]
+  ],
+  "matrix_translation_coefficients": [
+    [
+      0.5,
+      -0.5,
+      0
+    ],
+    [
+      0.5,
+      0.5,
+      0
+    ]
+  ],
+  "origin_matrix_lab_angstrom": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "origin_precipitate_lab_angstrom": [
+    1.02,
+    -1.02,
+    0.0
+  ],
+  "patch_centers_angstrom": [
+    72.12489168102785,
+    216.37467504308353
+  ],
+  "patch_half_width_angstrom": 11.539982668964456,
+  "period_angstrom": 144.2497833620557,
+  "plane_point_lab_angstrom": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "precipitate_rows_lab_angstrom": [
+    [
+      2.04,
+      -2.04,
+      0.0
+    ],
+    [
+      2.0,
+      2.0,
+      0.0
+    ]
+  ],
+  "precipitate_translation_coefficients": [
+    [
+      0.5,
+      -0.5,
+      0
+    ],
+    [
+      0.5,
+      0.5,
+      0
+    ]
+  ],
+  "registry_tolerance_cycles": 0.08,
+  "source": "Ideal projected FCC (001) row construction; no atomistic dislocations generated",
+  "window_extent_angstrom": [
+    288.4995667241114,
+    22.627416997969522
+  ]
+}

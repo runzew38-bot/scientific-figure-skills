@@ -1,0 +1,209 @@
+{
+  "applied_strain": {
+    "film_green_lagrange_dimensionless": [
+      [
+        -0.019415609381007337,
+        -7.728386436354462e-17,
+        -3.001585292027826e-17
+      ],
+      [
+        -7.728386436354462e-17,
+        -0.019415609381007337,
+        3.001585292027826e-17
+      ],
+      [
+        -3.001585292027826e-17,
+        3.001585292027826e-17,
+        0.0
+      ]
+    ],
+    "reference": "each unstrained matched slab before joining",
+    "status": "applied_in_generated_geometry",
+    "substrate_green_lagrange_dimensionless": [
+      [
+        0.0,
+        -8.040613248383183e-17,
+        3.061616997868383e-17
+      ],
+      [
+        -8.040613248383183e-17,
+        0.0,
+        -3.061616997868383e-17
+      ],
+      [
+        3.061616997868383e-17,
+        -3.061616997868383e-17,
+        0.0
+      ]
+    ]
+  },
+  "atom_counts": {
+    "film": 8,
+    "substrate": 8
+  },
+  "film": {
+    "area_angstrom2": 16.6464,
+    "enumeration_matrix": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "input_vectors_angstrom": [
+      [
+        2.04,
+        -2.04,
+        0.0
+      ],
+      [
+        0.0,
+        4.08,
+        0.0
+      ]
+    ],
+    "supercell_matrix": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "vectors_angstrom": [
+      [
+        -0.0,
+        -4.08,
+        -0.0
+      ],
+      [
+        4.08,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "match_index": 5,
+  "natural_mismatch": {
+    "angle_difference_degrees": 0.0,
+    "length_fraction": [
+      0.020000000000000018,
+      0.020000000000000018
+    ],
+    "reference": "substrate vector lengths and included angle"
+  },
+  "required_coherency": {
+    "film_green_lagrange_dimensionless": [
+      [
+        -0.019415609381007337,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.019415609381007337,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "film_length_change_fraction": [
+      -0.019607843137254943,
+      -0.019607843137254943
+    ],
+    "film_to_substrate_cartesian_matrix": [
+      [
+        0.9803921568627451,
+        -0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.9803921568627451,
+        0.0
+      ],
+      [
+        0.0,
+        -0.0,
+        1.0
+      ]
+    ],
+    "reference": "unstrained film reduced vectors, rigid substrate"
+  },
+  "residual_mismatch": {
+    "angle_difference_degrees": 0.0,
+    "length_fraction": [
+      0.0,
+      0.0
+    ],
+    "reference": "substrate vector lengths and included angle",
+    "status": "measured_in_generated_geometry",
+    "vector_difference_angstrom": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "substrate": {
+    "area_angstrom2": 16.0,
+    "enumeration_matrix": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "input_vectors_angstrom": [
+      [
+        2.0,
+        -2.0,
+        0.0
+      ],
+      [
+        0.0,
+        4.0,
+        0.0
+      ]
+    ],
+    "supercell_matrix": [
+      [
+        0,
+        -1
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "vectors_angstrom": [
+      [
+        -0.0,
+        -4.0,
+        -0.0
+      ],
+      [
+        4.0,
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}

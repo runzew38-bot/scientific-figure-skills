@@ -1,0 +1,274 @@
+{
+  "array_mode": "periodic",
+  "array_source": {
+    "evidence_status": "defined_model",
+    "locator": "phase_misfit.ideal_fcc_misfit_definition / synthetic single-family (001) construction"
+  },
+  "burgers_cartesian_angstrom": [
+    2.0,
+    -2.0,
+    0.0
+  ],
+  "burgers_vector": {
+    "basis": "a_b_c",
+    "coefficients": [
+      0.5,
+      -0.5,
+      0.0
+    ],
+    "unit": "fractional_translation"
+  },
+  "coordinate_convention": "Cartesian angstrom; signed transverse direction t cross n",
+  "core_cartesian_angstrom": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "crystal_id": "substrate",
+  "crystal_revision": "fixture-1",
+  "definition": {
+    "array_geometry": {
+      "mode": "periodic",
+      "occurrences": [
+        {
+          "core_parent_fractional": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "occurrence_id": "core-0"
+        },
+        {
+          "core_parent_fractional": [
+            25.499999999999996,
+            -25.499999999999996,
+            0.0
+          ],
+          "occurrence_id": "core-1"
+        },
+        {
+          "core_parent_fractional": [
+            50.99999999999999,
+            -50.99999999999999,
+            0.0
+          ],
+          "occurrence_id": "core-2"
+        }
+      ],
+      "source": {
+        "evidence_status": "defined_model",
+        "locator": "phase_misfit.ideal_fcc_misfit_definition / synthetic single-family (001) construction"
+      },
+      "spacing_angstrom": 144.2497833620557
+    },
+    "host_side": "A",
+    "line_length_angstrom": 12.0,
+    "model": {
+      "angular_tolerance_deg": 0.01,
+      "burgers_vector": {
+        "basis": "a_b_c",
+        "coefficients": [
+          0.5,
+          -0.5,
+          0.0
+        ],
+        "unit": "fractional_translation"
+      },
+      "coordinate_system": "m31_direct_fractional_cartesian_angstrom",
+      "core_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "crystal_id": "substrate",
+      "crystal_revision": "fixture-1",
+      "dislocation_id": "misfit-cu-edge-01",
+      "dislocation_type": "edge",
+      "displacement_field": {
+        "assumptions": "Analytical fixture. No elastic field is applied to either phase and no core atoms are resolved.",
+        "boundary": "open_window",
+        "core_cutoff_angstrom": 0.15,
+        "log_reference_angstrom": 2.8284271247461903,
+        "model": "isotropic_volterra",
+        "poisson_ratio": 0.3
+      },
+      "evidence_status": "defined_model",
+      "half_plane_indices": [
+        2,
+        -2,
+        0
+      ],
+      "length_tolerance_angstrom": 1e-06,
+      "line_direction": [
+        1,
+        1,
+        0
+      ],
+      "model_type": "ideal",
+      "revision": "1",
+      "slip_direction": [
+        1,
+        -1,
+        0
+      ],
+      "slip_plane": {
+        "indices": [
+          0,
+          0,
+          1
+        ],
+        "offset": 0.0
+      },
+      "source": {
+        "characterization": "definition",
+        "locator": "phase_misfit.ideal_fcc_misfit_definition / synthetic single-family (001) construction"
+      }
+    },
+    "prototype": "fcc",
+    "window": {
+      "center_fractional": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "half_lengths_angstrom": [
+        8.0,
+        8.0,
+        8.0
+      ]
+    }
+  },
+  "dislocation_id": "misfit-cu-edge-01",
+  "dislocation_revision": "1",
+  "dislocation_type": "edge",
+  "evidence_status": "defined_model",
+  "host_side": "A",
+  "interface_id": "ideal-semicoherent",
+  "interface_normal_lab": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "interface_revision": "1",
+  "line_direction_lab": [
+    0.7071067811865475,
+    0.7071067811865475,
+    0.0
+  ],
+  "line_endpoints_cartesian_angstrom": [
+    [
+      -4.242640687119286,
+      -4.242640687119286,
+      0.0
+    ],
+    [
+      4.242640687119286,
+      4.242640687119286,
+      0.0
+    ]
+  ],
+  "line_normal_dot": 0.0,
+  "measured_spacings_angstrom": [
+    144.2497833620557,
+    144.2497833620557
+  ],
+  "model_type": "ideal",
+  "occurrences": [
+    {
+      "core_cartesian_angstrom": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "core_parent_fractional": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dislocation_id": "misfit-cu-edge-01",
+      "line_endpoints_cartesian_angstrom": [
+        [
+          -4.242640687119286,
+          -4.242640687119286,
+          0.0
+        ],
+        [
+          4.242640687119286,
+          4.242640687119286,
+          0.0
+        ]
+      ],
+      "occurrence_id": "core-0"
+    },
+    {
+      "core_cartesian_angstrom": [
+        101.99999999999999,
+        -101.99999999999999,
+        0.0
+      ],
+      "core_parent_fractional": [
+        25.499999999999996,
+        -25.499999999999996,
+        0.0
+      ],
+      "dislocation_id": "misfit-cu-edge-01",
+      "line_endpoints_cartesian_angstrom": [
+        [
+          97.7573593128807,
+          -106.24264068711928,
+          0.0
+        ],
+        [
+          106.24264068711928,
+          -97.7573593128807,
+          0.0
+        ]
+      ],
+      "occurrence_id": "core-1"
+    },
+    {
+      "core_cartesian_angstrom": [
+        203.99999999999997,
+        -203.99999999999997,
+        0.0
+      ],
+      "core_parent_fractional": [
+        50.99999999999999,
+        -50.99999999999999,
+        0.0
+      ],
+      "dislocation_id": "misfit-cu-edge-01",
+      "line_endpoints_cartesian_angstrom": [
+        [
+          199.75735931288068,
+          -208.24264068711926,
+          0.0
+        ],
+        [
+          208.24264068711926,
+          -199.75735931288068,
+          0.0
+        ]
+      ],
+      "occurrence_id": "core-2"
+    }
+  ],
+  "plane_point_angstrom": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "scientific_review": "pending",
+  "signed_core_distance_angstrom": 0.0,
+  "signed_relief_component_angstrom": 2.8284271247461903,
+  "source": {
+    "characterization": "definition",
+    "locator": "phase_misfit.ideal_fcc_misfit_definition / synthetic single-family (001) construction"
+  },
+  "spacing_angstrom": 144.2497833620557,
+  "spacing_direction_lab": [
+    0.7071067811865476,
+    -0.7071067811865476,
+    0.0
+  ]
+}

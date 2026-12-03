@@ -1,0 +1,112 @@
+{
+  "array_geometry": {
+    "mode": "periodic",
+    "occurrences": [
+      {
+        "core_parent_fractional": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "occurrence_id": "core-0"
+      },
+      {
+        "core_parent_fractional": [
+          25.499999999999996,
+          -25.499999999999996,
+          0.0
+        ],
+        "occurrence_id": "core-1"
+      },
+      {
+        "core_parent_fractional": [
+          50.99999999999999,
+          -50.99999999999999,
+          0.0
+        ],
+        "occurrence_id": "core-2"
+      }
+    ],
+    "source": {
+      "evidence_status": "defined_model",
+      "locator": "phase_misfit.ideal_fcc_misfit_definition / synthetic single-family (001) construction"
+    },
+    "spacing_angstrom": 144.2497833620557
+  },
+  "host_side": "A",
+  "line_length_angstrom": 12.0,
+  "model": {
+    "angular_tolerance_deg": 0.01,
+    "burgers_vector": {
+      "basis": "a_b_c",
+      "coefficients": [
+        0.5,
+        -0.5,
+        0.0
+      ],
+      "unit": "fractional_translation"
+    },
+    "coordinate_system": "m31_direct_fractional_cartesian_angstrom",
+    "core_position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "crystal_id": "substrate",
+    "crystal_revision": "fixture-1",
+    "dislocation_id": "misfit-cu-edge-01",
+    "dislocation_type": "edge",
+    "displacement_field": {
+      "assumptions": "Analytical fixture. No elastic field is applied to either phase and no core atoms are resolved.",
+      "boundary": "open_window",
+      "core_cutoff_angstrom": 0.15,
+      "log_reference_angstrom": 2.8284271247461903,
+      "model": "isotropic_volterra",
+      "poisson_ratio": 0.3
+    },
+    "evidence_status": "defined_model",
+    "half_plane_indices": [
+      2,
+      -2,
+      0
+    ],
+    "length_tolerance_angstrom": 1e-06,
+    "line_direction": [
+      1,
+      1,
+      0
+    ],
+    "model_type": "ideal",
+    "revision": "1",
+    "slip_direction": [
+      1,
+      -1,
+      0
+    ],
+    "slip_plane": {
+      "indices": [
+        0,
+        0,
+        1
+      ],
+      "offset": 0.0
+    },
+    "source": {
+      "characterization": "definition",
+      "locator": "phase_misfit.ideal_fcc_misfit_definition / synthetic single-family (001) construction"
+    }
+  },
+  "prototype": "fcc",
+  "window": {
+    "center_fractional": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "half_lengths_angstrom": [
+      8.0,
+      8.0,
+      8.0
+    ]
+  }
+}

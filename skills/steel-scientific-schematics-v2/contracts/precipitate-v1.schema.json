@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PrecipitateSpec v1",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "precipitate_id",
+    "precipitate_revision",
+    "phase_id",
+    "crystal_id",
+    "crystal_revision",
+    "matrix_crystal_id",
+    "matrix_revision",
+    "structure_type",
+    "crystal_structure_reference",
+    "matrix_crystal_reference",
+    "morphology",
+    "morphology_parameters",
+    "dimensions",
+    "orientation_matrix",
+    "orientation_relationship",
+    "interface_reference",
+    "lattice_mismatch_reference",
+    "atomic_sites_reference",
+    "atom_lineage_reference",
+    "atom_selection",
+    "source",
+    "evidence_status",
+    "revision",
+    "geometry_mode",
+    "qa"
+  ],
+  "properties": {
+    "contract_version": {"const": "1.0"},
+    "precipitate_id": {"$ref": "#/$defs/id"},
+    "precipitate_revision": {"$ref": "#/$defs/id"},
+    "phase_id": {"$ref": "#/$defs/id"},
+    "crystal_id": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/id"}]},
+    "crystal_revision": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/id"}]},
+    "matrix_crystal_id": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/id"}]},
+    "matrix_revision": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/id"}]},
+    "structure_type": {"enum": ["conceptual", "ideal", "file_backed"]},
+    "crystal_structure_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
+    "matrix_crystal_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
+    "morphology": {"enum": ["spherical", "ellipsoidal", "plate", "lath", "prism", "faceted", "custom"]},
+    "morphology_parameters": {
+      "type": "object",
+      "required": ["shape_rotation", "long_axis_matrix_cartesian", "dimensions_angstrom", "boundary"],
+      "properties": {
+        "shape_rotation": {"$ref": "#/$defs/rotation"},
+        "long_axis_matrix_cartesian": {"$ref": "#/$defs/triple"},
+        "dimensions_angstrom": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "exclusiveMinimum": 0}},
+        "boundary": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["kind", "source"],
+              "properties": {"kind": {"enum": ["ellipsoid", "elliptic_cylinder"]}, "source": {"$ref": "#/$defs/id"}},
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["kind", "source", "vertices_angstrom", "faces"],
+              "properties": {
+                "kind": {"const": "polyhedron"},
+                "source": {"$ref": "#/$defs/id"},
+                "vertices_angstrom": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/triple"}},
+                "faces": {
+                  "type": "array",
+                  "minItems": 4,
+                  "items": {
+                    "type": "array",
+                    "minItems": 3,
+                    "uniqueItems": true,
+                    "items": {"type": "integer", "minimum": 0}
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "dimensions": {
+      "type": "object",
+      "required": ["length", "width", "thickness", "unit"],
+      "properties": {
+        "length": {"$ref": "#/$defs/length"},
+        "width": {"$ref": "#/$defs/length"},
+        "thickness": {"$ref": "#/$defs/length"},
+        "unit": {"enum": ["angstrom", "nm", "um"]}
+      },
+      "additionalProperties": false
+    },
+    "orientation_matrix": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/rotation"}]},
+    "orientation_relationship": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["name"],
+              "properties": {"name": {"const": "unknown"}, "source": {"$ref": "#/$defs/id"}},
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["name", "variant_id", "source", "matrix", "precipitate"],
+              "properties": {
+                "name": {"enum": ["custom", "K-S", "N-W", "Baker-Nutting", "Baker–Nutting", "K–S", "N–W"]},
+                "variant_id": {"$ref": "#/$defs/id"},
+                "source": {"$ref": "#/$defs/id"},
+                "matrix": {"$ref": "#/$defs/indexedSide"},
+                "precipitate": {"$ref": "#/$defs/indexedSide"}
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      ]
+    },
+    "interface_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
+    "lattice_mismatch_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/ref"}]},
+    "atomic_sites_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/siteReference"}]},
+    "atom_lineage_reference": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/lineageReference"}]},
+    "atom_selection": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["source", "envelope_association"],
+          "properties": {
+            "source": {
+              "type": "object",
+              "required": ["origin", "locator", "method"],
+              "properties": {
+                "origin": {
+                  "enum": [
+                    "synthetic_fixture",
+                    "ideal_definition",
+                    "conceptual_design",
+                    "experimental_reported",
+                    "computed",
+                    "unverified"
+                  ]
+                },
+                "locator": {"$ref": "#/$defs/id"},
+                "method": {"$ref": "#/$defs/id"}
+              },
+              "additionalProperties": true
+            },
+            "envelope_association": {"const": "unverified"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": ["origin", "locator"],
+      "properties": {
+        "origin": {
+          "enum": [
+            "synthetic_fixture",
+            "ideal_definition",
+            "conceptual_design",
+            "experimental_reported",
+            "computed",
+            "unverified"
+          ]
+        },
+        "locator": {"$ref": "#/$defs/id"}
+      },
+      "additionalProperties": true
+    },
+    "evidence_status": {"enum": ["synthetic_fixture", "defined_model", "schematic", "reported", "computed", "unverified"]},
+    "revision": {"$ref": "#/$defs/id"},
+    "geometry_mode": {"enum": ["morphology_envelope", "structure_projection", "atomistic"]},
+    "qa": {
+      "type": "object",
+      "required": ["status", "checks", "scientific_acceptance", "record_binding_sha256"],
+      "properties": {
+        "status": {"enum": ["pass", "warning", "requires_confirmation", "blocked"]},
+        "checks": {
+          "type": "object",
+          "required": [
+            "identity_and_source",
+            "morphology",
+            "parent_structure",
+            "orientation_relationship",
+            "geometry_and_lineage",
+            "linked_references"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {"status": {"enum": ["pass", "warning", "requires_confirmation", "blocked"]}},
+            "additionalProperties": true
+          }
+        },
+        "scientific_acceptance": {"const": "pending"},
+        "record_binding_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "rotation": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/triple"}},
+    "length": {"type": "number", "exclusiveMinimum": 0},
+    "ref": {
+      "type": "object",
+      "required": ["id", "revision", "sha256"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "revision": {"$ref": "#/$defs/id"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "indexedSide": {
+      "type": "object",
+      "required": ["role", "plane", "direction"],
+      "properties": {
+        "role": {"$ref": "#/$defs/id"},
+        "plane": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer"}},
+        "direction": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "integer"}}
+      },
+      "additionalProperties": false
+    },
+    "siteReference": {
+      "type": "object",
+      "required": ["id", "revision", "sha256", "site_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "revision": {"$ref": "#/$defs/id"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "site_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+        "side": {"enum": ["A", "B"]}
+      },
+      "additionalProperties": false
+    },
+    "lineageReference": {
+      "type": "object",
+      "required": ["id", "revision", "sha256", "side", "lineage_ids"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "revision": {"$ref": "#/$defs/id"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "side": {"enum": ["A", "B"]},
+        "lineage_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+      },
+      "additionalProperties": false
+    },
+    "triple": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"geometry_mode": {"const": "morphology_envelope"}}},
+      "then": {
+        "properties": {
+          "atomic_sites_reference": {"type": "null"},
+          "atom_lineage_reference": {"type": "null"},
+          "atom_selection": {"type": "null"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"geometry_mode": {"const": "structure_projection"}}},
+      "then": {
+        "properties": {
+          "atomic_sites_reference": {"$ref": "#/$defs/siteReference"},
+          "atom_lineage_reference": {"type": "null"},
+          "atom_selection": {"type": "null"},
+          "crystal_structure_reference": {"$ref": "#/$defs/ref"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"geometry_mode": {"const": "atomistic"}}},
+      "then": {
+        "properties": {
+          "atomic_sites_reference": {"allOf": [{"$ref": "#/$defs/siteReference"}, {"required": ["side"]}]},
+          "atom_lineage_reference": {"$ref": "#/$defs/lineageReference"},
+          "atom_selection": {"type": "object"},
+          "crystal_structure_reference": {"$ref": "#/$defs/ref"},
+          "matrix_crystal_reference": {"$ref": "#/$defs/ref"}
+        }
+      }
+    }
+  ]
+}

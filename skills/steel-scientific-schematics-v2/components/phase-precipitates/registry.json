@@ -1,0 +1,1332 @@
+[
+  {
+    "component_id": "precipitate",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "science_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "projection": {
+              "const": "orthographic"
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "science_id",
+        "source_scene_id",
+        "source_revision",
+        "title",
+        "view",
+        "spec",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "morphology_envelope",
+      "structure_projection",
+      "atomic_sites",
+      "annotations"
+    ],
+    "geometric_constraints": [
+      "Bound physical coordinates projected orthographically",
+      "Shared length scale within each physical view; independent scale and origin per inset"
+    ],
+    "source_requirements": [
+      "Versioned science spec, QA binding and referenced resources",
+      "Source and geometry mode determine available editable parts"
+    ]
+  },
+  {
+    "component_id": "precipitate_morphology",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "science_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "projection": {
+              "const": "orthographic"
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "science_id",
+        "source_scene_id",
+        "source_revision",
+        "title",
+        "view",
+        "spec",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "morphology_envelope",
+      "annotations"
+    ],
+    "geometric_constraints": [
+      "Bound physical coordinates projected orthographically",
+      "Shared length scale within each physical view; independent scale and origin per inset"
+    ],
+    "source_requirements": [
+      "Versioned science spec, QA binding and referenced resources",
+      "Source and geometry mode determine available editable parts"
+    ]
+  },
+  {
+    "component_id": "phase_interface",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "science_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "projection": {
+              "const": "orthographic"
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "science_id",
+        "source_scene_id",
+        "source_revision",
+        "title",
+        "view",
+        "spec",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "interface_plane",
+      "interface_normal",
+      "lattice_directions",
+      "annotations",
+      "atomic_sites",
+      "surface_nets"
+    ],
+    "geometric_constraints": [
+      "Bound physical coordinates projected orthographically",
+      "Shared length scale within each physical view; independent scale and origin per inset"
+    ],
+    "source_requirements": [
+      "Versioned science spec, QA binding and referenced resources",
+      "Source and geometry mode determine available editable parts"
+    ]
+  },
+  {
+    "component_id": "coherent_interface",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "science_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "projection": {
+              "const": "orthographic"
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "science_id",
+        "source_scene_id",
+        "source_revision",
+        "title",
+        "view",
+        "spec",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "interface_plane",
+      "interface_normal",
+      "lattice_directions",
+      "annotations",
+      "atomic_sites"
+    ],
+    "geometric_constraints": [
+      "Bound physical coordinates projected orthographically",
+      "Shared length scale within each physical view; independent scale and origin per inset"
+    ],
+    "source_requirements": [
+      "Versioned science spec, QA binding and referenced resources",
+      "Source and geometry mode determine available editable parts"
+    ]
+  },
+  {
+    "component_id": "semi_coherent_interface",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "science_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "projection": {
+              "const": "orthographic"
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "science_id",
+        "source_scene_id",
+        "source_revision",
+        "title",
+        "view",
+        "spec",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "interface_plane",
+      "interface_normal",
+      "lattice_directions",
+      "annotations",
+      "surface_nets"
+    ],
+    "geometric_constraints": [
+      "Bound physical coordinates projected orthographically",
+      "Shared length scale within each physical view; independent scale and origin per inset"
+    ],
+    "source_requirements": [
+      "Versioned science spec, QA binding and referenced resources",
+      "Source and geometry mode determine available editable parts"
+    ]
+  },
+  {
+    "component_id": "incoherent_interface",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "science_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "projection": {
+              "const": "orthographic"
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "science_id",
+        "source_scene_id",
+        "source_revision",
+        "title",
+        "view",
+        "spec",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "interface_plane",
+      "interface_normal",
+      "lattice_directions",
+      "annotations",
+      "surface_nets"
+    ],
+    "geometric_constraints": [
+      "Bound physical coordinates projected orthographically",
+      "Shared length scale within each physical view; independent scale and origin per inset"
+    ],
+    "source_requirements": [
+      "Versioned science spec, QA binding and referenced resources",
+      "Source and geometry mode determine available editable parts"
+    ]
+  },
+  {
+    "component_id": "orientation_relationship",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "science_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "projection": {
+              "const": "orthographic"
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "science_id",
+        "source_scene_id",
+        "source_revision",
+        "title",
+        "view",
+        "spec",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "interface_plane",
+      "interface_normal",
+      "lattice_directions",
+      "annotations"
+    ],
+    "geometric_constraints": [
+      "Bound physical coordinates projected orthographically",
+      "Shared length scale within each physical view; independent scale and origin per inset"
+    ],
+    "source_requirements": [
+      "Versioned science spec, QA binding and referenced resources",
+      "Source and geometry mode determine available editable parts"
+    ]
+  },
+  {
+    "component_id": "interface_misfit_overlay",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "science_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "projection": {
+              "const": "orthographic"
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "projection"
+          ],
+          "additionalProperties": false
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "resources": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "overlay": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "precipitate": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "precipitate_resources": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "science_id",
+        "source_scene_id",
+        "source_revision",
+        "title",
+        "view",
+        "spec",
+        "resources"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "interface_plane",
+      "interface_normal",
+      "lattice_directions",
+      "annotations",
+      "surface_nets",
+      "dislocation_line",
+      "burgers_vector",
+      "morphology_inset"
+    ],
+    "geometric_constraints": [
+      "Bound physical coordinates projected orthographically",
+      "Shared length scale within each physical view; independent scale and origin per inset"
+    ],
+    "source_requirements": [
+      "Versioned science spec, QA binding and referenced resources",
+      "Source and geometry mode determine available editable parts"
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "axes_lab": [
+    [
+      0.7071067811865475,
+      -0.7071067811865475,
+      0.0
+    ],
+    [
+      0.7071067811865475,
+      0.7071067811865475,
+      0.0
+    ]
+  ],
+  "irrational_rotation_witness": {
+    "precipitate_over_matrix_pitch_ratio": [
+      51,
+      50
+    ],
+    "signed_integer_pair": [
+      2,
+      1
+    ]
+  },
+  "kind": "rotated_unstrained_nets",
+  "matrix_rows_lab_angstrom": [
+    [
+      2.0,
+      -2.0,
+      0.0
+    ],
+    [
+      2.0,
+      2.0,
+      0.0
+    ]
+  ],
+  "matrix_translation_coefficients": [
+    [
+      0.5,
+      -0.5,
+      0
+    ],
+    [
+      0.5,
+      0.5,
+      0
+    ]
+  ],
+  "origin_matrix_lab_angstrom": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "origin_precipitate_lab_angstrom": [
+    0.9670546789091092,
+    0.8028378466415246,
+    0.0
+  ],
+  "plane_point_lab_angstrom": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "precipitate_rows_lab_angstrom": [
+    [
+      2.7369472044597427,
+      -0.9123157348199142,
+      0.0
+    ],
+    [
+      0.9123157348199142,
+      2.7369472044597427,
+      0.0
+    ]
+  ],
+  "precipitate_translation_coefficients": [
+    [
+      0.5,
+      -0.5,
+      0
+    ],
+    [
+      0.5,
+      0.5,
+      0
+    ]
+  ],
+  "registry_tolerance_cycles": 0.08,
+  "sample_grid_shape": [
+    17,
+    17
+  ],
+  "source": "Exact independent unstrained square-net construction and finite-window node registration",
+  "window_extent_angstrom": [
+    45.254833995939045,
+    45.254833995939045
+  ]
+}

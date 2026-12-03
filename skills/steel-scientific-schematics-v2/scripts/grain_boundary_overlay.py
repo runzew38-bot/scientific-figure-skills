@@ -34,7 +34,19 @@ def bind_boundary_defect(candidate, definition, *, plane_point_angstrom):
     if side not in ("A", "B"):
         raise ValueError("A defect overlay needs a specific host side A or B")
     suffix = side.lower()
-    host = candidate["crystal_" + suffix]
+    transform = candidate["transformation_" + suffix]
+    return resolve_planar_defect(candidate["crystal_" + suffix], definition,
+        normal_lab=candidate["interface_normal"], plane_point_angstrom=plane_point_angstrom,
+        parent_to_lab=transform["matrix"], translation_angstrom=transform["translation_angstrom"],
+        binding=dict(candidate_id=candidate["candidate_id"], transformation_id=transform["transformation_id"]))
+
+
+def resolve_planar_defect(host, definition, *, normal_lab, plane_point_angstrom,
+                          parent_to_lab, translation_angstrom, binding):
+    """Resolve the same M3.2 geometry for a rigid, explicitly positioned interface host."""
+    side = definition["host_side"]
+    if side not in ("A", "B"):
+        raise ValueError("A defect overlay needs a specific host side A or B")
     model = definition["model"]
     _validator().validate(model)
     kind = model["dislocation_type"]
@@ -49,9 +61,8 @@ def bind_boundary_defect(candidate, definition, *, plane_point_angstrom):
     if length <= 0:
         raise ValueError("The displayed dislocation interval must have positive length")
     point = vector(plane_point_angstrom)
-    normal = unit(candidate["interface_normal"])
-    transform = candidate["transformation_" + suffix]
-    matrix = tuple(vector(row) for row in transform["matrix"])
+    normal = unit(normal_lab)
+    matrix = tuple(vector(row) for row in parent_to_lab)
     if (len(matrix) != 3 or
             abs(dot(cross(matrix[0], matrix[1]), matrix[2]) - 1) > 1e-8 or
             any(abs(dot(left, right) - (i == j)) > 1e-8
@@ -63,7 +74,7 @@ def bind_boundary_defect(candidate, definition, *, plane_point_angstrom):
 
     direction = unit(rotate(frame.t))
     burgers = rotate(frame.burgers)
-    core = add(rotate(frame.core), vector(transform["translation_angstrom"]))
+    core = add(rotate(frame.core), vector(translation_angstrom))
     if abs(dot(direction, normal)) > math.sin(math.radians(model["angular_tolerance_deg"])):
         raise ValueError("The dislocation line is outside the boundary plane")
     distance = dot(sub(core, point), normal)
@@ -72,7 +83,7 @@ def bind_boundary_defect(candidate, definition, *, plane_point_angstrom):
     half = mul(0.5 * length, direction)
     return dict(dislocation_id=model["dislocation_id"], dislocation_revision=model["revision"],
                 crystal_id=host["crystal_id"], crystal_revision=host["revision"], host_side=side,
-                candidate_id=candidate["candidate_id"], transformation_id=transform["transformation_id"],
+                **binding,
                 source=deepcopy(model["source"]), model_type=model["model_type"], evidence_status=model["evidence_status"],
                 dislocation_type=kind, burgers_vector=deepcopy(model["burgers_vector"]),
                 core_cartesian_angstrom=list(core), burgers_cartesian_angstrom=list(burgers),

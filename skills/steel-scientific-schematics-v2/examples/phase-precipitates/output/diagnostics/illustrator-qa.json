@@ -1,0 +1,994 @@
+{
+  "application": "Adobe Illustrator",
+  "driver": "Windows COM / ExtendScript",
+  "passed": true,
+  "saved_with_pdf_compatibility": true,
+  "scientific_review": "pending",
+  "version": "30.1.0",
+  "views": {
+    "coherent": {
+      "disposable_ai_sha256": "5f6707d81f26893b844652dce8c69db31be066daadb45601687250390264cbfd",
+      "import": {
+        "editable_native_atom_paths": 112,
+        "editable_text_frames": 12,
+        "explicit_arrow_parts": 3,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "atomic-site": 112,
+          "interface-normal": 1,
+          "interface-normal-head": 1,
+          "interface-trace": 1,
+          "lattice-direction": 2,
+          "lattice-direction-head": 2
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 125,
+        "raster_items": 0,
+        "source_atom_views": 112,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A [100]",
+            1
+          ],
+          [
+            "B [100]",
+            1
+          ],
+          [
+            "Coherent interface",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Interface planes",
+            1
+          ],
+          [
+            "Plane normal",
+            1
+          ],
+          [
+            "Registered terminating layers · unrelaxed atomic candidate",
+            1
+          ],
+          [
+            "Synthetic fixture · generated candidate · scientific review pending",
+            1
+          ],
+          [
+            "Terminating sites in lateral registry · 2 pair(s) per surface cell",
+            1
+          ],
+          [
+            "synthetic fcc Cu (0 0 1)",
+            1
+          ],
+          [
+            "synthetic fcc Ni (0 0 1)",
+            1
+          ]
+        ],
+        "text_frames": 12
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 112,
+        "editable_text_frames": 12,
+        "explicit_arrow_parts": 3,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "atomic-site": 112,
+          "interface-normal": 1,
+          "interface-normal-head": 1,
+          "interface-trace": 1,
+          "lattice-direction": 2,
+          "lattice-direction-head": 2
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 125,
+        "raster_items": 0,
+        "source_atom_views": 112,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A [100]",
+            1
+          ],
+          [
+            "B [100]",
+            1
+          ],
+          [
+            "Coherent interface",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Interface planes",
+            1
+          ],
+          [
+            "Plane normal",
+            1
+          ],
+          [
+            "Registered terminating layers · unrelaxed atomic candidate",
+            1
+          ],
+          [
+            "Synthetic fixture · generated candidate · scientific review pending",
+            1
+          ],
+          [
+            "Terminating sites in lateral registry · 2 pair(s) per surface cell",
+            1
+          ],
+          [
+            "synthetic fcc Cu (0 0 1)",
+            1
+          ],
+          [
+            "synthetic fcc Ni (0 0 1)",
+            1
+          ]
+        ],
+        "text_frames": 12
+      },
+      "svg_sha256": "5a4520259fdb54b0613e70efbfbe7f47984da3d986830e9fa3ec82ffbdf019ff"
+    },
+    "incoherent": {
+      "disposable_ai_sha256": "e5e1462532b3fa6e465be9eefd499de65ee138937c940f54ca641840a2323aed",
+      "import": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 12,
+        "explicit_arrow_parts": 3,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "interface-normal": 1,
+          "interface-normal-head": 1,
+          "interface-plane": 1,
+          "lattice-direction": 2,
+          "lattice-direction-head": 2,
+          "registry-matrix": 2,
+          "registry-precipitate": 3
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 47,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A [100]",
+            1
+          ],
+          [
+            "B [100]",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Incoherent interface",
+            1
+          ],
+          [
+            "Independent rotated surface nets · indexed model",
+            1
+          ],
+          [
+            "Interface planes",
+            1
+          ],
+          [
+            "Plane normal",
+            1
+          ],
+          [
+            "Registry within tolerance · 7 of 289 sampled sites",
+            1
+          ],
+          [
+            "Synthetic fixture · ideal geometry · scientific review pending",
+            1
+          ],
+          [
+            "synthetic fcc Cu (0 0 1)",
+            1
+          ],
+          [
+            "synthetic fcc Ni (0 0 1)",
+            1
+          ]
+        ],
+        "text_frames": 12
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 12,
+        "explicit_arrow_parts": 3,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "interface-normal": 1,
+          "interface-normal-head": 1,
+          "interface-plane": 1,
+          "lattice-direction": 2,
+          "lattice-direction-head": 2,
+          "registry-matrix": 2,
+          "registry-precipitate": 3
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 47,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A [100]",
+            1
+          ],
+          [
+            "B [100]",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Incoherent interface",
+            1
+          ],
+          [
+            "Independent rotated surface nets · indexed model",
+            1
+          ],
+          [
+            "Interface planes",
+            1
+          ],
+          [
+            "Plane normal",
+            1
+          ],
+          [
+            "Registry within tolerance · 7 of 289 sampled sites",
+            1
+          ],
+          [
+            "Synthetic fixture · ideal geometry · scientific review pending",
+            1
+          ],
+          [
+            "synthetic fcc Cu (0 0 1)",
+            1
+          ],
+          [
+            "synthetic fcc Ni (0 0 1)",
+            1
+          ]
+        ],
+        "text_frames": 12
+      },
+      "svg_sha256": "f15d78840ecdf76f43b54d55c78cf7302d621fc4682d3d47a12bb21e420743ee"
+    },
+    "misfit-overlay": {
+      "disposable_ai_sha256": "5ad407113203e500f40ea2e73b04bea7ad6ff9293fc909c9dd5ea14a0b967531",
+      "import": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 12,
+        "explicit_arrow_parts": 3,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "burgers-vector": 1,
+          "burgers-vector-head": 1,
+          "dislocation-line": 4,
+          "envelope": 1,
+          "interface-normal": 1,
+          "interface-normal-head": 1,
+          "interface-plane": 1,
+          "registry-matrix": 3,
+          "registry-precipitate": 3
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 41,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "2 Å",
+            1
+          ],
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Defined array · D = 144.25 Å",
+            1
+          ],
+          [
+            "Indexed surface detail and specified line positions · atomic core unresolved",
+            1
+          ],
+          [
+            "Indexed surface nets · prescribed single dislocation family",
+            1
+          ],
+          [
+            "Interfacial misfit dislocations",
+            1
+          ],
+          [
+            "Plate · independent scale",
+            1
+          ],
+          [
+            "Precipitate envelope",
+            1
+          ],
+          [
+            "Synthetic fixture · ideal geometry · scientific review pending",
+            1
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "n",
+            1
+          ]
+        ],
+        "text_frames": 12
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 12,
+        "explicit_arrow_parts": 3,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "burgers-vector": 1,
+          "burgers-vector-head": 1,
+          "dislocation-line": 4,
+          "envelope": 1,
+          "interface-normal": 1,
+          "interface-normal-head": 1,
+          "interface-plane": 1,
+          "registry-matrix": 3,
+          "registry-precipitate": 3
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 41,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "2 Å",
+            1
+          ],
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Defined array · D = 144.25 Å",
+            1
+          ],
+          [
+            "Indexed surface detail and specified line positions · atomic core unresolved",
+            1
+          ],
+          [
+            "Indexed surface nets · prescribed single dislocation family",
+            1
+          ],
+          [
+            "Interfacial misfit dislocations",
+            1
+          ],
+          [
+            "Plate · independent scale",
+            1
+          ],
+          [
+            "Precipitate envelope",
+            1
+          ],
+          [
+            "Synthetic fixture · ideal geometry · scientific review pending",
+            1
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "n",
+            1
+          ]
+        ],
+        "text_frames": 12
+      },
+      "svg_sha256": "321709645f0e9e205b7a803046ca401e58159274cd0ef75f9a7315480de553bd"
+    },
+    "plate": {
+      "disposable_ai_sha256": "b45f18992768418c19f80d1ca126362d37d47b5d6bf8f258df27359c3843f33f",
+      "import": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 16,
+        "explicit_arrow_parts": 0,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "envelope": 1,
+          "matrix-context-leader": 1
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 7,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "14 Å",
+            1
+          ],
+          [
+            "2 Å",
+            2
+          ],
+          [
+            "9 Å",
+            1
+          ],
+          [
+            "Cu matrix · schematic surroundings",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Full principal-axis lengths",
+            1
+          ],
+          [
+            "Length",
+            1
+          ],
+          [
+            "Long axis in the matrix frame (0.866, 0.5, 0)",
+            1
+          ],
+          [
+            "Ni · Shape envelope",
+            1
+          ],
+          [
+            "Particle dimensions",
+            1
+          ],
+          [
+            "Plate precipitate",
+            1
+          ],
+          [
+            "Projected shape envelope",
+            1
+          ],
+          [
+            "Synthetic fixture · scientific review pending",
+            1
+          ],
+          [
+            "Thickness",
+            1
+          ],
+          [
+            "Width",
+            1
+          ]
+        ],
+        "text_frames": 16
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 16,
+        "explicit_arrow_parts": 0,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "envelope": 1,
+          "matrix-context-leader": 1
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 7,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "14 Å",
+            1
+          ],
+          [
+            "2 Å",
+            2
+          ],
+          [
+            "9 Å",
+            1
+          ],
+          [
+            "Cu matrix · schematic surroundings",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Full principal-axis lengths",
+            1
+          ],
+          [
+            "Length",
+            1
+          ],
+          [
+            "Long axis in the matrix frame (0.866, 0.5, 0)",
+            1
+          ],
+          [
+            "Ni · Shape envelope",
+            1
+          ],
+          [
+            "Particle dimensions",
+            1
+          ],
+          [
+            "Plate precipitate",
+            1
+          ],
+          [
+            "Projected shape envelope",
+            1
+          ],
+          [
+            "Synthetic fixture · scientific review pending",
+            1
+          ],
+          [
+            "Thickness",
+            1
+          ],
+          [
+            "Width",
+            1
+          ]
+        ],
+        "text_frames": 16
+      },
+      "svg_sha256": "790ce459bb11a1935344ed806796d773b54672b37499c794fd8bb86effe1a2e4"
+    },
+    "semicoherent": {
+      "disposable_ai_sha256": "e18fc6dc045d88c70fdfe8e3ab06bd1fb9dacc1e9e48a7ae1b1834dbede53f45",
+      "import": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 17,
+        "explicit_arrow_parts": 3,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "interface-normal": 1,
+          "interface-normal-head": 1,
+          "interface-plane": 2,
+          "lattice-direction": 2,
+          "lattice-direction-head": 2,
+          "registry-matrix": 4,
+          "registry-precipitate": 4
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 48,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "2 Å",
+            2
+          ],
+          [
+            "A [100]",
+            1
+          ],
+          [
+            "B [100]",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Indexed nets · repeat distance 144.25 Å along m",
+            1
+          ],
+          [
+            "Indexed surface nets · prescribed single dislocation family",
+            1
+          ],
+          [
+            "Interface planes",
+            1
+          ],
+          [
+            "Phase slip",
+            1
+          ],
+          [
+            "Plane normal",
+            1
+          ],
+          [
+            "Registered patch",
+            1
+          ],
+          [
+            "Semi-coherent interface",
+            1
+          ],
+          [
+            "Synthetic fixture · ideal geometry · scientific review pending",
+            1
+          ],
+          [
+            "m = 144.2 Å",
+            1
+          ],
+          [
+            "m = 72.1 Å",
+            1
+          ],
+          [
+            "synthetic fcc Cu (0 0 1)",
+            1
+          ],
+          [
+            "synthetic fcc Ni (0 0 1)",
+            1
+          ]
+        ],
+        "text_frames": 17
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 17,
+        "explicit_arrow_parts": 3,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "interface-normal": 1,
+          "interface-normal-head": 1,
+          "interface-plane": 2,
+          "lattice-direction": 2,
+          "lattice-direction-head": 2,
+          "registry-matrix": 4,
+          "registry-precipitate": 4
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 48,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "2 Å",
+            2
+          ],
+          [
+            "A [100]",
+            1
+          ],
+          [
+            "B [100]",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Indexed nets · repeat distance 144.25 Å along m",
+            1
+          ],
+          [
+            "Indexed surface nets · prescribed single dislocation family",
+            1
+          ],
+          [
+            "Interface planes",
+            1
+          ],
+          [
+            "Phase slip",
+            1
+          ],
+          [
+            "Plane normal",
+            1
+          ],
+          [
+            "Registered patch",
+            1
+          ],
+          [
+            "Semi-coherent interface",
+            1
+          ],
+          [
+            "Synthetic fixture · ideal geometry · scientific review pending",
+            1
+          ],
+          [
+            "m = 144.2 Å",
+            1
+          ],
+          [
+            "m = 72.1 Å",
+            1
+          ],
+          [
+            "synthetic fcc Cu (0 0 1)",
+            1
+          ],
+          [
+            "synthetic fcc Ni (0 0 1)",
+            1
+          ]
+        ],
+        "text_frames": 17
+      },
+      "svg_sha256": "0f85afc747dd3e8502b794eb0a85d808af695aaf60287d5c0afc0e9f21a7d7d1"
+    },
+    "sphere": {
+      "disposable_ai_sha256": "bb86b50eb3d351e2d4973dc46ed7e203d98f927b8edc305d760fcc05e7beeacf",
+      "import": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 16,
+        "explicit_arrow_parts": 0,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "envelope": 1,
+          "matrix-context-leader": 1
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 9,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "2 Å",
+            1
+          ],
+          [
+            "8 Å",
+            3
+          ],
+          [
+            "Cu matrix · schematic surroundings",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Equal principal diameters · no unique long axis",
+            1
+          ],
+          [
+            "Full principal-axis lengths",
+            1
+          ],
+          [
+            "Length",
+            1
+          ],
+          [
+            "Ni · Shape envelope",
+            1
+          ],
+          [
+            "Particle dimensions",
+            1
+          ],
+          [
+            "Projected shape envelope",
+            1
+          ],
+          [
+            "Spherical precipitate",
+            1
+          ],
+          [
+            "Synthetic fixture · scientific review pending",
+            1
+          ],
+          [
+            "Thickness",
+            1
+          ],
+          [
+            "Width",
+            1
+          ]
+        ],
+        "text_frames": 16
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 0,
+        "editable_text_frames": 16,
+        "explicit_arrow_parts": 0,
+        "layers": 1,
+        "marked_vectors_by_role": {
+          "envelope": 1,
+          "matrix-context-leader": 1
+        },
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_marked_vectors": [],
+        "missing_zoom_parts": [],
+        "path_items": 9,
+        "raster_items": 0,
+        "source_atom_views": 0,
+        "source_labels_matched": true,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "2 Å",
+            1
+          ],
+          [
+            "8 Å",
+            3
+          ],
+          [
+            "Cu matrix · schematic surroundings",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Equal principal diameters · no unique long axis",
+            1
+          ],
+          [
+            "Full principal-axis lengths",
+            1
+          ],
+          [
+            "Length",
+            1
+          ],
+          [
+            "Ni · Shape envelope",
+            1
+          ],
+          [
+            "Particle dimensions",
+            1
+          ],
+          [
+            "Projected shape envelope",
+            1
+          ],
+          [
+            "Spherical precipitate",
+            1
+          ],
+          [
+            "Synthetic fixture · scientific review pending",
+            1
+          ],
+          [
+            "Thickness",
+            1
+          ],
+          [
+            "Width",
+            1
+          ]
+        ],
+        "text_frames": 16
+      },
+      "svg_sha256": "8d094b688cd23c1fc041e2dc1c9b2ac6cf74395945261fd93ad4af9650ea4e10"
+    }
+  }
+}
