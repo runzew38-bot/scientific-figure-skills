@@ -12,7 +12,9 @@
 
 ## M2.0 几何接口
 
-[路径解析器](../scripts/svg_path.py) 的 `parse_path(d)` 返回不可变的路径段序列，各段含 command、args、start 和 end。绝对坐标输出使用 M/L/C/Q/A/Z，平滑曲线已展开反射控制点，弧保留 SVG 端点参数。解析覆盖大小写、重复参数组和紧排弧标志。非法数据抛出 PathDataError。`validate_path(d)` 返回语法与有限坐标检查结果；SVG 空路径合法。`path_validator(d)` 另要求场景路径至少含一个移动命令。采用 SVG 2 作者数字语法，按项目约定拒绝负弧半径和非有限值。[W3C 路径语法](https://www.w3.org/TR/SVG2/paths.html#PathDataBNF)
+[路径解析器](../scripts/svg_path.py) 的 `parse_path(d)` 返回不可变的路径段序列，各段含 command、args、start 和 end。绝对坐标输出使用 M/L/C/Q/A/Z，平滑曲线已展开反射控制点，弧保留 SVG 端点参数。解析覆盖大小写、重复参数组和紧排弧标志。非法数据抛出 PathDataError。`validate_path(d)` 检查路径语法和数值有限性，允许 SVG 空路径。`path_validator(d)` 另要求场景路径至少含一个移动命令。[W3C 路径语法](https://www.w3.org/TR/SVG2/paths.html#PathDataBNF)
+
+`A/a` 的 `rx` 和 `ry` 转为有限 binary64 数值后分别取绝对值，写入 `Segment.args`。负零以及下溢舍入为零的半径均写为正零，可表示的非零半径保留其大小。两个弧标志各自只接受单个字符 `0` 或 `1`。[W3C SVG 2 §9.5.1](https://www.w3.org/TR/SVG2/paths.html#OutOfRangeParameters)
 
 [几何核心](../scripts/geometry_engine.py) 接受 M1.2 变换记录。`compose_transform(transform)` 生成仿射矩阵，`transform_point(point, transform)` 映射一个点。先绕 pivot 缩放，再旋转，最后平移。向下的 y 轴使正角在图上顺时针。`a.then(b)` 按先 a 后 b 的顺序合成，`inverse()` 返回反向映射。
 

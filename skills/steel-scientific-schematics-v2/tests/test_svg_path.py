@@ -1,4 +1,5 @@
 """Grammar, normalization and diagnostics against explicit SVG path-data examples."""
+import math
 from pathlib import Path
 import sys
 import unittest
@@ -62,8 +63,35 @@ class SVGPathTests(unittest.TestCase):
                 self.assertEqual(parse_path(data)[1].args, (0, 5, -30, large, sweep, .5, -2))
         self.assertEqual(parse_path("M0 0 A1 2 3 0110 20")[1].end, (10, 20))
 
+    def test_arc_normalizes_each_radius_for_absolute_and_relative_commands(self):
+        for command, end in (("A", (-3, -4)), ("a", (7, 16))):
+            for rx, ry in ((-1, 2), (1, -2), (-1, -2)):
+                with self.subTest(command=command, rx=rx, ry=ry):
+                    segment = parse_path(f"M10 20{command}{rx} {ry} -30 01-3-4")[1]
+                    self.assertEqual(segment.args, (1, 2, -30, 0, 1, *end))
+                    self.assertEqual(segment.end, end)
+
+    def test_arc_negative_zero_and_underflow_become_positive_zero(self):
+        for literal in ("-0", "-0.0", "-1e-999"):
+            with self.subTest(literal=literal):
+                arc = parse_path(f"M0 0A{literal} {literal} 0 0 1 3 4")[1]
+                for radius in arc.args[:2]:
+                    self.assertEqual(radius, 0.0)
+                    self.assertEqual(math.copysign(1.0, radius), 1.0)
+
+    def test_arc_preserves_nonzero_subnormal_radius(self):
+        arc = parse_path("M0 0a-5e-324 -5e-324 0 1 0 3 4")[1]
+        self.assertEqual(arc.args[:2], (math.ulp(0.0), math.ulp(0.0)))
+
+    def test_arc_negative_radii_do_not_relax_flag_grammar(self):
+        for command in ("A", "a"):
+            for flags in ("2 0", "0 2", "+1 0", "0 -1", "0.0 1"):
+                with self.subTest(command=command, flags=flags):
+                    with self.assertRaisesRegex(PathDataError, "expected arc flag 0 or 1"):
+                        parse_path(f"M0 0{command}-1 -2 0 {flags} 3 4")
+
     def test_arc_rejects_bad_radii_flags_and_missing_fields(self):
-        for arc in ("-1 2 0 0 1 3 4", "1 -1e-999 0 0 1 3 4", "1 2 0 2 0 3 4",
+        for arc in ("-1e999 2 0 0 1 3 4", "1 -1e999 0 0 1 3 4", "1 2 0 2 0 3 4",
                     "1 2 0 0 -1 3 4", "1 2 0 0.0 0 3 4", "1 2 0 +1 1 3 4",
                     "1 2 0 1 1 3", "1 2 0 11", "1 2 0 1,,1 3 4"):
             with self.subTest(arc=arc):

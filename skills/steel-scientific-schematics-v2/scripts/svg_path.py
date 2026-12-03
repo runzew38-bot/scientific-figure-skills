@@ -1,4 +1,8 @@
-"""SVG 2 path-data reader. Returns absolute segments without rendering or error recovery."""
+"""SVG 2 path-data reader returning absolute segments without rendering or error recovery.
+
+Arc radii in Segment.args are binary64 magnitudes (SVG 2 §9.5.1). Signed zero
+and values rounded to zero yield positive zero. Each arc flag must be 0 or 1.
+"""
 from dataclasses import dataclass
 import math
 import re
@@ -61,15 +65,11 @@ class _Reader:
             token = NUMBER.match(self.data, self.pos)
             if token is None:
                 raise PathDataError(self.pos, f"{cmd} expects number {index + 1} of {ARITY[cmd]}")
-            literal = token.group()
-            value = float(literal)
+            value = float(token.group())
             if not math.isfinite(value):
                 raise PathDataError(self.pos, "number is not finite")
-            if cmd == "A" and index < 2 and literal.startswith("-"):
-                # A negative radius must not disappear by underflow during conversion.
-                mantissa = literal.lower().partition("e")[0]
-                if any(d in "123456789" for d in mantissa):
-                    raise PathDataError(self.pos, "negative arc radius")
+            if cmd == "A" and index < 2:
+                value = abs(value)
             self.pos = token.end()
             result.append(value)
         return result
