@@ -197,7 +197,7 @@ def check_layout(visual, panels, scene):
     require(order == sorted(slots, key=reading_key), "placement: reading direction conflicts with panel order")
 
 
-def check_parameters(scene, nodes):
+def check_parameters(scene, nodes, *, require_confirmed=False):
     """Compile parameter schemas offline and validate every instance, including panel edits."""
     from jsonschema import Draft202012Validator
     from referencing import Registry, Resource
@@ -227,7 +227,7 @@ def check_parameters(scene, nodes):
             checks[key].validate(node["geometry"]["parameters"])
             if key[0] in PROTOTYPES and key[1] == CRYSTAL_VERSION:
                 try:
-                    validate_lattice(key[0], node["geometry"]["parameters"])
+                    validate_lattice(key[0], node["geometry"]["parameters"], require_confirmed=require_confirmed)
                 except (ValueError, KeyError, TypeError) as exc:
                     raise ValueError(f"{node['id']}.geometry.parameters.structure: {exc}") from exc
 
@@ -324,7 +324,9 @@ def validate_bundle(bundle, *, path_validator=None, return_states=False):
     for key, validator in checks.items():
         validator.validate(bundle[key])
     nodes = check_links(bundle)
-    check_parameters(bundle["scene"], nodes)
+    qa = bundle["qa"]
+    check_parameters(bundle["scene"], nodes, require_confirmed=qa["scientific"]["status"] == "pass"
+                     or qa["decision"] == "pass")
     states = panel_states(bundle)
     check_reviews(bundle, states)
     if bundle["qa"]["decision"] == "pass":

@@ -2,7 +2,7 @@
 name: steel-scientific-schematics-v2
 description: 为钢铁与材料机理图建立或审查 Scientific Figure Designer 2.0 的科学论断、构图、可编辑场景、分图演化及验收记录。支持可编辑 SVG、带水印的诊断预览、按尺寸导出 PNG、跨引擎测量与出版预检。
 metadata:
-  version: "2.0.0-m3.1"
+  version: "2.0.0-m3.1.1"
 ---
 
 # Scientific Figure Designer 2.0

@@ -33,6 +33,23 @@ structure = entry["output"]
 
 ## 组件和投影
 
+### 空间群与晶系核对
+
+原型要求分别为 BCC（cubic，Im-3m，229）、FCC（cubic，Fm-3m，225）和 HCP（hexagonal，P6₃/mmc，194）。每次组件校验分别核对以下证据，并继续检查度量、分数坐标基底、元素和占位。
+
+- CIF 的 `source.declared_symmetry` 逐项保存解析到的晶系、国际编号、Hermann–Mauguin 或 Hall 标签及其值。多个并存标签都参与核验。常见空格、下标和负号记法可用于比较。旧结构记录仍可使用顶层声明；需要追查旧导入可能遗漏的并存标签时，应从原文件重读。晶系名称和旧字段的对应见 [IUCr Core CIF 字典](https://www.iucr.org/__data/iucr/cifdic_html/1/cif_core.dic/Ispace_group_crystal_system.html)。
+- POSCAR 标题保存在 `source.poscar_comment`，晶系和空间群保留为 `unknown`。显式分析只写入 `source.symmetry_candidate`，其中记录候选晶系、H–M 符号、空间群号、`symprec_angstrom`、`angle_tolerance_deg`、pymatgen 和 spglib 版本。M3.1 旧候选的 pymatgen 版本可从其 pymatgen 适配器记录读取。
+- `check_prototype(name, structure)` 返回下表所列状态。文件声明、候选编号或符号中有明确冲突时，组件报出原型要求与冲突字段。输入文件和结构记录可保留用于追查。未经识别的记法需核实。
+
+| 校验状态 | 含义及处理 |
+|---|---|
+| `matched` | 声明的晶系与空间群都匹配。理想模型需要完整元数据。 |
+| `declared_group_consistent` | 文件声明的空间群已匹配，独立晶系字段仍为未知。 |
+| `candidate_consistent` | 文件未声明空间群，带版本与容差的显式分析结果与原型一致，可进入既有科学审查。 |
+| `requires_confirmation` | 文件缺少空间群依据。诊断 SVG 标记此状态；科学审查通过与正式渲染均要求补足依据。 |
+
+以上状态描述元数据一致性。空间群号的识别独立于晶胞度量检查，科学审查和人工签核继续按 QAReport 执行。
+
 `crystal_components.descriptor(id)` 返回完整库条目，`scene_registration(id)` 提取冻结 SceneSpec 允许的注册字段。库使用 `geometric_constraints` 表示几何约束，`editable_fields` 与 `source_requirements` 供编辑器读取。全部组件版本为 `1.0`。
 
 | 组件 ID | 实现范围 |

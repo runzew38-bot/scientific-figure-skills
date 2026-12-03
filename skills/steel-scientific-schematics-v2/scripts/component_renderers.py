@@ -34,8 +34,9 @@ def symbol_preview(parameters, anchors):
 RENDERERS = {("symbol", "symbol-1"): symbol_preview}
 
 
-def crystal_geometry(name, parameters, anchors):
-    return LocalGeometry(render_lattice(name, parameters, anchors), ("atoms", "cell_edges", "basis", "style"))
+def crystal_geometry(name, parameters, anchors, *, require_confirmed=False):
+    element = render_lattice(name, parameters, anchors, require_confirmed=require_confirmed)
+    return LocalGeometry(element, ("atoms", "cell_edges", "basis", "style"))
 
 
 for prototype in PROTOTYPES:
@@ -48,6 +49,8 @@ def lookup_renderer(key, mode):
         raise RenderError(f"unregistered component renderer {key}")
     if key[0] == "symbol" and mode != "diagnostic":
         raise RenderError("symbol placeholder requires diagnostic mode")
+    if key[0] in PROTOTYPES and mode == "publication":
+        return partial(renderer, require_confirmed=True)
     return renderer
 
 

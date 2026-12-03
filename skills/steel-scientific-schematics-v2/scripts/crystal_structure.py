@@ -2,13 +2,15 @@
 import math
 import re
 
+from crystal_symmetry import CRYSTAL_SYSTEMS, GROUPS, compare_metadata
+
 UNKNOWN = "unknown"
 COORDINATES = {"length_unit": "angstrom", "angle_unit": "degree", "fractional_unit": "dimensionless",
                "basis": "rows a,b,c in right-handed Cartesian xyz"}
 PROTOTYPES = {
-    "bcc": ("cubic", "Im-3m (229)", "A_cI2_229_a-001", [(0,0,0), (.5,.5,.5)]),
-    "fcc": ("cubic", "Fm-3m (225)", "A_cF4_225_a-001", [(0,0,0), (0,.5,.5), (.5,0,.5), (.5,.5,0)]),
-    "hcp": ("hexagonal", "P6_3/mmc (194)", "A_hP2_194_c-001", [(0,0,0), (2/3,1/3,.5)]),
+    "bcc": (GROUPS["bcc"].system, GROUPS["bcc"].label, "A_cI2_229_a-001", [(0,0,0), (.5,.5,.5)]),
+    "fcc": (GROUPS["fcc"].system, GROUPS["fcc"].label, "A_cF4_225_a-001", [(0,0,0), (0,.5,.5), (.5,0,.5), (.5,.5,0)]),
+    "hcp": (GROUPS["hcp"].system, GROUPS["hcp"].label, "A_hP2_194_c-001", [(0,0,0), (2/3,1/3,.5)]),
 }
 ELEMENTS = set(("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr "
                 "Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm "
@@ -79,10 +81,9 @@ def validate_structure(s):
     kind, source = s["structure_type"], s["source"]
     evidence = {"file_backed":"parsed_input","ideal":"defined_model","conceptual":"schematic"}
     identifiers = (s["crystal_id"], s["revision"], source["locator"], s["space_group"])
-    systems = {UNKNOWN,"triclinic","monoclinic","orthorhombic","tetragonal","trigonal","hexagonal","cubic"}
     if (kind not in evidence or evidence[kind]!=s["evidence_status"]
             or any(not isinstance(v,str) or not v.strip() for v in identifiers)
-            or s["coordinate_system"] != COORDINATES or s["crystal_system"] not in systems):
+            or s["coordinate_system"] != COORDINATES or s["crystal_system"] not in CRYSTAL_SYSTEMS | {UNKNOWN}):
         raise ValueError("Invalid provenance, coordinate system or evidence state")
     if kind=="ideal" and source["origin"]!="ideal_definition":
         raise ValueError("Ideal models need an explicit definition")
@@ -160,11 +161,12 @@ def ideal_lattice(name, *, crystal_id, revision, element, a, source, c=None):
     return record(crystal_id,revision,"ideal",source,rows,[True]*3,sites,system=system,group=group)
 
 
-def check_prototype(name, s):
-    """Match a periodic motif in a conventional cell without shifting the supplied coordinates."""
+def check_prototype(name, s, *, require_confirmed=False):
+    """Check declarations and periodic motif; return the symmetry evidence status."""
     validate_structure(s)
     if s["structure_type"]=="conceptual" or not all(s["pbc"]):
         raise ValueError("A periodic structural model is required")
+    symmetry_status = compare_metadata(name, s, require_confirmed=require_confirmed)
     p = s["lattice_parameters"]
     targets = dict(b=p["a"], alpha=90, beta=90, gamma=120 if name=="hcp" else 90)
     if name!="hcp":
@@ -186,5 +188,5 @@ def check_prototype(name, s):
         relative = [[x-y for x,y in zip(f,origin)] for f in positions]
         if all(any(all(abs(math.remainder(x-y,1))<1e-8 for x,y in zip(f,ref))
                    for f in relative) for ref in basis):
-            return
+            return symmetry_status
     raise ValueError("Sites do not match the declared periodic motif")

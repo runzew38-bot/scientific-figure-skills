@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 
 from crystal_projection import Camera, CORNERS, EDGES, indices, periodic_images, plane_section
 from crystal_structure import PROTOTYPES, check_prototype, scalar, vector
+from crystal_symmetry import GROUPS
 from svg_document import child
 
 VERSION = "1.0"
@@ -51,6 +52,8 @@ def descriptor(name):
     constraints = ["Right-handed basis in angstrom","Stable source sites and periodic image offsets"]
     if name in PROTOTYPES:
         constraints.append(f"Full monatomic {name.upper()} basis in the declared conventional setting")
+        group = GROUPS[name]
+        constraints.append(f"Expected crystal system {group.system}, space group {group.label}")
     elif name=="atomic_plane":
         constraints.append("h*u+k*v+l*w=offset intersects the fractional cell in a polygon")
     elif name=="atomic_direction":
@@ -76,14 +79,15 @@ def _trusted_validator(name):
     return Draft202012Validator(descriptor(name)["parameter_schema"])
 
 
-def validate_lattice(name, parameters):
+def validate_lattice(name, parameters, *, require_confirmed=False):
     """Enforce the library contract even when a scene supplies a weaker registry record."""
     _trusted_validator(name).validate(parameters)
-    check_prototype(name, parameters["structure"])
+    status = check_prototype(name, parameters["structure"], require_confirmed=require_confirmed)
     if parameters.get("radius_mode")=="site":
         for site in parameters["structure"]["atomic_sites"]:
             if site["atomic_radius"]=="unknown":
                 raise ValueError(f"{site['atom_id']}: missing physical atomic radius in angstrom")
+    return status
 
 
 def path_text(points):
@@ -97,9 +101,9 @@ def tint(hex_color, fraction):
                        (int(hex_color[i:i+2],16) for i in (1,3,5)))
 
 
-def render_lattice(name, params, anchors):
+def render_lattice(name, params, anchors, *, require_confirmed=False):
     s = params["structure"]
-    validate_lattice(name,params)
+    symmetry_status = validate_lattice(name,params,require_confirmed=require_confirmed)
     cam = Camera(s["lattice_vectors"],params,anchors["origin"])
     radius,opacity = scalar(params["display_radius"]),scalar(params["opacity"])
     if radius<=0 or not 0<=opacity<=1 or type(params["depth_sort"])!=bool:
@@ -107,6 +111,14 @@ def render_lattice(name, params, anchors):
     g = ET.Element("g",{"data-crystal-id":s["crystal_id"],"data-structure-type":s["structure_type"],
                         "data-evidence":s["evidence_status"],"data-revision":s["revision"]})
     child(g,"metadata").text=json.dumps(s,ensure_ascii=False,sort_keys=True)
+    if symmetry_status != "matched":
+        g.set("data-symmetry-status", symmetry_status)
+        messages = {
+            "requires_confirmation": "Input space group unknown; prototype requires confirmation.",
+            "candidate_consistent": "Input group unknown; explicit symmetry analysis matches the prototype.",
+            "declared_group_consistent": "Declared space group matches; crystal system not separately declared.",
+        }
+        child(g, "desc").text = messages[symmetry_status]
     parts = []
     depths = [cam.depth(f) for f in CORNERS]
     low,high = min(depths),max(depths)

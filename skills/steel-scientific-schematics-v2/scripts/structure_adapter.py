@@ -12,6 +12,7 @@ import sys
 import warnings
 
 from crystal_structure import ELEMENTS, UNKNOWN, fractional, record
+from crystal_symmetry import CIF_FIELDS, CRYSTAL_SYSTEMS, MISSING
 
 
 def cif_declarations(data, backend):
@@ -29,15 +30,30 @@ def cif_declarations(data, backend):
     for key in ("length_a","length_b","length_c","angle_alpha","angle_beta","angle_gamma"):
         if str(tags.get("_cell_"+key,"?")).strip() in ("?",".",""):
             raise ValueError("Missing CIF cell parameter: "+key)
-    keys = ("_space_group_name_h-m_alt", "_symmetry_space_group_name_h-m",
-            "_space_group_it_number", "_symmetry_int_tables_number")
-    declared = next((str(tags[k]) for k in keys if k in tags and str(tags[k]) not in (".","?")),UNKNOWN)
-    if declared==UNKNOWN and not any(k in tags for k in ("_space_group_symop_operation_xyz","_symmetry_equiv_pos_as_xyz")):
+    entries = []
+    values = {}
+    for tag in tags:
+        key = tag.replace(".", "_")
+        if key not in CIF_FIELDS:
+            continue
+        value = tags[tag]
+        if isinstance(value, (list, tuple)):
+            if len(value) != 1:
+                raise ValueError(f"Ambiguous CIF declaration {tag}: {value!r}")
+            value = value[0]
+        entries.append({"tag": tag, "value": str(value)})
+        if str(value).strip().lower() not in MISSING:
+            values[key] = str(value)
+    group = next((values[k] for k in CIF_FIELDS if k in values and CIF_FIELDS[k] != "system"), UNKNOWN)
+    system = next((values[k].strip().lower() for k in CIF_FIELDS if k in values and CIF_FIELDS[k] == "system"), UNKNOWN)
+    if system not in CRYSTAL_SYSTEMS:
+        system = UNKNOWN  # Keep unrecognised source text in entries for review.
+    if group==UNKNOWN and not any(k in tags for k in ("_space_group_symop_operation_xyz","_symmetry_equiv_pos_as_xyz")):
         raise ValueError("Missing explicit CIF symmetry; cannot assume P1")
     raw = tags.get("_atom_site_occupancy", [])
     if any(str(x) in (".","?") for x in raw):
         raise ValueError("Unknown CIF occupancy")
-    return declared, tags
+    return group, system, entries, tags
 
 
 def verify_fractional_occupancies(tags, sites):
@@ -153,12 +169,14 @@ def pymatgen_input(data,fmt,symprec,angle_tolerance):
         species = [dict(element=e.symbol,occupancy=float(o),species_label=str(e)) for e,o in s.species.items()]
         sites.append(site(i,s.label,s.coords.tolist(),rows,species))
     if symprec is not None:
-        if not symprec>0 or angle_tolerance is None or not 0<angle_tolerance<=180:
+        if (not math.isfinite(symprec) or not symprec>0 or angle_tolerance is None
+                or not 0<angle_tolerance<=180):
             raise ValueError("Provide positive symmetry tolerances in angstrom and degrees")
         analyzer = SpacegroupAnalyzer(structure,symprec=symprec,angle_tolerance=angle_tolerance)
         meta["symmetry_candidate"]=dict(crystal_system=analyzer.get_crystal_system(),
             space_group=analyzer.get_space_group_symbol(),number=analyzer.get_space_group_number(),
-            symprec_angstrom=symprec, angle_tolerance_deg=angle_tolerance)
+            symprec_angstrom=symprec, angle_tolerance_deg=angle_tolerance,
+            pymatgen_version=version("pymatgen"), spglib_version=version("spglib"))
     return rows,list(structure.lattice.pbc),sites,meta
 
 
@@ -172,6 +190,7 @@ def read_structure(path, *, backend, fmt, crystal_id, revision, origin, symprec=
     path = Path(path)
     data = path.read_bytes()
     input_details = {}
+    declared, system = UNKNOWN, UNKNOWN
     if fmt=="poscar":
         lines = data.decode("utf-8-sig").splitlines()
         if len(lines)<8 or not lines[5].split() or not all(e in ELEMENTS for e in lines[5].split()):
@@ -182,6 +201,8 @@ def read_structure(path, *, backend, fmt, crystal_id, revision, origin, symprec=
         input_details.update(input_scale=[float(x) for x in lines[1].split()],
                              input_coordinates="fractional" if mode.startswith("d") else "scaled_cartesian",
                              input_units="POSCAR scale applied by parser; resulting coordinates in angstrom")
+        if lines[0]:
+            input_details["poscar_comment"] = lines[0]
     elif fmt in ("xyz","extxyz"):
         input_details.update(input_coordinates="cartesian",input_units="angstrom (XYZ format convention)")
     if fmt=="xyz" and "Properties=" in data.splitlines()[1].decode():
@@ -190,7 +211,11 @@ def read_structure(path, *, backend, fmt, crystal_id, revision, origin, symprec=
         warnings.simplefilter("always")
         if backend not in ("ase","pymatgen"):
             raise ValueError("Select ase or pymatgen explicitly")
-        declared, tags = cif_declarations(data,backend) if fmt=="cif" else (UNKNOWN,None)
+        tags = None
+        if fmt == "cif":
+            declared, system, entries, tags = cif_declarations(data, backend)
+            if entries:
+                input_details["declared_symmetry"] = entries
         if backend=="ase":
             rows,pbc,sites,meta = ase_input(data,fmt)
         else:
@@ -216,9 +241,7 @@ def read_structure(path, *, backend, fmt, crystal_id, revision, origin, symprec=
             source["core_version"] = version("pymatgen-core")
         except PackageNotFoundError:
             pass  # Earlier monolithic distributions report only the pymatgen version.
-        if symprec is not None:
-            source["symmetry_candidate"]["spglib_version"] = version("spglib")
-    return record(crystal_id,revision,"file_backed",source,rows,pbc,sites,group=declared)
+    return record(crystal_id,revision,"file_backed",source,rows,pbc,sites,system=system,group=declared)
 
 
 if __name__=="__main__":
