@@ -44,6 +44,7 @@ def main():
         for name in ("bundle","svg","destination"):
             p.add_argument(name,type=Path)
         p.add_argument("--mode",choices=("diagnostic","publication"),default="diagnostic")
+        p.add_argument("--arrow-mode",choices=("marker","explicit"),default="marker")
         p.add_argument("--asset-root",type=Path)
         p.add_argument("--asset-grants",type=Path)
         if cmd == "png":
@@ -56,7 +57,7 @@ def main():
         result = [capability(name) for name in ROLES]
     else:
         bundle = read_json(args.bundle)
-        opts = dict(mode=args.mode,asset_root=args.asset_root,asset_grants=read_json(args.asset_grants) if args.asset_grants else ())
+        opts = dict(mode=args.mode,arrow_mode=args.arrow_mode,asset_root=args.asset_root,asset_grants=read_json(args.asset_grants) if args.asset_grants else ())
         if args.command == "audit":
             result = audit(bundle,args.svg,args.destination,args.dpi,**opts)["preflight"]
         else:

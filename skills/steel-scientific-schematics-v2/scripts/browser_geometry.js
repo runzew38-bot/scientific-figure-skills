@@ -21,7 +21,8 @@ async () => {
     if (r.stroke_mm) {
       // Conservative envelope for stroke joins and this renderer's 6 x 6 stroke-unit marker.
       // Browser geometry boxes omit paint. Only flag proximity; an ink test must decide clipping.
-      const marker = el.hasAttribute("marker-start") || el.hasAttribute("marker-end");
+      const marker = el.hasAttribute("marker-start") || el.hasAttribute("marker-end")
+        || el.nextElementSibling?.getAttribute("data-arrow-for") === el.id;
       const extent = widths[1]*Math.max(.5, Number(style.strokeMiterlimit)/2, marker?Math.SQRT2*6:0);
       r.paint_envelope_mm = r.bounds_mm.map((v,i)=>v+(i<2?-extent:extent));
     }

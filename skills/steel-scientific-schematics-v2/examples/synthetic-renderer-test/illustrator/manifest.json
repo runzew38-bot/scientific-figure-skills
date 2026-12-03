@@ -1,0 +1,69 @@
+{
+  "source_revision": "renderer-1",
+  "figure_id": "synthetic-renderer-test",
+  "source_bundle_sha256": "217946494354d2798b79ab1506c869b0ed5caa36d9b607d3ac9705ccdf56dbc8",
+  "arrow_mode": "explicit",
+  "illustrator_version": "30.1.0",
+  "refinement_profile_version": "2.0.0-m2.3.1",
+  "files": {
+    "source_svg": "diagnostic.svg",
+    "editor_input": "input.svg",
+    "ai_file": "master.ai",
+    "final_svg": "final.svg",
+    "final_pdf": "final.pdf"
+  },
+  "source_svg_sha256": "2bb9bc8f8c06f574a9f5e38181803780d75ea7f6382437195af56f113b3aedcf",
+  "editor_input_sha256": "2c03434a14a5a30d93f240afdd17f9141352188cc9bb35fe66953edda8a63cc4",
+  "ai_file_sha256": "b4e5a8fb471c6c35c8d77c3548a4c0bf2f0b18fb807dc21c10acb19dd2a905df",
+  "final_svg_sha256": "4bde0f8eb31af36343600bfb416f7eee46bf70ba4d10625771cd8d7876ae68c7",
+  "final_pdf_sha256": "49693e2801d3b76739eba51105dd4e5c7050d72e1acc51207fdee4ad01c2e4ee",
+  "edited_objects": [],
+  "protected_objects": [
+    {
+      "id": "node.a.left",
+      "scientific_ids": [
+        "left"
+      ],
+      "relation_id": null,
+      "start": null,
+      "end": null,
+      "body": null
+    },
+    {
+      "id": "node.a.right",
+      "scientific_ids": [
+        "right"
+      ],
+      "relation_id": null,
+      "start": null,
+      "end": null,
+      "body": null
+    },
+    {
+      "id": "node.a.edge",
+      "scientific_ids": [
+        "left",
+        "right"
+      ],
+      "relation_id": "link",
+      "start": "left.edge",
+      "end": "right.edge",
+      "body": null
+    },
+    {
+      "id": "arrow.end.node.a.edge",
+      "scientific_ids": [],
+      "relation_id": "link",
+      "start": null,
+      "end": null,
+      "body": "node.a.edge"
+    }
+  ],
+  "scientific_change_authorization": null,
+  "review_status": {
+    "scientific": "pending",
+    "visual": "pending",
+    "publication": "pending",
+    "human_signoff": "pending"
+  }
+}

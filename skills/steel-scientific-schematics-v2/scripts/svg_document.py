@@ -1,5 +1,6 @@
 """Build a standalone, deterministic XML tree with millimetre viewports."""
 import json
+import math
 from xml.etree import ElementTree as ET
 
 from geometry_engine import viewport_transform
@@ -7,6 +8,37 @@ from render_errors import RenderError
 from style_resolver import number
 
 SVG = "http://www.w3.org/2000/svg"
+
+
+def explicit_heads(layer, attrs, points, arrow):
+    """Bake the existing 8-unit marker viewport into ordinary panel-local paths."""
+    if arrow == "none":
+        return
+    width = float(attrs.get("stroke-width", 1))
+    unit = 6 * width / 8
+    ends = ("start", "end") if arrow == "both" else ("end",)
+    for end in ends:
+        route = points if end == "start" else points[::-1]
+        x, y = route[0]
+        # The first distinct handle/waypoint gives the outward endpoint tangent.
+        previous = next((p for p in route[1:] if tuple(p) != (x, y)), None)
+        if previous is None:
+            raise RenderError("Cannot orient arrow on a zero-length route")
+        dx, dy = x - previous[0], y - previous[1]
+        length = math.hypot(dx, dy)
+        ux, uy = dx / length, dy / length
+        def wing(side):
+            return (x - 6*unit*ux - side*3*unit*uy, y - 6*unit*uy + side*3*unit*ux)
+        vertices = (wing(-1), (x, y), wing(1))
+        data = "M" + " L".join(" ".join(map(number, p)) for p in vertices)
+        style = {"fill": attrs["stroke"], "stroke": "none"}
+        if arrow == "open":
+            style.update(fill="none", stroke=attrs["stroke"])
+            style["stroke-width"] = number(unit)
+        else:
+            data += " Z"
+        child(layer, "path", id="arrow." + end + "." + attrs["id"], d=data,
+              **{"data-arrow-for": attrs["id"], "data-relation": attrs["data-relation"]}, **style)
 
 
 def matrix(m):
@@ -29,15 +61,25 @@ class SVGDocument:
         self.defs = child(self.root, "defs")
         self.scene = scene
 
-    def panel(self, panel, viewport):
+    def panel(self, panel, viewport, *, figure_clip=False):
         panel_id = panel["id"]
         canvas = self.scene["panel_canvas"]
         clip_id = "clip." + panel_id
         clip = child(self.defs, "clipPath", id=clip_id, clipPathUnits="userSpaceOnUse")
-        child(clip, "rect", width=number(canvas["width_mm"]), height=number(canvas["height_mm"]))
         mapping = viewport_transform(self.scene, viewport)
-        group = child(self.root, "g", id="panel." + panel_id, transform=matrix(mapping),
-                      **{"data-panel": panel_id, "clip-path": f"url(#{clip_id})"})
+        clip_attr = {"clip-path": f"url(#{clip_id})"}
+        parent = self.root
+        if figure_clip:
+            # Illustrator bakes clip coordinates into the artboard on export.
+            # Keep the clip owner in figure space so it cannot apply the panel matrix twice.
+            child(clip, "rect", x=number(viewport["x_mm"]), y=number(viewport["y_mm"]),
+                  width=number(viewport["width_mm"]), height=number(viewport["height_mm"]))
+            parent = child(parent, "g", id="window." + panel_id, **clip_attr)
+            clip_attr = {}
+        else:
+            child(clip, "rect", width=number(canvas["width_mm"]), height=number(canvas["height_mm"]))
+        group = child(parent, "g", id="panel." + panel_id, transform=matrix(mapping),
+                      **{"data-panel": panel_id}, **clip_attr)
         lineage = {k: panel[k] for k in ("parent", "event", "evolution") if k in panel}
         child(group, "metadata").text = json.dumps(lineage, ensure_ascii=False, sort_keys=True,
                                                   separators=(",", ":"))

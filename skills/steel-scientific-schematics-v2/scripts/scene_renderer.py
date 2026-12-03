@@ -1,5 +1,6 @@
 """Render a validated five-record bundle to editable standalone SVG."""
 import argparse
+import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -9,7 +10,7 @@ from image_assets import ImageAssets
 from panel_state import component_key, component_registry, route_points
 from render_errors import RenderError
 from style_resolver import StyleResolver, number
-from svg_document import SVGDocument, child, matrix
+from svg_document import SVGDocument, child, explicit_heads, matrix
 from validate_bundle import declared_nodes, read_json, validate_bundle
 
 
@@ -38,7 +39,7 @@ def connector_path(edge, nodes, registry):
     return "M" + points[0] + " L" + " L".join(points[1:])
 
 
-def draw_node(doc, layer, node, panel, nodes, styles, registry, assets, mode):
+def draw_node(doc, layer, node, panel, nodes, styles, registry, assets, mode, arrow_mode):
     kind = node["node_type"]
     name = panel + "." + node["id"]
     attrs = styles.paint(node)
@@ -65,8 +66,11 @@ def draw_node(doc, layer, node, panel, nodes, styles, registry, assets, mode):
                       "data-routing": edge["routing"]["type"], "data-line-semantics": edge["line_semantics"],
                       "data-start": ".".join((edge["start"]["node_id"], edge["start"]["anchor"])),
                       "data-end": ".".join((edge["end"]["node_id"], edge["end"]["anchor"]))})
-        doc.arrowheads(attrs, name, edge["arrow"])
+        if arrow_mode == "marker":
+            doc.arrowheads(attrs, name, edge["arrow"])
         child(layer, "path", d=connector_path(edge, nodes, registry), **attrs)
+        if arrow_mode == "explicit":
+            explicit_heads(layer, attrs, route_points(edge, nodes, registry), edge["arrow"])
     elif kind == "image":
         image = node["image"]
         child(layer, "image", href=assets.uri(node), x="0", y="0", width=number(image["width_mm"]),
@@ -104,9 +108,11 @@ def diagnostic_overlay(group, panel, canvas, nodes):
                   **{"font-size": number(size)}).text = label
 
 
-def render_svg(bundle, *, mode="diagnostic", asset_root=None, asset_grants=()):
+def render_svg(bundle, *, mode="diagnostic", asset_root=None, asset_grants=(), arrow_mode="marker"):
     """Return UTF-8 SVG bytes. asset_root is the trusted project resource directory."""
     states = validate_bundle(bundle, return_states=True)
+    if arrow_mode not in ("explicit", "marker"):
+        raise RenderError(f"Unknown arrow mode {arrow_mode!r}")
     if mode not in ("diagnostic", "publication"):
         raise RenderError(f"unknown rendering mode {mode!r}")
     scene, visual = bundle["scene"], bundle["visual"]
@@ -135,14 +141,14 @@ def render_svg(bundle, *, mode="diagnostic", asset_root=None, asset_grants=()):
         panel = panel_record["id"]
         nodes = states[panel]
         viewport = visual["composition"]["placement"][panel]["viewport"]
-        group, scale = doc.panel(panel_record, viewport)
+        group, scale = doc.panel(panel_record, viewport, figure_clip=arrow_mode == "explicit")
         styles = StyleResolver(visual, scale)
         group.attrib.update(styles.typography())
         layers = {k: child(group, "g", id="layer." + panel + "." + k, **{"data-layer": k})
                   for k in scene["layers"]}
         for node in nodes.values():
             try:
-                draw_node(doc, layers[node["layer"]], node, panel, nodes, styles, registry, assets, mode)
+                draw_node(doc, layers[node["layer"]], node, panel, nodes, styles, registry, assets, mode, arrow_mode)
             except RenderError as exc:
                 raise RenderError(f"{panel}.{node['id']}: {exc}") from exc
         if mode == "diagnostic":
@@ -159,7 +165,10 @@ def write_svg(bundle, destination, **options):
     try:
         with tmp:
             tmp.write(data)
-        staged.replace(destination)
+        if options.get("arrow_mode") == "explicit":
+            os.link(staged, destination)  # Publish a complete new editor input, never replace its source.
+        else:
+            staged.replace(destination)
     finally:
         staged.unlink(missing_ok=True)
     return destination
@@ -170,8 +179,9 @@ if __name__ == "__main__":
     parser.add_argument("bundle", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--mode", choices=("diagnostic", "publication"), default="diagnostic")
+    parser.add_argument("--arrow-mode", choices=("marker", "explicit"), default="marker")
     parser.add_argument("--asset-root", type=Path)
     parser.add_argument("--asset-grants", type=Path, help="trusted JSON grant list supplied by the operator")
     args = parser.parse_args()
-    write_svg(read_json(args.bundle), args.output, mode=args.mode, asset_root=args.asset_root,
+    write_svg(read_json(args.bundle), args.output, mode=args.mode, arrow_mode=args.arrow_mode, asset_root=args.asset_root,
               asset_grants=read_json(args.asset_grants) if args.asset_grants else ())

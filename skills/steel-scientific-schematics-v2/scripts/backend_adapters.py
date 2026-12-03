@@ -32,7 +32,7 @@ OPERATIONS = {
     "inkscape": ("render_pdf",),
     "structure-provider": (),
 }
-CORE_VERSION = "2.0.0-m2.1.1"
+CORE_VERSION = "2.0.0-m2.3.1"
 
 
 def executable(name, env, candidates):

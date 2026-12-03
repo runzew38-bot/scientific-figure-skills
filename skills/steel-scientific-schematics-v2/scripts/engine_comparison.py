@@ -14,6 +14,7 @@ def isolate(root, *, panel=None, node=None, overlays=True):
             key = child.get("data-panel")
             if ((key and panel and key != panel)
                     or (child.get("data-node") and node and child.get("id") != node)
+                    or (child.get("data-arrow-for") and node and child.get("data-arrow-for") != node)
                     or (not overlays and child.get("id", "").startswith("diagnostic."))):
                 parent.remove(child)
     return copy
@@ -42,7 +43,10 @@ def probes(svg):
             add("diagnostic_text", name, labels)
         clipped = isolate(root, panel=name, overlays=False)
         unclipped = deepcopy(clipped)
-        del unclipped.find(".//*[@data-panel]").attrib["clip-path"]
+        owner = unclipped.find(".//*[@data-panel]")
+        if "clip-path" not in owner.attrib:
+            owner = unclipped.find(f".//*[@id='window.{name}']")
+        del owner.attrib["clip-path"]
         add("clip_loss", name, clipped, unclipped)
         for node in panel.findall(".//*[@data-node]"):
             kind, key = node.get("data-kind"), node.get("id")
@@ -56,6 +60,13 @@ def probes(svg):
                 add("arrow", key, markers)
                 for attr in ("marker-start","marker-end"):
                     el.attrib.pop(attr, None)
+            if kind == "connector" and single.find(".//*[@data-arrow-for]") is not None:
+                heads = deepcopy(single)
+                heads.find(".//*[@data-node]").set("stroke", "none")
+                add("arrow", key, heads)
+                for parent in single.iter():
+                    for head in parent.findall("*[@data-arrow-for]"):
+                        parent.remove(head)
             add(kind,key,single)
     return trees, features
 

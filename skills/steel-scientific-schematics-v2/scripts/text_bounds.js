@@ -12,7 +12,8 @@ async () => {
         if (!panel) return {...key, ...pending("Missing panel viewport.")};
         const clip = root.ownerDocument.getElementById("clip." + key.panel);
         const rect = clip?.firstElementChild;
-        if (!rect || rect.localName !== "rect" || panel.getAttribute("clip-path") !== "url(#" + clip.id + ")") {
+        const owner = panel.hasAttribute("clip-path") ? panel : panel.parentElement;
+        if (!rect || rect.localName !== "rect" || owner.getAttribute("clip-path") !== "url(#" + clip.id + ")") {
             return {...key, ...pending("Expected the renderer's rectangular panel clip.")};
         }
         const style = getComputedStyle(text);
@@ -30,7 +31,12 @@ async () => {
                                  new DOMPoint(x, y).matrixTransform(local));
             const xs = corners.map(p => p.x), ys = corners.map(p => p.y);
             const bounds = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-            const [x, y, w, h] = ["x", "y", "width", "height"].map(k => rect[k].baseVal.value);
+            let [x, y, w, h] = ["x", "y", "width", "height"].map(k => rect[k].baseVal.value);
+            if (owner !== panel) {
+                const toPanel = panelMatrix.inverse().multiply(owner.getScreenCTM());
+                const origin = new DOMPoint(x,y).matrixTransform(toPanel);
+                x = origin.x; y = origin.y; w *= toPanel.a; h *= toPanel.d;
+            }
             if (!(b.width > 0 && b.height > 0 && w > 0 && h > 0) || !bounds.every(Number.isFinite)) {
                 return {...key, font, ...pending("The browser did not return a usable text or viewport box.")};
             }

@@ -2,7 +2,7 @@
 name: steel-scientific-schematics-v2
 description: 为钢铁与材料机理图建立或审查 Scientific Figure Designer 2.0 的科学论断、构图、可编辑场景、分图演化及验收记录。支持可编辑 SVG、带水印的诊断预览、按尺寸导出 PNG、跨引擎测量与出版预检。
 metadata:
-  version: "2.0.0-m2.2"
+  version: "2.0.0-m2.3.1"
 ---
 
 # Scientific Figure Designer 2.0
@@ -31,6 +31,8 @@ metadata:
 - 最终通过需要实际输出、同版本的三项审查通过及用户验收。科学失败或硬性失败直接否决。缺资料、无输出或未审一律不得标记通过。
 
 ## 案例与校验
+
+使用 Illustrator 精修时，从同一 bundle 单独导出 `--arrow-mode explicit` 的编辑副本。科学连接器保留原路径，箭头成为独立路径，裁剪位于整图坐标系。编辑范围、授权与产物追踪见[人工精修协议](references/illustrator-refinement.md)。
 
 从本 Skill 根目录运行 `python -B scripts/render_delivery.py probe` 查看当前环境的后端和版本。通过 `png`、`pdf` 或 `audit` 子命令从已验证的 SVG 导出，参见[导出与出版预检](modules/scientific-rendering.md#导出与出版预检)。三个案例的 `export-qa/` 目录各含两张 150 DPI 诊断 PNG 和可复核的 `audit.json`。
 
