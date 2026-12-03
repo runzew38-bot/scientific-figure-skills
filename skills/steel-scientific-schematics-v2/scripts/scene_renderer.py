@@ -1,5 +1,6 @@
 """Render a validated five-record bundle to editable standalone SVG."""
 import argparse
+import json
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -37,6 +38,33 @@ def connector_path(edge, nodes, registry):
     if edge["routing"]["type"] == "cubic_bezier":
         return "M" + points[0] + " C" + " ".join(points[1:])
     return "M" + points[0] + " L" + " L".join(points[1:])
+
+
+def scope_component_parts(element, name):
+    """Prefix editable IDs and their local references once per visible node instance."""
+    prefix = "part." + name + "."
+    scoped = {}
+    for part in element.iter():
+        key = part.get("data-part")
+        if key is not None:
+            local_id = part.get("id", key)
+            scoped[local_id] = prefix + key
+            part.set("id", prefix + key)
+    for part in element.iter():
+        for attr in ("data-arrow-for", "data-source-object-id"):
+            if attr in part.attrib:
+                local = part.get(attr)
+                part.set(attr, scoped.get(local, prefix + local))
+        clip = part.get("clip-path", "")
+        if clip.startswith("url(#") and clip.endswith(")") and clip[5:-1] in scoped:
+            part.set("clip-path", "url(#" + scoped[clip[5:-1]] + ")")
+        if part.get("data-kind") == "grain-boundary-view":
+            meta = json.loads(part.text)
+            for zoom in meta["zooms"]:
+                zoom["clip_id"] = scoped[zoom["clip_id"]]
+                zoom["source_object_copies"] = {scoped[src]: scoped[dst]
+                                                for src, dst in zoom["source_object_copies"].items()}
+            part.text = json.dumps(meta, allow_nan=False)
 
 
 def draw_node(doc, layer, node, panel, nodes, styles, registry, assets, mode, arrow_mode):
@@ -79,11 +107,7 @@ def draw_node(doc, layer, node, panel, nodes, styles, registry, assets, mode, ar
     elif kind == "component":
         component, version = component_key(node)
         geometry = render_component(node, registry, mode)
-        for part in geometry.element.iter():
-            if "data-part" in part.attrib:
-                part.set("id", "part." + name + "." + part.get("data-part"))
-                if "data-arrow-for" in part.attrib:
-                    part.set("data-arrow-for", "part." + name + "." + part.get("data-arrow-for"))
+        scope_component_parts(geometry.element, name)
         attrs.update({"data-component": component, "data-version": version,
                       "data-local-editable": " ".join(geometry.editable)})
         if component == "symbol":

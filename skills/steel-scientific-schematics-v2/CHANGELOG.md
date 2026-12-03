@@ -1,3 +1,8 @@
+# 2.0.0-m3.3.3
+
+- 注册七个晶界与孪晶组件，连接 M3.1 晶体、M3.2 位错、原子来源及二维界面错配验证。
+- 发布四个合成晶界候选、六组可编辑诊断图、两套 PNG、局部放大 PDF 和 Illustrator 往返检查。[组件与案例](components/grain-boundaries/README.md)
+
 # 2.0.0-m3.3.2.1
 
 - 明确按两列面内基矢分别计算模长，增加独立点积夹角测试；[14 个候选的复算结果](examples/interface-validation/REPORT.md#夹角独立复核)已登记。

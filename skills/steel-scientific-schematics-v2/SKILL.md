@@ -2,7 +2,7 @@
 name: steel-scientific-schematics-v2
 description: 为钢铁与材料机理图建立或审查 Scientific Figure Designer 2.0 的科学论断、构图、可编辑场景、分图演化及验收记录。支持可编辑 SVG、带水印的诊断预览、按尺寸导出 PNG、跨引擎测量与出版预检。
 metadata:
-  version: "2.0.0-m3.3.2.1"
+  version: "2.0.0-m3.3.3"
 ---
 
 # Scientific Figure Designer 2.0
@@ -14,6 +14,8 @@ metadata:
 界面候选、双侧父原子与周期映像追踪使用[界面生成适配器](references/interface-candidates.md)。先复核结构 QA 和来源，再决定可用于哪些科学说明。
 
 验算界面面内匹配时，使用[界面错配张量与验证报告](references/interface-validation.md)。先选定两侧重复基矢的对应关系，再分别核对自然错配、构造后原子坐标和局部近邻依据。
+
+绘制晶界与孪晶时，先核对两侧晶体、晶面、取向、周期映像和短接触，再选择剖面、空间投影或局部放大。部件接口与诊断样例见[晶界与孪晶组件](components/grain-boundaries/README.md)。
 
 ## 统一接口
 

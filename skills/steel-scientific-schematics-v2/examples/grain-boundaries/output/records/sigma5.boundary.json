@@ -1,0 +1,1929 @@
+{
+  "atom_lineage_reference": {
+    "atom_lineage_sha256": "1f901cb81ecc1bb0a37c62a5c58f1d9642c38382870f2b2a109aa1bb1d54a814",
+    "candidate_id": "candidate-f5be376100082871e9ba8be8",
+    "output_sha256": "c70c4111181a8228b49705004527bd8d0dcf3d6703dde4f8bdd42e3a53d4e4ee"
+  },
+  "boundary_translation": {
+    "added_shift_A_cartesian_angstrom": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "added_shift_A_fractional_ab": [
+      0.0,
+      0.0
+    ],
+    "b_minus_a_angstrom": [
+      -16.0,
+      8.0,
+      0.0
+    ],
+    "side_a_angstrom": [
+      16.0,
+      -8.0,
+      0.0
+    ],
+    "side_b_angstrom": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "boundary_type": "symmetric_tilt",
+  "contract_version": "1.0",
+  "coordinate_convention": {
+    "angle_unit": "degree",
+    "lattice_vectors": "rows",
+    "length_unit": "angstrom",
+    "normal": "oriented unit vectors, R_side@solve(L_side,hkl) normalized",
+    "orientation": "active Cartesian columns, x_lab=R_side@x_parent+t_side",
+    "parent_coordinates": "x_parent=(f+image_shift)@L",
+    "relative_rotation": "R_B@R_A.T in lab, common reference Cartesian axes",
+    "translation": "t_B-t_A in lab; provider ab_shift moves A in output a,b"
+  },
+  "crystal_a_id": "substrate",
+  "crystal_a_revision": "fixture-1",
+  "crystal_b_id": "substrate",
+  "crystal_b_revision": "fixture-1",
+  "evidence_status": "ideal_geometry",
+  "grain_a_orientation": [
+    [
+      1.0,
+      -0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      -0.0,
+      1.0
+    ]
+  ],
+  "grain_b_orientation": [
+    [
+      0.7999999999999998,
+      -0.6000000000000001,
+      0.0
+    ],
+    [
+      0.6000000000000001,
+      0.8,
+      0.0
+    ],
+    [
+      0.0,
+      -0.0,
+      1.0
+    ]
+  ],
+  "grain_boundary_id": "sigma5",
+  "interface_id": "sigma5",
+  "interface_normal": [
+    0.9486832980505138,
+    0.31622776601683794,
+    -0.0
+  ],
+  "misorientation_angle": 36.86989764584402,
+  "parent_lattice_vectors_angstrom": {
+    "A": [
+      [
+        4.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        4.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4.0
+      ]
+    ],
+    "B": [
+      [
+        4.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        4.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4.0
+      ]
+    ]
+  },
+  "plane_a": [
+    3,
+    1,
+    0
+  ],
+  "plane_b": [
+    3,
+    -1,
+    0
+  ],
+  "qa": {
+    "checks": {
+      "atom_deletions": {
+        "archived_checks": {
+          "deletions": "pass"
+        },
+        "logged": 0,
+        "m331_checks": {
+          "deletions": "pass"
+        },
+        "receipt": {
+          "findings": [],
+          "inventory_reconciled": false,
+          "logged": 0,
+          "scope": "reported removals and surviving mapped images",
+          "side_counts": {
+            "A": {
+              "expected_before_deletions": 40,
+              "observed": 40,
+              "removed": 0
+            },
+            "B": {
+              "expected_before_deletions": 40,
+              "observed": 40,
+              "removed": 0
+            }
+          },
+          "status": "pass"
+        },
+        "status": "pass"
+      },
+      "atom_identity": {
+        "archived_checks": {
+          "atom_ids": "pass",
+          "atom_sources": "pass",
+          "species_occupancies": "pass"
+        },
+        "m331_checks": {
+          "atom_ids": "pass",
+          "atom_sources": "pass",
+          "species_occupancies": "pass"
+        },
+        "status": "pass"
+      },
+      "atom_overlap": {
+        "archived_checks": {
+          "overlap": "blocked"
+        },
+        "finding_reasons": [
+          {
+            "distance_angstrom": 1.26491106406735,
+            "reason": "short_relative_to_parent"
+          },
+          {
+            "distance_angstrom": 1.264911064067353,
+            "reason": "short_relative_to_parent"
+          },
+          {
+            "distance_angstrom": 1.2649110640673558,
+            "reason": "short_relative_to_parent"
+          },
+          {
+            "distance_angstrom": 1.2649110640673529,
+            "reason": "short_relative_to_parent"
+          }
+        ],
+        "m331_checks": {
+          "overlap": "blocked"
+        },
+        "minimum_pair": {
+          "distance_angstrom": 1.26491106406735,
+          "first": {
+            "derived_atom_id": "atom-3d02b5cf436b7148e9c49495",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              1,
+              -5,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "second": {
+            "derived_atom_id": "atom-d98d50bb3a53e9589139982b",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              0,
+              -1,
+              0
+            ],
+            "side": "A"
+          }
+        },
+        "screening_scope": "M3.3.1 exact coincidence and parent-relative near contacts across all sites",
+        "status": "blocked"
+      },
+      "boundary_planes": {
+        "declared_boundary_type": "symmetric_tilt",
+        "reciprocal_normals_lab": {
+          "A": [
+            0.9486832980505138,
+            0.31622776601683794,
+            0.0
+          ],
+          "B": [
+            0.9486832980505138,
+            0.31622776601683805,
+            0.0
+          ]
+        },
+        "status": "pass",
+        "verified_boundary_type": true
+      },
+      "boundary_translation": {
+        "added_shift_A_cartesian_angstrom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "added_shift_A_fractional_ab": [
+          0.0,
+          0.0
+        ],
+        "b_minus_a_angstrom": [
+          -16.0,
+          8.0,
+          0.0
+        ],
+        "cut_and_edge_alignment_angstrom": [
+          16.0,
+          -8.0,
+          0.0
+        ],
+        "status": "pass"
+      },
+      "cross_boundary_contacts": {
+        "archived_checks": {
+          "cross_interface_distances": "blocked"
+        },
+        "archived_count": 4,
+        "m331_checks": {
+          "cross_interface_distances": "blocked"
+        },
+        "minimum_pair": {
+          "distance_angstrom": 1.26491106406735,
+          "first": {
+            "derived_atom_id": "atom-3d02b5cf436b7148e9c49495",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              1,
+              -5,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "second": {
+            "derived_atom_id": "atom-d98d50bb3a53e9589139982b",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              0,
+              -1,
+              0
+            ],
+            "side": "A"
+          }
+        },
+        "short_contacts": [
+          {
+            "distance_angstrom": 1.26491106406735,
+            "distance_ratio": 0.4472135954999573,
+            "elements": [
+              "Cu",
+              "Cu"
+            ],
+            "first": {
+              "derived_atom_id": "atom-3d02b5cf436b7148e9c49495",
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "parent_image_shift": [
+                1,
+                -5,
+                0
+              ],
+              "side": "B"
+            },
+            "pair_pbc_shift": [
+              0,
+              0,
+              0
+            ],
+            "reason": "short_relative_to_parent",
+            "reference_distance_angstrom": 2.8284271247461903,
+            "reference_neighbors": [
+              {
+                "distance_angstrom": 2.8284271247461903,
+                "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+                "neighbor_element": "Cu",
+                "pair_pbc_shift": [
+                  1,
+                  0,
+                  1
+                ],
+                "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+                "side": "B"
+              },
+              {
+                "distance_angstrom": 2.8284271247461903,
+                "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+                "neighbor_element": "Cu",
+                "pair_pbc_shift": [
+                  1,
+                  0,
+                  1
+                ],
+                "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+                "side": "A"
+              }
+            ],
+            "reference_status": "observed_parent_pair",
+            "second": {
+              "derived_atom_id": "atom-d98d50bb3a53e9589139982b",
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "parent_image_shift": [
+                0,
+                -1,
+                0
+              ],
+              "side": "A"
+            },
+            "threshold_angstrom": 2.121320343559643
+          },
+          {
+            "distance_angstrom": 1.264911064067353,
+            "distance_ratio": 0.44721359549995837,
+            "elements": [
+              "Cu",
+              "Cu"
+            ],
+            "first": {
+              "derived_atom_id": "atom-46ae074436ff150d7f4bc3d2",
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "parent_image_shift": [
+                0,
+                -1,
+                0
+              ],
+              "side": "B"
+            },
+            "pair_pbc_shift": [
+              0,
+              0,
+              -1
+            ],
+            "reason": "short_relative_to_parent",
+            "reference_distance_angstrom": 2.8284271247461903,
+            "reference_neighbors": [
+              {
+                "distance_angstrom": 2.8284271247461903,
+                "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+                "neighbor_element": "Cu",
+                "pair_pbc_shift": [
+                  0,
+                  1,
+                  1
+                ],
+                "parent_atom_id": "parent-ffba594435274545981f1de0",
+                "side": "B"
+              },
+              {
+                "distance_angstrom": 2.8284271247461903,
+                "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+                "neighbor_element": "Cu",
+                "pair_pbc_shift": [
+                  0,
+                  1,
+                  1
+                ],
+                "parent_atom_id": "parent-ffba594435274545981f1de0",
+                "side": "A"
+              }
+            ],
+            "reference_status": "observed_parent_pair",
+            "second": {
+              "derived_atom_id": "atom-916800a3642cf9358bd7edbc",
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "parent_image_shift": [
+                4,
+                -3,
+                0
+              ],
+              "side": "A"
+            },
+            "threshold_angstrom": 2.121320343559643
+          },
+          {
+            "distance_angstrom": 1.2649110640673558,
+            "distance_ratio": 0.4472135954999593,
+            "elements": [
+              "Cu",
+              "Cu"
+            ],
+            "first": {
+              "derived_atom_id": "atom-c2bd39a1db951d3d158c245f",
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "parent_image_shift": [
+                -1,
+                -2,
+                0
+              ],
+              "side": "B"
+            },
+            "pair_pbc_shift": [
+              0,
+              0,
+              -1
+            ],
+            "reason": "short_relative_to_parent",
+            "reference_distance_angstrom": 2.8284271247461903,
+            "reference_neighbors": [
+              {
+                "distance_angstrom": 2.8284271247461903,
+                "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+                "neighbor_element": "Cu",
+                "pair_pbc_shift": [
+                  1,
+                  0,
+                  1
+                ],
+                "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+                "side": "B"
+              },
+              {
+                "distance_angstrom": 2.8284271247461903,
+                "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+                "neighbor_element": "Cu",
+                "pair_pbc_shift": [
+                  1,
+                  0,
+                  1
+                ],
+                "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+                "side": "A"
+              }
+            ],
+            "reference_status": "observed_parent_pair",
+            "second": {
+              "derived_atom_id": "atom-d82c65af1508ac26308b3dbf",
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "parent_image_shift": [
+                4,
+                -4,
+                0
+              ],
+              "side": "A"
+            },
+            "threshold_angstrom": 2.121320343559643
+          },
+          {
+            "distance_angstrom": 1.2649110640673529,
+            "distance_ratio": 0.4472135954999583,
+            "elements": [
+              "Cu",
+              "Cu"
+            ],
+            "first": {
+              "derived_atom_id": "atom-c8aaf8073e660e2759014fd9",
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "parent_image_shift": [
+                1,
+                -7,
+                0
+              ],
+              "side": "B"
+            },
+            "pair_pbc_shift": [
+              0,
+              0,
+              0
+            ],
+            "reason": "short_relative_to_parent",
+            "reference_distance_angstrom": 2.8284271247461903,
+            "reference_neighbors": [
+              {
+                "distance_angstrom": 2.8284271247461903,
+                "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+                "neighbor_element": "Cu",
+                "pair_pbc_shift": [
+                  0,
+                  1,
+                  1
+                ],
+                "parent_atom_id": "parent-ffba594435274545981f1de0",
+                "side": "B"
+              },
+              {
+                "distance_angstrom": 2.8284271247461903,
+                "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+                "neighbor_element": "Cu",
+                "pair_pbc_shift": [
+                  0,
+                  1,
+                  1
+                ],
+                "parent_atom_id": "parent-ffba594435274545981f1de0",
+                "side": "A"
+              }
+            ],
+            "reference_status": "observed_parent_pair",
+            "second": {
+              "derived_atom_id": "atom-f430f1132ce2a8428c92dc21",
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "parent_image_shift": [
+                1,
+                -3,
+                0
+              ],
+              "side": "A"
+            },
+            "threshold_angstrom": 2.121320343559643
+          }
+        ],
+        "status": "blocked"
+      },
+      "interface_normal": {
+        "declared_lab": [
+          0.9486832980505138,
+          0.31622776601683794,
+          -0.0
+        ],
+        "oriented_planes": true,
+        "status": "pass"
+      },
+      "lattice_matching": {
+        "absolute_tolerance_angstrom": 4e-05,
+        "applied_strain": {
+          "A": {
+            "Green_Lagrange_strain": [
+              [
+                4.440892098500626e-16,
+                -6.990034717675674e-17
+              ],
+              [
+                -6.990034717675674e-17,
+                6.661338147750939e-16
+              ]
+            ],
+            "angle_change": 1.4210854715202004e-14,
+            "angle_change_unit": "degree",
+            "angle_shear_summary": {
+              "angle_change_deg": 1.4210854715202004e-14,
+              "green_lagrange_E_xy": -6.990034717675674e-17,
+              "reference_included_angle_deg": 90.0,
+              "target_included_angle_deg": 90.00000000000001,
+              "twice_green_lagrange_E_xy": -1.3980069435351347e-16
+            },
+            "area_mismatch": 1.1102230246251565e-15,
+            "area_ratio": 1.000000000000001,
+            "deformation_gradient_F": [
+              [
+                1.0000000000000004,
+                3.933508656763532e-18
+              ],
+              [
+                -1.437342030102769e-16,
+                1.0000000000000007
+              ]
+            ],
+            "mapping_direction": "A0_to_A1",
+            "principal_strains": [
+              4.440892098500627e-16,
+              6.661338147750942e-16
+            ],
+            "principal_stretches": [
+              1.0000000000000004,
+              1.0000000000000007
+            ],
+            "reference_area_angstrom2": 50.59644256269407,
+            "right_Cauchy_Green_tensor": [
+              [
+                1.0000000000000009,
+                -1.3980069435351347e-16
+              ],
+              [
+                -1.3980069435351347e-16,
+                1.0000000000000013
+              ]
+            ],
+            "scalar_summary": {
+              "max_abs_principal_strain": 6.661338147750942e-16,
+              "max_abs_stretch_minus_one": 6.661338147750939e-16
+            },
+            "target_area_angstrom2": 50.596442562694115
+          },
+          "A0": [
+            [
+              4.0,
+              0.0
+            ],
+            [
+              0.0,
+              12.649110640673518
+            ]
+          ],
+          "A1": [
+            [
+              4.000000000000002,
+              4.9755386205448987e-17
+            ],
+            [
+              -5.749368120411076e-16,
+              12.649110640673525
+            ]
+          ],
+          "B": {
+            "Green_Lagrange_strain": [
+              [
+                0.0,
+                -4.063797561991202e-17
+              ],
+              [
+                -4.063797561991202e-17,
+                -3.3306690738754696e-16
+              ]
+            ],
+            "angle_change": 1.4210854715202004e-14,
+            "angle_change_unit": "degree",
+            "angle_shear_summary": {
+              "angle_change_deg": 1.4210854715202004e-14,
+              "green_lagrange_E_xy": -4.063797561991202e-17,
+              "reference_included_angle_deg": 90.0,
+              "target_included_angle_deg": 90.00000000000001,
+              "twice_green_lagrange_E_xy": -8.127595123982404e-17
+            },
+            "area_mismatch": -3.3306690738754696e-16,
+            "area_ratio": 0.9999999999999997,
+            "deformation_gradient_F": [
+              [
+                1.0,
+                1.776557896731459e-18
+              ],
+              [
+                -8.305250913655553e-17,
+                0.9999999999999997
+              ]
+            ],
+            "mapping_direction": "B0_to_B1",
+            "principal_strains": [
+              -3.3306690738754686e-16,
+              0.0
+            ],
+            "principal_stretches": [
+              0.9999999999999997,
+              1.0
+            ],
+            "reference_area_angstrom2": 50.59644256269407,
+            "right_Cauchy_Green_tensor": [
+              [
+                1.0,
+                -8.127595123982404e-17
+              ],
+              [
+                -8.127595123982404e-17,
+                0.9999999999999993
+              ]
+            ],
+            "scalar_summary": {
+              "max_abs_principal_strain": 3.3306690738754686e-16,
+              "max_abs_stretch_minus_one": 3.3306690738754696e-16
+            },
+            "target_area_angstrom2": 50.59644256269407
+          },
+          "B0": [
+            [
+              4.0,
+              0.0
+            ],
+            [
+              0.0,
+              12.64911064067352
+            ]
+          ],
+          "B1": [
+            [
+              4.0,
+              2.2471877395318465e-17
+            ],
+            [
+              -3.322100365462221e-16,
+              12.649110640673515
+            ]
+          ],
+          "length_unit": "angstrom",
+          "reference_frame": {
+            "ex": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "ey": [
+              0.316227766016838,
+              -0.9486832980505139,
+              0.0
+            ],
+            "normal": [
+              0.9486832980505139,
+              0.316227766016838,
+              -0.0
+            ],
+            "origin_angstrom": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "status": "calculated_from_supplied_bases"
+        },
+        "frame": {
+          "ex": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "ey": [
+            0.316227766016838,
+            -0.9486832980505139,
+            0.0
+          ],
+          "normal": [
+            0.9486832980505139,
+            0.316227766016838,
+            -0.0
+          ],
+          "origin_angstrom": [
+            0,
+            0,
+            0
+          ]
+        },
+        "method": "M3.3.2 registered 2D tensors; actual parent-image/emitted-site fit",
+        "natural_mismatch": {
+          "A0": [
+            [
+              4.0,
+              0.0
+            ],
+            [
+              0.0,
+              12.649110640673518
+            ]
+          ],
+          "B0": [
+            [
+              4.0,
+              0.0
+            ],
+            [
+              0.0,
+              12.64911064067352
+            ]
+          ],
+          "Green_Lagrange_strain": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              2.220446049250313e-16
+            ]
+          ],
+          "angle_change": 0.0,
+          "angle_change_unit": "degree",
+          "angle_shear_summary": {
+            "angle_change_deg": 0.0,
+            "green_lagrange_E_xy": 0.0,
+            "reference_included_angle_deg": 90.0,
+            "target_included_angle_deg": 90.0,
+            "twice_green_lagrange_E_xy": 0.0
+          },
+          "area_mismatch": 2.220446049250313e-16,
+          "area_ratio": 1.0000000000000002,
+          "deformation_gradient_F0": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0000000000000002
+            ]
+          ],
+          "length_unit": "angstrom",
+          "mapping_direction": "A_to_B",
+          "principal_strains": [
+            0.0,
+            2.220446049250313e-16
+          ],
+          "principal_stretches": [
+            1.0,
+            1.0000000000000002
+          ],
+          "reference_area_angstrom2": 50.59644256269407,
+          "reference_frame": {
+            "ex": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "ey": [
+              0.316227766016838,
+              -0.9486832980505139,
+              0.0
+            ],
+            "normal": [
+              0.9486832980505139,
+              0.316227766016838,
+              -0.0
+            ],
+            "origin_angstrom": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reference_lattice_A": [
+            [
+              4.0,
+              0.0
+            ],
+            [
+              0.0,
+              12.649110640673518
+            ]
+          ],
+          "reference_lattice_B": [
+            [
+              4.0,
+              0.0
+            ],
+            [
+              0.0,
+              12.64911064067352
+            ]
+          ],
+          "right_Cauchy_Green_tensor": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0000000000000004
+            ]
+          ],
+          "scalar_summary": {
+            "max_abs_principal_strain": 2.220446049250313e-16,
+            "max_abs_stretch_minus_one": 2.220446049250313e-16
+          },
+          "target_area_angstrom2": 50.59644256269407
+        },
+        "residual_mismatch": {
+          "A1": [
+            [
+              4.000000000000002,
+              4.9755386205448987e-17
+            ],
+            [
+              -5.749368120411076e-16,
+              12.649110640673525
+            ]
+          ],
+          "B1": [
+            [
+              4.0,
+              2.2471877395318465e-17
+            ],
+            [
+              -3.322100365462221e-16,
+              12.649110640673515
+            ]
+          ],
+          "Green_Lagrange_strain": [
+            [
+              -4.440892098500626e-16,
+              2.926237155684455e-17
+            ],
+            [
+              2.926237155684455e-17,
+              -8.881784197001252e-16
+            ]
+          ],
+          "angle_change": 0.0,
+          "angle_change_unit": "degree",
+          "angle_shear_summary": {
+            "angle_change_deg": 0.0,
+            "green_lagrange_E_xy": 2.926237155684455e-17,
+            "reference_included_angle_deg": 90.00000000000001,
+            "target_included_angle_deg": 90.00000000000001,
+            "twice_green_lagrange_E_xy": 5.85247431136891e-17
+          },
+          "area_mismatch": -1.3322676295501878e-15,
+          "area_ratio": 0.9999999999999987,
+          "deformation_gradient_F_res": [
+            [
+              0.9999999999999996,
+              -2.1569507600320692e-18
+            ],
+            [
+              6.068169387372122e-17,
+              0.9999999999999991
+            ]
+          ],
+          "length_unit": "angstrom",
+          "mapping_direction": "A1_to_B1",
+          "principal_strains": [
+            -8.881784197001248e-16,
+            -4.440892098500625e-16
+          ],
+          "principal_stretches": [
+            0.9999999999999991,
+            0.9999999999999996
+          ],
+          "reference_area_angstrom2": 50.596442562694115,
+          "reference_frame": {
+            "ex": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "ey": [
+              0.316227766016838,
+              -0.9486832980505139,
+              0.0
+            ],
+            "normal": [
+              0.9486832980505139,
+              0.316227766016838,
+              -0.0
+            ],
+            "origin_angstrom": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "right_Cauchy_Green_tensor": [
+            [
+              0.9999999999999991,
+              5.85247431136891e-17
+            ],
+            [
+              5.85247431136891e-17,
+              0.9999999999999982
+            ]
+          ],
+          "scalar_summary": {
+            "max_abs_principal_strain": 8.881784197001248e-16,
+            "max_abs_stretch_minus_one": 8.881784197001252e-16
+          },
+          "status": "calculated_from_supplied_bases",
+          "target_area_angstrom2": 50.59644256269407
+        },
+        "side_witnesses": {
+          "A": {
+            "fit_rank": 3,
+            "inplane_net_error_angstrom": 7.105427357601002e-15,
+            "max_centered_atom_residual_angstrom": 1.2568587680026249e-14,
+            "measured_rows_angstrom": [
+              [
+                1.653189623910505e-15,
+                1.1570998202121754e-15,
+                4.000000000000002
+              ],
+              [
+                4.000000000000001,
+                -12.000000000000007,
+                4.9755386205448987e-17
+              ]
+            ],
+            "out_of_plane_error_angstrom": 1.9342604759184876e-15,
+            "parent_to_final_fit": [
+              [
+                1.0000000000000004,
+                6.478782761186309e-17,
+                4.1329740597762625e-16
+              ],
+              [
+                -2.3762704831954924e-16,
+                1.0000000000000004,
+                2.8927495505304386e-16
+              ],
+              [
+                8.639247215075023e-18,
+                -1.2665331120957413e-18,
+                1.0000000000000004
+              ]
+            ],
+            "site_count": 40,
+            "status": "pass",
+            "unstrained_rows_angstrom": [
+              [
+                0.0,
+                0.0,
+                4.0
+              ],
+              [
+                4.0,
+                -12.0,
+                0.0
+              ]
+            ]
+          },
+          "B": {
+            "fit_rank": 3,
+            "inplane_net_error_angstrom": 3.552713678800501e-15,
+            "max_centered_atom_residual_angstrom": 5.329070518200751e-15,
+            "measured_rows_angstrom": [
+              [
+                -1.42861351787382e-15,
+                -1.2602438027332704e-16,
+                4.0
+              ],
+              [
+                3.9999999999999964,
+                -11.999999999999998,
+                2.2471877395318465e-17
+              ]
+            ],
+            "out_of_plane_error_angstrom": 3.552713678800501e-15,
+            "parent_to_final_fit": [
+              [
+                1.0000000000000002,
+                5.246884738844559e-16,
+                -3.57153379468455e-16
+              ],
+              [
+                -6.744838246356476e-18,
+                0.9999999999999997,
+                -3.150609506833176e-17
+              ],
+              [
+                -1.1039802977045885e-17,
+                -5.552590775291835e-18,
+                1.0
+              ]
+            ],
+            "site_count": 40,
+            "status": "pass",
+            "unstrained_rows_angstrom": [
+              [
+                0.0,
+                0.0,
+                4.0
+              ],
+              [
+                4.000000000000002,
+                -12.000000000000002,
+                0.0
+              ]
+            ]
+          }
+        },
+        "status": "pass"
+      },
+      "orientations": {
+        "matrices": {
+          "A": [
+            [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          ],
+          "B": [
+            [
+              0.7999999999999998,
+              -0.6000000000000001,
+              0.0
+            ],
+            [
+              0.6000000000000001,
+              0.8,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          ]
+        },
+        "status": "pass"
+      },
+      "periodic_images": {
+        "archived_checks": {
+          "periodic_images": "pass"
+        },
+        "m331_checks": {
+          "periodic_images": "pass"
+        },
+        "status": "pass"
+      },
+      "revision_consistency": {
+        "candidate_id": "candidate-f5be376100082871e9ba8be8",
+        "status": "pass"
+      },
+      "rotation_angle": {
+        "computed_deg": 36.869897645844034,
+        "declared_deg": 36.86989764584402,
+        "relative_matrix_lab": [
+          [
+            0.7999999999999998,
+            -0.6000000000000001,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            0.8,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "status": "pass"
+      },
+      "rotation_axis": {
+        "declared_lab": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "direct_indices": [
+          0,
+          0,
+          1
+        ],
+        "measured_lab": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "side": "A",
+        "status": "pass"
+      },
+      "sigma": {
+        "declared": 5,
+        "independent": {
+          "denominator": 5,
+          "index": 5,
+          "maximum_denominator": 256,
+          "method": "primitive FCC translation-lattice intersection, integer Smith invariants",
+          "primitive_B_inverse_A_numerator": [
+            [
+              3,
+              -1,
+              -3
+            ],
+            [
+              2,
+              6,
+              3
+            ],
+            [
+              1,
+              -2,
+              4
+            ]
+          ],
+          "rational_reconstruction_tolerance": 1e-10,
+          "smith_invariants": [
+            1,
+            5,
+            25
+          ]
+        },
+        "provider_values": [
+          5,
+          5
+        ],
+        "status": "pass"
+      },
+      "source_integrity": {
+        "archived_checks": {
+          "cell_volume": "pass",
+          "coordinate_frames": "pass",
+          "sha256": "pass"
+        },
+        "m331_checks": {
+          "cell_volume": "pass",
+          "coordinate_frames": "pass",
+          "sha256": "pass"
+        },
+        "status": "pass"
+      },
+      "termination": {
+        "chemical_termination": "unknown",
+        "scope": "geometric cut, chemical identity separate",
+        "selection": "pymatgen wrapped oriented-cell cut and edge alignment",
+        "status": "requires_confirmation"
+      }
+    },
+    "geometry": {
+      "absolute_axis_normal_dot": 0.0,
+      "angle_deg": 36.869897645844034,
+      "axis_lab": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "axis_uvw": {
+        "A": [
+          0,
+          0,
+          1
+        ],
+        "B": [
+          0,
+          0,
+          1
+        ]
+      },
+      "boundary_character": "symmetric_tilt",
+      "boundary_normal_lab": [
+        0.9486832980505139,
+        0.316227766016838,
+        -0.0
+      ],
+      "facing_layer_offsets_angstrom": [
+        12.016655108639842,
+        12.649110640673518
+      ],
+      "plane_hkl": {
+        "A": [
+          3,
+          1,
+          0
+        ],
+        "B": [
+          3,
+          -1,
+          0
+        ]
+      },
+      "plane_offset_angstrom": 12.33288287465668,
+      "plane_point_convention": "cell center projected onto midpoint of facing interior layers; periodic partner distinct",
+      "plane_point_lab_angstrom": [
+        17.7,
+        -14.1,
+        2.0
+      ],
+      "side_order_low_to_high": [
+        "B",
+        "A"
+      ],
+      "sigma": 5,
+      "symmetry": {
+        "equivalent_symmetric_tilt": null,
+        "mirror_lattice_equivalence": true,
+        "mirror_operator_B_from_A": [
+          [
+            -1.0000000000000002,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0000000000000002,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "scope": "lattice-orientation relation; microscopic translation and termination separate"
+      },
+      "translation_b_minus_a_angstrom": [
+        -16.0,
+        8.0,
+        0.0
+      ],
+      "twin_geometry": false
+    },
+    "m331": {
+      "archived_short_contacts": [
+        {
+          "distance_angstrom": 1.26491106406735,
+          "distance_ratio": 0.4472135954999573,
+          "elements": [
+            "Cu",
+            "Cu"
+          ],
+          "first": {
+            "derived_atom_id": "atom-3d02b5cf436b7148e9c49495",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              1,
+              -5,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "reason": "short_relative_to_parent",
+          "reference_distance_angstrom": 2.8284271247461903,
+          "reference_neighbors": [
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "B"
+            },
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "A"
+            }
+          ],
+          "reference_status": "observed_parent_pair",
+          "second": {
+            "derived_atom_id": "atom-d98d50bb3a53e9589139982b",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              0,
+              -1,
+              0
+            ],
+            "side": "A"
+          },
+          "threshold_angstrom": 2.121320343559643
+        },
+        {
+          "distance_angstrom": 1.264911064067353,
+          "distance_ratio": 0.44721359549995837,
+          "elements": [
+            "Cu",
+            "Cu"
+          ],
+          "first": {
+            "derived_atom_id": "atom-46ae074436ff150d7f4bc3d2",
+            "parent_atom_id": "parent-ffba594435274545981f1de0",
+            "parent_image_shift": [
+              0,
+              -1,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            -1
+          ],
+          "reason": "short_relative_to_parent",
+          "reference_distance_angstrom": 2.8284271247461903,
+          "reference_neighbors": [
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                0,
+                1,
+                1
+              ],
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "side": "B"
+            },
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                0,
+                1,
+                1
+              ],
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "side": "A"
+            }
+          ],
+          "reference_status": "observed_parent_pair",
+          "second": {
+            "derived_atom_id": "atom-916800a3642cf9358bd7edbc",
+            "parent_atom_id": "parent-ffba594435274545981f1de0",
+            "parent_image_shift": [
+              4,
+              -3,
+              0
+            ],
+            "side": "A"
+          },
+          "threshold_angstrom": 2.121320343559643
+        },
+        {
+          "distance_angstrom": 1.2649110640673558,
+          "distance_ratio": 0.4472135954999593,
+          "elements": [
+            "Cu",
+            "Cu"
+          ],
+          "first": {
+            "derived_atom_id": "atom-c2bd39a1db951d3d158c245f",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              -1,
+              -2,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            -1
+          ],
+          "reason": "short_relative_to_parent",
+          "reference_distance_angstrom": 2.8284271247461903,
+          "reference_neighbors": [
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "B"
+            },
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "A"
+            }
+          ],
+          "reference_status": "observed_parent_pair",
+          "second": {
+            "derived_atom_id": "atom-d82c65af1508ac26308b3dbf",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              4,
+              -4,
+              0
+            ],
+            "side": "A"
+          },
+          "threshold_angstrom": 2.121320343559643
+        },
+        {
+          "distance_angstrom": 1.2649110640673529,
+          "distance_ratio": 0.4472135954999583,
+          "elements": [
+            "Cu",
+            "Cu"
+          ],
+          "first": {
+            "derived_atom_id": "atom-c8aaf8073e660e2759014fd9",
+            "parent_atom_id": "parent-ffba594435274545981f1de0",
+            "parent_image_shift": [
+              1,
+              -7,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "reason": "short_relative_to_parent",
+          "reference_distance_angstrom": 2.8284271247461903,
+          "reference_neighbors": [
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                0,
+                1,
+                1
+              ],
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "side": "B"
+            },
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                0,
+                1,
+                1
+              ],
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "side": "A"
+            }
+          ],
+          "reference_status": "observed_parent_pair",
+          "second": {
+            "derived_atom_id": "atom-f430f1132ce2a8428c92dc21",
+            "parent_atom_id": "parent-ffba594435274545981f1de0",
+            "parent_image_shift": [
+              1,
+              -3,
+              0
+            ],
+            "side": "A"
+          },
+          "threshold_angstrom": 2.121320343559643
+        }
+      ],
+      "archived_status": "blocked",
+      "checks": {
+        "atom_ids": "pass",
+        "atom_sources": "pass",
+        "cell_volume": "pass",
+        "coordinate_frames": "pass",
+        "cross_interface_distances": "blocked",
+        "deletions": "pass",
+        "displacements": "pass",
+        "interface_normal": "pass",
+        "orientations": "pass",
+        "overlap": "blocked",
+        "periodic_images": "pass",
+        "sha256": "pass",
+        "species_occupancies": "pass",
+        "transformations": "pass"
+      },
+      "policy": {
+        "advisory_contact_ratio": 0.9,
+        "distance_tolerance_angstrom": 1e-05,
+        "image_budget_exceeded": "stop exact enumeration; distance unknown; requires_confirmation",
+        "max_image_shifts_per_pair": 100000,
+        "missing_pair_reference": "unknown; requires_confirmation; no unlike-pair interpolation",
+        "normal_tolerance_deg": 0.1,
+        "pair_shift_convention": "add the reported integer shift to the SECOND site in fractional coordinates",
+        "reference_aggregation": "minimum of available endpoint-local parent nearest occupied neighbors of the partner element; includes periodic self images",
+        "reference_distance_basis": "unstrained input parent lattices in angstrom",
+        "scope": "structural consistency of the recorded candidate; scientific acceptance is separate",
+        "short_contact_ratio": 0.75
+      },
+      "recomputed_status": "blocked",
+      "short_contacts": [
+        {
+          "distance_angstrom": 1.26491106406735,
+          "distance_ratio": 0.4472135954999573,
+          "elements": [
+            "Cu",
+            "Cu"
+          ],
+          "first": {
+            "derived_atom_id": "atom-3d02b5cf436b7148e9c49495",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              1,
+              -5,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "reason": "short_relative_to_parent",
+          "reference_distance_angstrom": 2.8284271247461903,
+          "reference_neighbors": [
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "B"
+            },
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "A"
+            }
+          ],
+          "reference_status": "observed_parent_pair",
+          "second": {
+            "derived_atom_id": "atom-d98d50bb3a53e9589139982b",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              0,
+              -1,
+              0
+            ],
+            "side": "A"
+          },
+          "threshold_angstrom": 2.121320343559643
+        },
+        {
+          "distance_angstrom": 1.264911064067353,
+          "distance_ratio": 0.44721359549995837,
+          "elements": [
+            "Cu",
+            "Cu"
+          ],
+          "first": {
+            "derived_atom_id": "atom-46ae074436ff150d7f4bc3d2",
+            "parent_atom_id": "parent-ffba594435274545981f1de0",
+            "parent_image_shift": [
+              0,
+              -1,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            -1
+          ],
+          "reason": "short_relative_to_parent",
+          "reference_distance_angstrom": 2.8284271247461903,
+          "reference_neighbors": [
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                0,
+                1,
+                1
+              ],
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "side": "B"
+            },
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                0,
+                1,
+                1
+              ],
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "side": "A"
+            }
+          ],
+          "reference_status": "observed_parent_pair",
+          "second": {
+            "derived_atom_id": "atom-916800a3642cf9358bd7edbc",
+            "parent_atom_id": "parent-ffba594435274545981f1de0",
+            "parent_image_shift": [
+              4,
+              -3,
+              0
+            ],
+            "side": "A"
+          },
+          "threshold_angstrom": 2.121320343559643
+        },
+        {
+          "distance_angstrom": 1.2649110640673558,
+          "distance_ratio": 0.4472135954999593,
+          "elements": [
+            "Cu",
+            "Cu"
+          ],
+          "first": {
+            "derived_atom_id": "atom-c2bd39a1db951d3d158c245f",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              -1,
+              -2,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            -1
+          ],
+          "reason": "short_relative_to_parent",
+          "reference_distance_angstrom": 2.8284271247461903,
+          "reference_neighbors": [
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "B"
+            },
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                1,
+                0,
+                1
+              ],
+              "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+              "side": "A"
+            }
+          ],
+          "reference_status": "observed_parent_pair",
+          "second": {
+            "derived_atom_id": "atom-d82c65af1508ac26308b3dbf",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              4,
+              -4,
+              0
+            ],
+            "side": "A"
+          },
+          "threshold_angstrom": 2.121320343559643
+        },
+        {
+          "distance_angstrom": 1.2649110640673529,
+          "distance_ratio": 0.4472135954999583,
+          "elements": [
+            "Cu",
+            "Cu"
+          ],
+          "first": {
+            "derived_atom_id": "atom-c8aaf8073e660e2759014fd9",
+            "parent_atom_id": "parent-ffba594435274545981f1de0",
+            "parent_image_shift": [
+              1,
+              -7,
+              0
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "reason": "short_relative_to_parent",
+          "reference_distance_angstrom": 2.8284271247461903,
+          "reference_neighbors": [
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                0,
+                1,
+                1
+              ],
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "side": "B"
+            },
+            {
+              "distance_angstrom": 2.8284271247461903,
+              "neighbor_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+              "neighbor_element": "Cu",
+              "pair_pbc_shift": [
+                0,
+                1,
+                1
+              ],
+              "parent_atom_id": "parent-ffba594435274545981f1de0",
+              "side": "A"
+            }
+          ],
+          "reference_status": "observed_parent_pair",
+          "second": {
+            "derived_atom_id": "atom-f430f1132ce2a8428c92dc21",
+            "parent_atom_id": "parent-ffba594435274545981f1de0",
+            "parent_image_shift": [
+              1,
+              -3,
+              0
+            ],
+            "side": "A"
+          },
+          "threshold_angstrom": 2.121320343559643
+        }
+      ]
+    },
+    "policy": "grain-boundary-qa/1",
+    "record_binding_sha256": "f7ef4a8716e5b475f552017c2e521dc17e1bb638580425300f63b84b7d650d7e",
+    "scientific_review": "pending",
+    "status": "blocked"
+  },
+  "revision": "1",
+  "rotation_axis": {
+    "basis": "direct_lattice",
+    "indices": [
+      0,
+      0,
+      1
+    ],
+    "side": "A"
+  },
+  "sigma_value": 5,
+  "source": {
+    "candidate_sha256": "25d091afcad9689660261f989a9f2b536c816e9df90c815ec2420b9dce53f7fe",
+    "kind": "ideal_model",
+    "locator": "candidate-f5be376100082871e9ba8be8",
+    "model_type": "synthetic",
+    "parent_file_evidence": {
+      "A": {
+        "ase_validation": "bijective species, occupancy and periodic site comparison",
+        "locator": "synthetic-substrate.vasp",
+        "sha256": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6"
+      },
+      "B": {
+        "ase_validation": "bijective species, occupancy and periodic site comparison",
+        "locator": "synthetic-substrate.vasp",
+        "sha256": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6"
+      }
+    },
+    "scope": "unrelaxed generated candidate; geometric checks and scientific review separate",
+    "versions": {
+      "ase": "3.29.0",
+      "pymatgen": "2026.5.4",
+      "pymatgen-core": "2026.7.31",
+      "spglib": "2.7.0"
+    }
+  },
+  "termination": {
+    "chemical_termination": "unknown",
+    "selection": "pymatgen wrapped oriented-cell cut and edge alignment"
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "arrow_mode": "explicit",
+  "scientific_review": "pending",
+  "tools": {
+    "chrome": "158.0.8127.37",
+    "librsvg": "2.63.2",
+    "libvips": "8.18.7",
+    "node": "24.22.3",
+    "playwright": "1.64.1",
+    "sharp": "0.35.5"
+  },
+  "views": {
+    "boundary-dislocation": {
+      "candidate_id": "candidate-7aa4170fa3efdaf25f27242a",
+      "component": "grain_boundary_defect_overlay",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.04600717181444761,
+        "ink_pixels": 65846,
+        "iou": 0.9211189745770434
+      },
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "25a8d037165995e3e3ad3935b1e5cceb3f75b7ce334f7fd23d6394fe3dfa387e",
+        "sharp": "464e2c6466d9db90b25f0c23cae524a52aa7e50db89a4ba5e9154f2c71adf15b",
+        "svg": "f7e0c9fbe9cd7eac276b61f56943475f52903f05231d2c2345f1a651071f3f28"
+      },
+      "source_record": "sigma3.boundary.json",
+      "unique_xml_ids": 252
+    },
+    "boundary-local-zoom": {
+      "candidate_id": "candidate-f5be376100082871e9ba8be8",
+      "component": "grain_boundary_local_zoom",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.04063902564406746,
+        "ink_pixels": 50577,
+        "iou": 0.9277141783814777
+      },
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "28d51c74c293e2b8ea28f0fb4ffeea072a24aed6a168b4132f8bb4c4c839b6ed",
+        "sharp": "bc1ef41009fc9afd65c2bb22b5cdeba6aea7b2088ba768b5e49952896ccc34e4",
+        "svg": "3dd50345f311d0198d755b177c1d279733a121db2ef8b2bccda437678c2aeb0c"
+      },
+      "source_record": "sigma5.boundary.json",
+      "unique_xml_ids": 224
+    },
+    "fcc-additional-tilt": {
+      "candidate_id": "candidate-d4fdb21ea8cb8de00a271d3a",
+      "component": "symmetric_tilt_grain_boundary",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.06039113586262908,
+        "ink_pixels": 42250,
+        "iou": 0.8899171597633136
+      },
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "389e9dd80dab5a9f21b97b033ac8686f4d0fc4ea7211432c41ea09e90c89e5a7",
+        "sharp": "3abd40842667ac54dfb1885c17ba1efe96052e00818054b7d64a1d76d6a4b83b",
+        "svg": "57988cebf160c56e9aa128f031322d8eb41e67f07922ba6fecee7da8654e395f"
+      },
+      "source_record": "extra-tilt.boundary.json",
+      "unique_xml_ids": 200
+    },
+    "fcc-sigma3-twin": {
+      "candidate_id": "candidate-7aa4170fa3efdaf25f27242a",
+      "component": "twin_boundary",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.07349533490178783,
+        "ink_pixels": 36279,
+        "iou": 0.8716888558119023
+      },
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "2cb6f7754bfb39cd5e80f28b68411d7be3938d545d041d71883aecfad40312a0",
+        "sharp": "24537f24a749c220a1dee57a315ab1b5566428f50055b2faf4f4d53e2d73775d",
+        "svg": "e29522ab4f8a55dc21c985ca3ed43da7b86ea438d2def07fd583ce4abce443b7"
+      },
+      "source_record": "sigma3.boundary.json",
+      "unique_xml_ids": 135
+    },
+    "fcc-sigma5-tilt": {
+      "candidate_id": "candidate-f5be376100082871e9ba8be8",
+      "component": "symmetric_tilt_grain_boundary",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.05958269094656575,
+        "ink_pixels": 42949,
+        "iou": 0.8926633914642949
+      },
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "90156eda1be0298bd2e20129d5702fa4b2d0acc5e485b9d16de68ce7942757e8",
+        "sharp": "ed83a2a93e6a11080034db00731cff51462946b2cc7fef908cc7e65e30f7dbdf",
+        "svg": "216224d87f8dc7e283e1183aed98d18fff7d3749e71e985ea9734a9c91c4bb27"
+      },
+      "source_record": "sigma5.boundary.json",
+      "unique_xml_ids": 208
+    },
+    "fcc-twist": {
+      "candidate_id": "candidate-74c184936eb882bceac50ba9",
+      "component": "twist_grain_boundary",
+      "cross_engine": {
+        "boxes_px": [
+          [
+            24,
+            24,
+            1103,
+            623
+          ],
+          [
+            24,
+            24,
+            1103,
+            623
+          ]
+        ],
+        "ink_mae": 0.04204781846751458,
+        "ink_pixels": 68195,
+        "iou": 0.9274433609502163
+      },
+      "raster": {
+        "dpi": 152.4,
+        "height_mm": 108.0,
+        "pixels": [
+          1128,
+          648
+        ],
+        "ppm": 6000,
+        "rounding": "nearest_half_up",
+        "width_mm": 188.0
+      },
+      "sha256": {
+        "chrome": "46ee08cd88e40d36e926c4df3769b960932d2c7409a4a1eb2c9896f1a1b57dea",
+        "sharp": "6a1a8e3190903ccbcbc39befb721b0b215e0e284a967940afa4f5042c225d10f",
+        "svg": "4f27fb4b6c375462d903e7d8d8a5069dbab08647f88748b493ae171894fbdb0f"
+      },
+      "source_record": "twist.boundary.json",
+      "unique_xml_ids": 226
+    }
+  },
+  "zoom_pdf": {
+    "backend": {
+      "chrome": "158.0.8127.37",
+      "playwright": "1.64.1"
+    },
+    "expected_page_mm": [
+      188.0,
+      108.0
+    ],
+    "inspection": {
+      "editability": "requires_measurement",
+      "fonts": [
+        {
+          "embedded": true,
+          "name": "/AAAAAA+Arial-BoldMT"
+        },
+        {
+          "embedded": true,
+          "name": "/BAAAAA+ArialMT"
+        }
+      ],
+      "images": [],
+      "inspector": {
+        "pypdf": "6.21.4"
+      },
+      "limitations": [],
+      "media_mm": [
+        [
+          188.04465961111111,
+          107.94999999999999
+        ]
+      ],
+      "pages_mm": [
+        [
+          188.04465961111111,
+          107.94999999999999
+        ]
+      ],
+      "status": "measured",
+      "text_runs": 261,
+      "vector_paints": 384
+    },
+    "print_rounding_tolerance_mm": 0.35,
+    "sha256": "37d46abb3a3d28a93bf58edd2d870d8c6bbd77e862ad1b5de3b80e9ec61d336b"
+  }
+}

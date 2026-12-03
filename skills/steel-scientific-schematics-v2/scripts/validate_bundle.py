@@ -12,6 +12,7 @@ from crystal_components import VERSION as CRYSTAL_VERSION, validate_lattice
 from crystal_structure import PROTOTYPES
 from dislocation_components import validate_component as validate_dislocation
 from dislocation_model import IMPLEMENTED, RESERVED, check_glide_panels
+from grain_boundary_components import COMPONENTS as BOUNDARIES, scientific_key, validate_component as validate_boundary
 from panel_state import component_key, component_registry, panel_states, require
 from svg_path import PathDataError, parse_path
 
@@ -229,6 +230,14 @@ def check_parameters(scene, nodes, *, require_confirmed=False):
             checks[key].validate(node["geometry"]["parameters"])
             if key[0] in RESERVED:
                 raise ValueError(f"{node['id']}: {key[0]} is an interface-only dislocation component")
+            if key[0] in BOUNDARIES:
+                params = node["geometry"]["parameters"]
+                require(key[1] == CRYSTAL_VERSION, f"{node['id']}: unsupported grain-boundary version")
+                require(node["semantic_role"] == "scientific" and scientific_key(params["grain_boundary_id"])
+                        in node["scientific_ids"], f"{node['id']}: unbound grain boundary")
+                require(params["source_scene_id"] == scene["scene_id"] and params["source_revision"] == scene["revision"],
+                        f"{node['id']}: inconsistent mother scene or revision")
+                validate_boundary(key[0], params, require_confirmed=require_confirmed)
             if key[0] in IMPLEMENTED:
                 params = node["geometry"]["parameters"]
                 require(key[1] == CRYSTAL_VERSION, f"{node['id']}: unsupported dislocation version")

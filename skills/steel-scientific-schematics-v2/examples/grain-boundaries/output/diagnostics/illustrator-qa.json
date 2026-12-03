@@ -1,0 +1,919 @@
+{
+  "application": "Adobe Illustrator",
+  "driver": "Windows COM / ExtendScript",
+  "passed": true,
+  "saved_with_pdf_compatibility": true,
+  "version": "30.1.0",
+  "views": {
+    "boundary-dislocation": {
+      "disposable_ai_sha256": "faaf97e5c3438881931076643fdf0135a36d430116c1f8f3d4ebc70675f7bf2b",
+      "import": {
+        "editable_native_atom_paths": 210,
+        "editable_text_frames": 16,
+        "explicit_arrow_parts": 9,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 230,
+        "raster_items": 0,
+        "source_atom_views": 210,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "Boundary with dislocation overlay",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA requires confirmation · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (1 1 1)",
+            1
+          ],
+          [
+            "Grain B (1 1 1)",
+            1
+          ],
+          [
+            "Ideal dislocation overlay · dashed line: dislocation · ring: core · b: Burgers vector",
+            1
+          ],
+          [
+            "Oblique orthographic view",
+            1
+          ],
+          [
+            "Parent direction [0 0 1]",
+            1
+          ],
+          [
+            "Rotation axis",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "Σ3 · 60.00° · rotation axis [1 1 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 16
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 210,
+        "editable_text_frames": 16,
+        "explicit_arrow_parts": 9,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 230,
+        "raster_items": 0,
+        "source_atom_views": 210,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "Boundary with dislocation overlay",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA requires confirmation · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (1 1 1)",
+            1
+          ],
+          [
+            "Grain B (1 1 1)",
+            1
+          ],
+          [
+            "Ideal dislocation overlay · dashed line: dislocation · ring: core · b: Burgers vector",
+            1
+          ],
+          [
+            "Oblique orthographic view",
+            1
+          ],
+          [
+            "Parent direction [0 0 1]",
+            1
+          ],
+          [
+            "Rotation axis",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "b",
+            1
+          ],
+          [
+            "Σ3 · 60.00° · rotation axis [1 1 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 16
+      },
+      "svg_sha256": "f7e0c9fbe9cd7eac276b61f56943475f52903f05231d2c2345f1a651071f3f28"
+    },
+    "boundary-local-zoom": {
+      "disposable_ai_sha256": "c3600b3d3d7f6f4cd5feef1569f65335762e56153034da13c5c022d3f9023d20",
+      "import": {
+        "editable_native_atom_paths": 183,
+        "editable_text_frames": 10,
+        "explicit_arrow_parts": 0,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 203,
+        "raster_items": 0,
+        "source_atom_views": 183,
+        "source_zoom_parts": 4,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A (3 1 0)",
+            1
+          ],
+          [
+            "B (3 −1 0)",
+            1
+          ],
+          [
+            "Boundary detail",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Edge-on section",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA blocked · scientific review pending",
+            1
+          ],
+          [
+            "Interface detail · 2.6×",
+            1
+          ],
+          [
+            "Short contact 1.265 Å · parent reference 2.828 Å · ratio 0.447",
+            1
+          ],
+          [
+            "Σ5 · 36.87° · rotation axis [0 0 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 10
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 183,
+        "editable_text_frames": 10,
+        "explicit_arrow_parts": 0,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 203,
+        "raster_items": 0,
+        "source_atom_views": 183,
+        "source_zoom_parts": 4,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A (3 1 0)",
+            1
+          ],
+          [
+            "B (3 −1 0)",
+            1
+          ],
+          [
+            "Boundary detail",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Edge-on section",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA blocked · scientific review pending",
+            1
+          ],
+          [
+            "Interface detail · 2.6×",
+            1
+          ],
+          [
+            "Short contact 1.265 Å · parent reference 2.828 Å · ratio 0.447",
+            1
+          ],
+          [
+            "Σ5 · 36.87° · rotation axis [0 0 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 10
+      },
+      "svg_sha256": "3dd50345f311d0198d755b177c1d279733a121db2ef8b2bccda437678c2aeb0c"
+    },
+    "fcc-additional-tilt": {
+      "disposable_ai_sha256": "c089b656c560d4c6d203bd2f776e0a5066776f18e0a0b2a949d6852a72946542",
+      "import": {
+        "editable_native_atom_paths": 160,
+        "editable_text_frames": 15,
+        "explicit_arrow_parts": 7,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 179,
+        "raster_items": 0,
+        "source_atom_views": 160,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Edge-on section",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA blocked · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (5 1 0)",
+            1
+          ],
+          [
+            "Grain B (5 −1 0)",
+            1
+          ],
+          [
+            "Parent direction [1 0 0]",
+            1
+          ],
+          [
+            "Rotation axis toward viewer",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "Short contact 0.784 Å · parent reference 2.828 Å · ratio 0.277",
+            1
+          ],
+          [
+            "Symmetric tilt grain boundary",
+            1
+          ],
+          [
+            "Σ13 · 22.62° · rotation axis [0 0 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 15
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 160,
+        "editable_text_frames": 15,
+        "explicit_arrow_parts": 7,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 179,
+        "raster_items": 0,
+        "source_atom_views": 160,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Edge-on section",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA blocked · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (5 1 0)",
+            1
+          ],
+          [
+            "Grain B (5 −1 0)",
+            1
+          ],
+          [
+            "Parent direction [1 0 0]",
+            1
+          ],
+          [
+            "Rotation axis toward viewer",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "Short contact 0.784 Å · parent reference 2.828 Å · ratio 0.277",
+            1
+          ],
+          [
+            "Symmetric tilt grain boundary",
+            1
+          ],
+          [
+            "Σ13 · 22.62° · rotation axis [0 0 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 15
+      },
+      "svg_sha256": "57988cebf160c56e9aa128f031322d8eb41e67f07922ba6fecee7da8654e395f"
+    },
+    "fcc-sigma3-twin": {
+      "disposable_ai_sha256": "7694a347b39d131ceb1adfc60da28423746617033233bc9be72b4c96b2258c47",
+      "import": {
+        "editable_native_atom_paths": 98,
+        "editable_text_frames": 15,
+        "explicit_arrow_parts": 7,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 114,
+        "raster_items": 0,
+        "source_atom_views": 98,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "Boundary trace in green · periodic images of the two parent grains",
+            1
+          ],
+          [
+            "Coherent twin geometry",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Edge-on section",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA requires confirmation · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (1 1 1)",
+            1
+          ],
+          [
+            "Grain B (1 1 1)",
+            1
+          ],
+          [
+            "Parent direction [0 1 0]",
+            1
+          ],
+          [
+            "Rotation axis",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "Σ3 · 60.00° · rotation axis [1 1 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 15
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 98,
+        "editable_text_frames": 15,
+        "explicit_arrow_parts": 7,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 114,
+        "raster_items": 0,
+        "source_atom_views": 98,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "Boundary trace in green · periodic images of the two parent grains",
+            1
+          ],
+          [
+            "Coherent twin geometry",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Edge-on section",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA requires confirmation · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (1 1 1)",
+            1
+          ],
+          [
+            "Grain B (1 1 1)",
+            1
+          ],
+          [
+            "Parent direction [0 1 0]",
+            1
+          ],
+          [
+            "Rotation axis",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "Σ3 · 60.00° · rotation axis [1 1 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 15
+      },
+      "svg_sha256": "e29522ab4f8a55dc21c985ca3ed43da7b86ea438d2def07fd583ce4abce443b7"
+    },
+    "fcc-sigma5-tilt": {
+      "disposable_ai_sha256": "ee541989a8618235c6fddb8edf3657a9c168ba2bed1b7e52b8df365fcd186f3e",
+      "import": {
+        "editable_native_atom_paths": 168,
+        "editable_text_frames": 15,
+        "explicit_arrow_parts": 7,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 187,
+        "raster_items": 0,
+        "source_atom_views": 168,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Edge-on section",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA blocked · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (3 1 0)",
+            1
+          ],
+          [
+            "Grain B (3 −1 0)",
+            1
+          ],
+          [
+            "Parent direction [1 0 0]",
+            1
+          ],
+          [
+            "Rotation axis toward viewer",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "Short contact 1.265 Å · parent reference 2.828 Å · ratio 0.447",
+            1
+          ],
+          [
+            "Symmetric tilt grain boundary",
+            1
+          ],
+          [
+            "Σ5 · 36.87° · rotation axis [0 0 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 15
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 168,
+        "editable_text_frames": 15,
+        "explicit_arrow_parts": 7,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 187,
+        "raster_items": 0,
+        "source_atom_views": 168,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Edge-on section",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA blocked · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (3 1 0)",
+            1
+          ],
+          [
+            "Grain B (3 −1 0)",
+            1
+          ],
+          [
+            "Parent direction [1 0 0]",
+            1
+          ],
+          [
+            "Rotation axis toward viewer",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "Short contact 1.265 Å · parent reference 2.828 Å · ratio 0.447",
+            1
+          ],
+          [
+            "Symmetric tilt grain boundary",
+            1
+          ],
+          [
+            "Σ5 · 36.87° · rotation axis [0 0 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 15
+      },
+      "svg_sha256": "216224d87f8dc7e283e1183aed98d18fff7d3749e71e985ea9734a9c91c4bb27"
+    },
+    "fcc-twist": {
+      "disposable_ai_sha256": "7aa9ee408b5c1251ac7b47dc8046dba07e68e88f79d0f8c5552229008423dcdc",
+      "import": {
+        "editable_native_atom_paths": 189,
+        "editable_text_frames": 15,
+        "explicit_arrow_parts": 7,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 205,
+        "raster_items": 0,
+        "source_atom_views": 189,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary plane in green · periodic images of the two parent grains",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA requires confirmation · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (0 0 −1)",
+            1
+          ],
+          [
+            "Grain B (0 0 −1)",
+            1
+          ],
+          [
+            "Oblique orthographic view",
+            1
+          ],
+          [
+            "Parent direction [0 1 −1]",
+            1
+          ],
+          [
+            "Rotation axis",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "Twist grain boundary",
+            1
+          ],
+          [
+            "Σ5 · 36.87° · rotation axis [0 0 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 15
+      },
+      "passed": true,
+      "reopen": {
+        "editable_native_atom_paths": 189,
+        "editable_text_frames": 15,
+        "explicit_arrow_parts": 7,
+        "layers": 1,
+        "missing_arrow_parts": [],
+        "missing_atom_views": [],
+        "missing_zoom_parts": [],
+        "path_items": 205,
+        "raster_items": 0,
+        "source_atom_views": 189,
+        "source_zoom_parts": 0,
+        "text": [
+          [
+            "5 Å",
+            1
+          ],
+          [
+            "A",
+            1
+          ],
+          [
+            "B",
+            1
+          ],
+          [
+            "Boundary plane in green · periodic images of the two parent grains",
+            1
+          ],
+          [
+            "Boundary planes",
+            1
+          ],
+          [
+            "DIAGNOSTIC PREVIEW · a",
+            1
+          ],
+          [
+            "Generated candidate · boundary QA requires confirmation · scientific review pending",
+            1
+          ],
+          [
+            "Grain A (0 0 −1)",
+            1
+          ],
+          [
+            "Grain B (0 0 −1)",
+            1
+          ],
+          [
+            "Oblique orthographic view",
+            1
+          ],
+          [
+            "Parent direction [0 1 −1]",
+            1
+          ],
+          [
+            "Rotation axis",
+            1
+          ],
+          [
+            "Shared plane normal n",
+            1
+          ],
+          [
+            "Twist grain boundary",
+            1
+          ],
+          [
+            "Σ5 · 36.87° · rotation axis [0 0 1] in A",
+            1
+          ]
+        ],
+        "text_frames": 15
+      },
+      "svg_sha256": "4f27fb4b6c375462d903e7d8d8a5069dbab08647f88748b493ae171894fbdb0f"
+    }
+  }
+}

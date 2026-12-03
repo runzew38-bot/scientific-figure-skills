@@ -1,0 +1,1200 @@
+{
+  "atom_lineage_reference": {
+    "atom_lineage_sha256": "aed2e095b01042541b169449ff38f21a378e9e7019e461f7c4928fa7685e085b",
+    "candidate_id": "candidate-7aa4170fa3efdaf25f27242a",
+    "output_sha256": "f19adfe9c551e3392697ccfb0d189eb155896f9ee63c2459cab67816e0d71f9d"
+  },
+  "boundary_translation": {
+    "added_shift_A_cartesian_angstrom": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "added_shift_A_fractional_ab": [
+      0.0,
+      0.0
+    ],
+    "b_minus_a_angstrom": [
+      -8.0,
+      -8.0,
+      -8.0
+    ],
+    "side_a_angstrom": [
+      8.0,
+      8.0,
+      8.0
+    ],
+    "side_b_angstrom": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "boundary_type": "fcc_sigma3_twin",
+  "contract_version": "1.0",
+  "coordinate_convention": {
+    "angle_unit": "degree",
+    "lattice_vectors": "rows",
+    "length_unit": "angstrom",
+    "normal": "oriented unit vectors, R_side@solve(L_side,hkl) normalized",
+    "orientation": "active Cartesian columns, x_lab=R_side@x_parent+t_side",
+    "parent_coordinates": "x_parent=(f+image_shift)@L",
+    "relative_rotation": "R_B@R_A.T in lab, common reference Cartesian axes",
+    "translation": "t_B-t_A in lab; provider ab_shift moves A in output a,b"
+  },
+  "crystal_a_id": "substrate",
+  "crystal_a_revision": "fixture-1",
+  "crystal_b_id": "substrate",
+  "crystal_b_revision": "fixture-1",
+  "evidence_status": "ideal_geometry",
+  "grain_a_orientation": [
+    [
+      1.0,
+      -0.0,
+      -0.0
+    ],
+    [
+      0.0,
+      1.0,
+      -0.0
+    ],
+    [
+      0.0,
+      -0.0,
+      1.0
+    ]
+  ],
+  "grain_b_orientation": [
+    [
+      0.6666666666666666,
+      -0.33333333333333326,
+      0.6666666666666666
+    ],
+    [
+      0.6666666666666667,
+      0.6666666666666666,
+      -0.3333333333333333
+    ],
+    [
+      -0.3333333333333335,
+      0.6666666666666667,
+      0.6666666666666666
+    ]
+  ],
+  "grain_boundary_id": "sigma3",
+  "interface_id": "sigma3",
+  "interface_normal": [
+    0.5773502691896258,
+    0.5773502691896258,
+    0.5773502691896258
+  ],
+  "misorientation_angle": 60.0,
+  "parent_lattice_vectors_angstrom": {
+    "A": [
+      [
+        4.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        4.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4.0
+      ]
+    ],
+    "B": [
+      [
+        4.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        4.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        4.0
+      ]
+    ]
+  },
+  "plane_a": [
+    1,
+    1,
+    1
+  ],
+  "plane_b": [
+    1,
+    1,
+    1
+  ],
+  "qa": {
+    "checks": {
+      "atom_deletions": {
+        "archived_checks": {
+          "deletions": "pass"
+        },
+        "logged": 0,
+        "m331_checks": {
+          "deletions": "pass"
+        },
+        "receipt": {
+          "findings": [],
+          "inventory_reconciled": false,
+          "logged": 0,
+          "scope": "reported removals and surviving mapped images",
+          "side_counts": {
+            "A": {
+              "expected_before_deletions": 24,
+              "observed": 24,
+              "removed": 0
+            },
+            "B": {
+              "expected_before_deletions": 24,
+              "observed": 24,
+              "removed": 0
+            }
+          },
+          "status": "pass"
+        },
+        "status": "pass"
+      },
+      "atom_identity": {
+        "archived_checks": {
+          "atom_ids": "pass",
+          "atom_sources": "pass",
+          "species_occupancies": "pass"
+        },
+        "m331_checks": {
+          "atom_ids": "pass",
+          "atom_sources": "pass",
+          "species_occupancies": "pass"
+        },
+        "status": "pass"
+      },
+      "atom_overlap": {
+        "archived_checks": {
+          "overlap": "pass"
+        },
+        "finding_reasons": [],
+        "m331_checks": {
+          "overlap": "pass"
+        },
+        "minimum_pair": {
+          "distance_angstrom": 2.8284237306340945,
+          "first": {
+            "derived_atom_id": "atom-39b2d54f43ad9e536ad6883f",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              0,
+              1,
+              -1
+            ],
+            "side": "A"
+          },
+          "pair_pbc_shift": [
+            0,
+            0,
+            0
+          ],
+          "second": {
+            "derived_atom_id": "atom-d643d7d5f76a54c66a395feb",
+            "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+            "parent_image_shift": [
+              1,
+              1,
+              0
+            ],
+            "side": "A"
+          }
+        },
+        "screening_scope": "M3.3.1 exact coincidence and parent-relative near contacts across all sites",
+        "status": "pass"
+      },
+      "boundary_planes": {
+        "declared_boundary_type": "fcc_sigma3_twin",
+        "reciprocal_normals_lab": {
+          "A": [
+            0.5773502691896258,
+            0.5773502691896258,
+            0.5773502691896258
+          ],
+          "B": [
+            0.5773502691896258,
+            0.577350269189626,
+            0.5773502691896257
+          ]
+        },
+        "status": "pass",
+        "verified_boundary_type": true
+      },
+      "boundary_translation": {
+        "added_shift_A_cartesian_angstrom": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "added_shift_A_fractional_ab": [
+          0.0,
+          0.0
+        ],
+        "b_minus_a_angstrom": [
+          -8.0,
+          -8.0,
+          -8.0
+        ],
+        "cut_and_edge_alignment_angstrom": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "status": "pass"
+      },
+      "cross_boundary_contacts": {
+        "archived_checks": {
+          "cross_interface_distances": "pass"
+        },
+        "archived_count": 0,
+        "m331_checks": {
+          "cross_interface_distances": "pass"
+        },
+        "minimum_pair": {
+          "distance_angstrom": 2.8284262762180945,
+          "first": {
+            "derived_atom_id": "atom-c57065003ec427d16961b428",
+            "parent_atom_id": "parent-4873ce1c1ace6c24d3734200",
+            "parent_image_shift": [
+              2,
+              1,
+              1
+            ],
+            "side": "B"
+          },
+          "pair_pbc_shift": [
+            1,
+            1,
+            0
+          ],
+          "second": {
+            "derived_atom_id": "atom-ccef86631af010211f282320",
+            "parent_atom_id": "parent-5e80c56f9e59eed812bbb6b9",
+            "parent_image_shift": [
+              0,
+              0,
+              0
+            ],
+            "side": "A"
+          }
+        },
+        "short_contacts": [],
+        "status": "pass"
+      },
+      "interface_normal": {
+        "declared_lab": [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "oriented_planes": true,
+        "status": "pass"
+      },
+      "lattice_matching": {
+        "absolute_tolerance_angstrom": 4e-05,
+        "applied_strain": {
+          "A": {
+            "Green_Lagrange_strain": [
+              [
+                -3.177189322745022e-08,
+                2.3987668386650522e-08
+              ],
+              [
+                2.3987668386650522e-08,
+                -1.710794289566664e-08
+              ]
+            ],
+            "angle_change": -2.4253980797084296e-06,
+            "angle_change_unit": "degree",
+            "angle_shear_summary": {
+              "angle_change_deg": -2.4253980797084296e-06,
+              "green_lagrange_E_xy": 2.3987668386650522e-08,
+              "reference_included_angle_deg": 120.00000000000001,
+              "target_included_angle_deg": 119.99999757460193,
+              "twice_green_lagrange_E_xy": 4.7975336773301044e-08
+            },
+            "area_mismatch": -4.887983739987334e-08,
+            "area_ratio": 0.9999999511201626,
+            "deformation_gradient_F": [
+              [
+                0.9999999682281061,
+                2.9631826495077004e-08
+              ],
+              [
+                1.8343511533503048e-08,
+                0.9999999828920565
+              ]
+            ],
+            "mapping_direction": "A0_to_A1",
+            "principal_strains": [
+              -4.952310161451834e-08,
+              6.432656631653653e-10
+            ],
+            "principal_stretches": [
+              0.9999999504768972,
+              1.0000000006432657
+            ],
+            "reference_area_angstrom2": 27.71281292110204,
+            "right_Cauchy_Green_tensor": [
+              [
+                0.9999999364562135,
+                4.7975336773301044e-08
+              ],
+              [
+                4.7975336773301044e-08,
+                0.9999999657841142
+              ]
+            ],
+            "scalar_summary": {
+              "max_abs_principal_strain": 4.952310161451834e-08,
+              "max_abs_stretch_minus_one": 4.95231028407872e-08
+            },
+            "target_area_angstrom2": 27.712811566504243
+          },
+          "A0": [
+            [
+              5.65685424949238,
+              -2.82842712474619
+            ],
+            [
+              0.0,
+              4.898979485566356
+            ]
+          ],
+          "A1": [
+            [
+              5.656854069763407,
+              -2.828426889715993
+            ],
+            [
+              1.0376657116890921e-07,
+              4.898979349871606
+            ]
+          ],
+          "B": {
+            "Green_Lagrange_strain": [
+              [
+                -4.1547859652713015e-08,
+                1.8343511502507942e-08
+              ],
+              [
+                1.8343511502507942e-08,
+                -7.33197536018082e-09
+              ]
+            ],
+            "angle_change": -2.4253980939192843e-06,
+            "angle_change_unit": "degree",
+            "angle_shear_summary": {
+              "angle_change_deg": -2.4253980939192843e-06,
+              "green_lagrange_E_xy": 1.8343511502507942e-08,
+              "reference_included_angle_deg": 120.00000000000001,
+              "target_included_angle_deg": 119.99999757460192,
+              "twice_green_lagrange_E_xy": 3.6687023005015885e-08
+            },
+            "area_mismatch": -4.8879836289650314e-08,
+            "area_ratio": 0.9999999511201637,
+            "deformation_gradient_F": [
+              [
+                0.9999999584521392,
+                1.2699354859671075e-08
+              ],
+              [
+                2.3987668848852837e-08,
+                0.9999999926680245
+              ]
+            ],
+            "mapping_direction": "B0_to_B1",
+            "principal_strains": [
+              -4.952310117042915e-08,
+              6.432661072545753e-10
+            ],
+            "principal_stretches": [
+              0.9999999504768976,
+              1.000000000643266
+            ],
+            "reference_area_angstrom2": 27.71281292110204,
+            "right_Cauchy_Green_tensor": [
+              [
+                0.9999999169042807,
+                3.6687023005015885e-08
+              ],
+              [
+                3.6687023005015885e-08,
+                0.9999999853360493
+              ]
+            ],
+            "scalar_summary": {
+              "max_abs_principal_strain": 4.952310117042915e-08,
+              "max_abs_stretch_minus_one": 4.952310239669799e-08
+            },
+            "target_area_angstrom2": 27.71281156650428
+          },
+          "B0": [
+            [
+              5.65685424949238,
+              -2.82842712474619
+            ],
+            [
+              1.4055271654444025e-16,
+              4.898979485566356
+            ]
+          ],
+          "B1": [
+            [
+              5.656854014462187,
+              -2.8284269450172146
+            ],
+            [
+              1.3569474660360185e-07,
+              4.898979381799785
+            ]
+          ],
+          "length_unit": "angstrom",
+          "reference_frame": {
+            "ex": [
+              0.7071067811865475,
+              -0.7071067811865475,
+              0.0
+            ],
+            "ey": [
+              0.408248290463863,
+              0.408248290463863,
+              -0.816496580927726
+            ],
+            "normal": [
+              0.5773502691896258,
+              0.5773502691896258,
+              0.5773502691896258
+            ],
+            "origin_angstrom": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "status": "calculated_from_supplied_bases"
+        },
+        "frame": {
+          "ex": [
+            0.7071067811865475,
+            -0.7071067811865475,
+            0.0
+          ],
+          "ey": [
+            0.408248290463863,
+            0.408248290463863,
+            -0.816496580927726
+          ],
+          "normal": [
+            0.5773502691896258,
+            0.5773502691896258,
+            0.5773502691896258
+          ],
+          "origin_angstrom": [
+            0,
+            0,
+            0
+          ]
+        },
+        "method": "M3.3.2 registered 2D tensors; actual parent-image/emitted-site fit",
+        "natural_mismatch": {
+          "A0": [
+            [
+              5.65685424949238,
+              -2.82842712474619
+            ],
+            [
+              0.0,
+              4.898979485566356
+            ]
+          ],
+          "B0": [
+            [
+              5.65685424949238,
+              -2.82842712474619
+            ],
+            [
+              1.4055271654444025e-16,
+              4.898979485566356
+            ]
+          ],
+          "Green_Lagrange_strain": [
+            [
+              0.0,
+              1.2423222372845545e-17
+            ],
+            [
+              1.2423222372845545e-17,
+              0.0
+            ]
+          ],
+          "angle_change": 0.0,
+          "angle_change_unit": "degree",
+          "angle_shear_summary": {
+            "angle_change_deg": 0.0,
+            "green_lagrange_E_xy": 1.2423222372845545e-17,
+            "reference_included_angle_deg": 120.00000000000001,
+            "target_included_angle_deg": 120.00000000000001,
+            "twice_green_lagrange_E_xy": 2.484644474569109e-17
+          },
+          "area_mismatch": 0.0,
+          "area_ratio": 1.0,
+          "deformation_gradient_F0": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              2.484644474569109e-17,
+              1.0
+            ]
+          ],
+          "length_unit": "angstrom",
+          "mapping_direction": "A_to_B",
+          "principal_strains": [
+            0.0,
+            0.0
+          ],
+          "principal_stretches": [
+            1.0,
+            1.0
+          ],
+          "reference_area_angstrom2": 27.71281292110204,
+          "reference_frame": {
+            "ex": [
+              0.7071067811865475,
+              -0.7071067811865475,
+              0.0
+            ],
+            "ey": [
+              0.408248290463863,
+              0.408248290463863,
+              -0.816496580927726
+            ],
+            "normal": [
+              0.5773502691896258,
+              0.5773502691896258,
+              0.5773502691896258
+            ],
+            "origin_angstrom": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "reference_lattice_A": [
+            [
+              5.65685424949238,
+              -2.82842712474619
+            ],
+            [
+              0.0,
+              4.898979485566356
+            ]
+          ],
+          "reference_lattice_B": [
+            [
+              5.65685424949238,
+              -2.82842712474619
+            ],
+            [
+              1.4055271654444025e-16,
+              4.898979485566356
+            ]
+          ],
+          "right_Cauchy_Green_tensor": [
+            [
+              1.0,
+              2.484644474569109e-17
+            ],
+            [
+              2.484644474569109e-17,
+              1.0
+            ]
+          ],
+          "scalar_summary": {
+            "max_abs_principal_strain": 0.0,
+            "max_abs_stretch_minus_one": 0.0
+          },
+          "target_area_angstrom2": 27.71281292110204
+        },
+        "residual_mismatch": {
+          "A1": [
+            [
+              5.656854069763407,
+              -2.828426889715993
+            ],
+            [
+              1.0376657116890921e-07,
+              4.898979349871606
+            ]
+          ],
+          "B1": [
+            [
+              5.656854014462187,
+              -2.8284269450172146
+            ],
+            [
+              1.3569474660360185e-07,
+              4.898979381799785
+            ]
+          ],
+          "Green_Lagrange_strain": [
+            [
+              -9.775966758329702e-09,
+              -5.644157033987469e-09
+            ],
+            [
+              -5.644157033987469e-09,
+              9.775968257130785e-09
+            ]
+          ],
+          "angle_change": -1.4210854715202004e-14,
+          "angle_change_unit": "degree",
+          "angle_shear_summary": {
+            "angle_change_deg": -1.4210854715202004e-14,
+            "green_lagrange_E_xy": -5.644157033987469e-09,
+            "reference_included_angle_deg": 119.99999757460193,
+            "target_included_angle_deg": 119.99999757460192,
+            "twice_green_lagrange_E_xy": -1.1288314067974937e-08
+          },
+          "area_mismatch": 1.1102230246251565e-15,
+          "area_ratio": 1.000000000000001,
+          "deformation_gradient_F_res": [
+            [
+              0.9999999902240332,
+              -1.6932471628879536e-08
+            ],
+            [
+              5.644157340196215e-09,
+              1.000000009775968
+            ]
+          ],
+          "length_unit": "angstrom",
+          "mapping_direction": "A1_to_B1",
+          "principal_strains": [
+            -1.1288313886539855e-08,
+            1.1288315235211227e-08
+          ],
+          "principal_stretches": [
+            0.999999988711686,
+            1.0000000112883152
+          ],
+          "reference_area_angstrom2": 27.712811566504243,
+          "reference_frame": {
+            "ex": [
+              0.7071067811865475,
+              -0.7071067811865475,
+              0.0
+            ],
+            "ey": [
+              0.408248290463863,
+              0.408248290463863,
+              -0.816496580927726
+            ],
+            "normal": [
+              0.5773502691896258,
+              0.5773502691896258,
+              0.5773502691896258
+            ],
+            "origin_angstrom": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "right_Cauchy_Green_tensor": [
+            [
+              0.9999999804480665,
+              -1.1288314067974937e-08
+            ],
+            [
+              -1.1288314067974937e-08,
+              1.0000000195519365
+            ]
+          ],
+          "scalar_summary": {
+            "max_abs_principal_strain": 1.1288315235211227e-08,
+            "max_abs_stretch_minus_one": 1.1288315171498198e-08
+          },
+          "status": "calculated_from_supplied_bases",
+          "target_area_angstrom2": 27.71281156650428
+        },
+        "side_witnesses": {
+          "A": {
+            "fit_rank": 3,
+            "inplane_net_error_angstrom": 2.3503019663806413e-07,
+            "max_centered_atom_residual_angstrom": 2.0447216377874295e-06,
+            "measured_rows_angstrom": [
+              [
+                3.999999005023762,
+                -4.000000740801087,
+                -9.94976238305643e-07
+              ],
+              [
+                2.9327903325063983e-08,
+                3.999999696945012,
+                -3.9999999706720932
+              ]
+            ],
+            "out_of_plane_error_angstrom": 1.5766013048031354e-06,
+            "parent_to_final_fit": [
+              [
+                0.9999998173794977,
+                6.612355718371485e-08,
+                5.879158135244886e-08
+              ],
+              [
+                -1.573659202285286e-07,
+                1.0000000278343515,
+                1.0359809851832425e-07
+              ],
+              [
+                -1.826205021330793e-07,
+                6.612355744333144e-08,
+                1.0000000587915807
+              ]
+            ],
+            "site_count": 24,
+            "status": "pass",
+            "unstrained_rows_angstrom": [
+              [
+                4.0,
+                -4.0,
+                0.0
+              ],
+              [
+                0.0,
+                4.0,
+                -4.0
+              ]
+            ]
+          },
+          "B": {
+            "fit_rank": 3,
+            "inplane_net_error_angstrom": 2.3503019264126124e-07,
+            "max_centered_atom_residual_angstrom": 1.5297345701454146e-06,
+            "measured_rows_angstrom": [
+              [
+                3.9999994720977594,
+                -4.000000195519354,
+                -5.279022420123791e-07
+              ],
+              [
+                -2.237610304572696e-07,
+                3.999999522063815,
+                -4.000000223761032
+              ]
+            ],
+            "out_of_plane_error_angstrom": 7.22452153551214e-07,
+            "parent_to_final_fit": [
+              [
+                0.9999999284906093,
+                6.046616930532077e-08,
+                1.1640642691963816e-07
+              ],
+              [
+                -4.788413763434356e-08,
+                1.0000000009957009,
+                1.2047974704533001e-07
+              ],
+              [
+                -7.150939139543563e-08,
+                6.046616899663685e-08,
+                1.000000116406427
+              ]
+            ],
+            "site_count": 24,
+            "status": "pass",
+            "unstrained_rows_angstrom": [
+              [
+                3.9999999999999996,
+                -4.0,
+                -4.440892098500626e-16
+              ],
+              [
+                0.0,
+                4.0,
+                -4.0
+              ]
+            ]
+          }
+        },
+        "status": "pass"
+      },
+      "orientations": {
+        "matrices": {
+          "A": [
+            [
+              1.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              -0.0,
+              1.0
+            ]
+          ],
+          "B": [
+            [
+              0.6666666666666666,
+              -0.33333333333333326,
+              0.6666666666666666
+            ],
+            [
+              0.6666666666666667,
+              0.6666666666666666,
+              -0.3333333333333333
+            ],
+            [
+              -0.3333333333333335,
+              0.6666666666666667,
+              0.6666666666666666
+            ]
+          ]
+        },
+        "status": "pass"
+      },
+      "periodic_images": {
+        "archived_checks": {
+          "periodic_images": "pass"
+        },
+        "m331_checks": {
+          "periodic_images": "pass"
+        },
+        "status": "pass"
+      },
+      "revision_consistency": {
+        "candidate_id": "candidate-7aa4170fa3efdaf25f27242a",
+        "status": "pass"
+      },
+      "rotation_angle": {
+        "computed_deg": 60.00000000000002,
+        "declared_deg": 60.0,
+        "relative_matrix_lab": [
+          [
+            0.6666666666666666,
+            -0.33333333333333326,
+            0.6666666666666666
+          ],
+          [
+            0.6666666666666667,
+            0.6666666666666666,
+            -0.3333333333333333
+          ],
+          [
+            -0.3333333333333335,
+            0.6666666666666667,
+            0.6666666666666666
+          ]
+        ],
+        "status": "pass"
+      },
+      "rotation_axis": {
+        "declared_lab": [
+          0.5773502691896258,
+          0.5773502691896258,
+          0.5773502691896258
+        ],
+        "direct_indices": [
+          1,
+          1,
+          1
+        ],
+        "measured_lab": [
+          0.5773502691896257,
+          0.5773502691896257,
+          0.5773502691896257
+        ],
+        "side": "A",
+        "status": "pass"
+      },
+      "sigma": {
+        "declared": 3,
+        "independent": {
+          "denominator": 3,
+          "index": 3,
+          "maximum_denominator": 256,
+          "method": "primitive FCC translation-lattice intersection, integer Smith invariants",
+          "primitive_B_inverse_A_numerator": [
+            [
+              2,
+              2,
+              -1
+            ],
+            [
+              -1,
+              2,
+              2
+            ],
+            [
+              2,
+              -1,
+              2
+            ]
+          ],
+          "rational_reconstruction_tolerance": 1e-10,
+          "smith_invariants": [
+            1,
+            3,
+            9
+          ]
+        },
+        "provider_values": [
+          3,
+          3
+        ],
+        "status": "pass"
+      },
+      "source_integrity": {
+        "archived_checks": {
+          "cell_volume": "pass",
+          "coordinate_frames": "pass",
+          "sha256": "pass"
+        },
+        "m331_checks": {
+          "cell_volume": "pass",
+          "coordinate_frames": "pass",
+          "sha256": "pass"
+        },
+        "status": "pass"
+      },
+      "termination": {
+        "chemical_termination": "unknown",
+        "scope": "geometric cut, chemical identity separate",
+        "selection": "pymatgen wrapped oriented-cell cut and edge alignment",
+        "status": "requires_confirmation"
+      }
+    },
+    "geometry": {
+      "absolute_axis_normal_dot": 1.0,
+      "angle_deg": 60.00000000000002,
+      "axis_lab": [
+        0.5773502691896257,
+        0.5773502691896257,
+        0.5773502691896257
+      ],
+      "axis_uvw": {
+        "A": [
+          1,
+          1,
+          1
+        ],
+        "B": [
+          1,
+          1,
+          1
+        ]
+      },
+      "boundary_character": "twist",
+      "boundary_normal_lab": [
+        0.5773502691896258,
+        0.5773502691896258,
+        0.5773502691896258
+      ],
+      "facing_layer_offsets_angstrom": [
+        11.547006307552948,
+        13.85640646055102
+      ],
+      "plane_hkl": {
+        "A": [
+          1,
+          1,
+          1
+        ],
+        "B": [
+          1,
+          1,
+          1
+        ]
+      },
+      "plane_offset_angstrom": 12.701706384051985,
+      "plane_point_convention": "cell center projected onto midpoint of facing interior layers; periodic partner distinct",
+      "plane_point_lab_angstrom": [
+        9.333333600000001,
+        7.3333336000000005,
+        5.3333336000000005
+      ],
+      "side_order_low_to_high": [
+        "B",
+        "A"
+      ],
+      "sigma": 3,
+      "symmetry": {
+        "equivalent_symmetric_tilt": {
+          "angle_deg": 70.52877936550932,
+          "axis_lab": [
+            -0.7071067811865475,
+            1.1775693440128312e-16,
+            0.7071067811865476
+          ],
+          "axis_uvw_A": [
+            -1,
+            0,
+            1
+          ],
+          "convention": "G_B S_B G_A.T, G columns are oriented conventional cubic axes",
+          "matrix_lab": [
+            [
+              0.6666666666666666,
+              -0.6666666666666666,
+              -0.33333333333333326
+            ],
+            [
+              0.6666666666666667,
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            [
+              -0.3333333333333335,
+              -0.6666666666666666,
+              0.6666666666666667
+            ]
+          ],
+          "proper_cubic_reindex_B": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              -1,
+              0
+            ]
+          ]
+        },
+        "mirror_lattice_equivalence": true,
+        "mirror_operator_B_from_A": [
+          [
+            -1.6036554800141147e-16,
+            -2.1587669923266905e-17,
+            -1.0000000000000002
+          ],
+          [
+            -1.0000000000000002,
+            -3.0839528461809903e-16,
+            -1.6961740653995449e-16
+          ],
+          [
+            -1.7886926507849745e-16,
+            -1.0000000000000002,
+            -1.7886926507849745e-16
+          ]
+        ],
+        "scope": "lattice-orientation relation; microscopic translation and termination separate"
+      },
+      "translation_b_minus_a_angstrom": [
+        -8.0,
+        -8.0,
+        -8.0
+      ],
+      "twin_geometry": true
+    },
+    "m331": {
+      "archived_short_contacts": [],
+      "archived_status": "pass",
+      "checks": {
+        "atom_ids": "pass",
+        "atom_sources": "pass",
+        "cell_volume": "pass",
+        "coordinate_frames": "pass",
+        "cross_interface_distances": "pass",
+        "deletions": "pass",
+        "displacements": "pass",
+        "interface_normal": "pass",
+        "orientations": "pass",
+        "overlap": "pass",
+        "periodic_images": "pass",
+        "sha256": "pass",
+        "species_occupancies": "pass",
+        "transformations": "pass"
+      },
+      "policy": {
+        "advisory_contact_ratio": 0.9,
+        "distance_tolerance_angstrom": 1e-05,
+        "image_budget_exceeded": "stop exact enumeration; distance unknown; requires_confirmation",
+        "max_image_shifts_per_pair": 100000,
+        "missing_pair_reference": "unknown; requires_confirmation; no unlike-pair interpolation",
+        "normal_tolerance_deg": 0.1,
+        "pair_shift_convention": "add the reported integer shift to the SECOND site in fractional coordinates",
+        "reference_aggregation": "minimum of available endpoint-local parent nearest occupied neighbors of the partner element; includes periodic self images",
+        "reference_distance_basis": "unstrained input parent lattices in angstrom",
+        "scope": "structural consistency of the recorded candidate; scientific acceptance is separate",
+        "short_contact_ratio": 0.75
+      },
+      "recomputed_status": "pass",
+      "short_contacts": []
+    },
+    "policy": "grain-boundary-qa/1",
+    "record_binding_sha256": "f459034a8986e55471f63bcb06d1182f77e395f89c5884a911b7d4009d65838a",
+    "scientific_review": "pending",
+    "status": "requires_confirmation"
+  },
+  "revision": "1",
+  "rotation_axis": {
+    "basis": "direct_lattice",
+    "indices": [
+      1,
+      1,
+      1
+    ],
+    "side": "A"
+  },
+  "sigma_value": 3,
+  "source": {
+    "candidate_sha256": "73bb8e12a3aeab21069747e5b5193facfd59d48b95001f0a245181d4869bef49",
+    "kind": "ideal_model",
+    "locator": "candidate-7aa4170fa3efdaf25f27242a",
+    "model_type": "synthetic",
+    "parent_file_evidence": {
+      "A": {
+        "ase_validation": "bijective species, occupancy and periodic site comparison",
+        "locator": "synthetic-substrate.vasp",
+        "sha256": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6"
+      },
+      "B": {
+        "ase_validation": "bijective species, occupancy and periodic site comparison",
+        "locator": "synthetic-substrate.vasp",
+        "sha256": "db5220e10f4e6e32a0f2b089bea74cf0ceddc27385c94d45dbb0caed301e04e6"
+      }
+    },
+    "scope": "unrelaxed generated candidate; geometric checks and scientific review separate",
+    "versions": {
+      "ase": "3.29.0",
+      "pymatgen": "2026.5.4",
+      "pymatgen-core": "2026.7.31",
+      "spglib": "2.7.0"
+    }
+  },
+  "termination": {
+    "chemical_termination": "unknown",
+    "selection": "pymatgen wrapped oriented-cell cut and edge alignment"
+  }
+}

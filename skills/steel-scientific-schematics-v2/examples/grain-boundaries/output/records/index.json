@@ -1,0 +1,38 @@
+{
+  "extra-tilt": {
+    "boundary": "extra-tilt.boundary.json",
+    "candidate": {
+      "base": "generated",
+      "file": "extra-tilt.candidate.json"
+    },
+    "candidate_file_sha256": "b0b6e198bad814642afe59ddb0b6edb1732dd498fb0664d757ff16c5a5348a50",
+    "candidate_id": "candidate-d4fdb21ea8cb8de00a271d3a"
+  },
+  "sigma3": {
+    "boundary": "sigma3.boundary.json",
+    "candidate": {
+      "base": "interface-adapter",
+      "file": "sigma3.json"
+    },
+    "candidate_file_sha256": "3f3706251be52baf88318ea590c8866642baeded952f4ce41e8d1e8c740983d7",
+    "candidate_id": "candidate-7aa4170fa3efdaf25f27242a"
+  },
+  "sigma5": {
+    "boundary": "sigma5.boundary.json",
+    "candidate": {
+      "base": "interface-adapter",
+      "file": "sigma5.json"
+    },
+    "candidate_file_sha256": "74e6c88f968a81fef99c1c54e7924b2a2796de06223f94e4588d88e19bbb93f5",
+    "candidate_id": "candidate-f5be376100082871e9ba8be8"
+  },
+  "twist": {
+    "boundary": "twist.boundary.json",
+    "candidate": {
+      "base": "generated",
+      "file": "twist.candidate.json"
+    },
+    "candidate_file_sha256": "20a45623b18e9a8cf2a150fbdfb757809ac064b1fcfa65e15d8238ff79cec540",
+    "candidate_id": "candidate-74c184936eb882bceac50ba9"
+  }
+}

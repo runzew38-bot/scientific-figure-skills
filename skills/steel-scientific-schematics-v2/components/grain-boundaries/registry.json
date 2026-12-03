@@ -1,0 +1,1244 @@
+[
+  {
+    "component_id": "bicrystal",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "section",
+                "spatial"
+              ]
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "half_extents_angstrom": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "section_thickness_angstrom": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grain_boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "spec",
+        "candidate",
+        "view",
+        "title",
+        "grain_boundary_id",
+        "source_scene_id",
+        "source_revision"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "grain_A_sites",
+      "grain_B_sites",
+      "boundary_plane",
+      "orientation",
+      "annotations"
+    ],
+    "geometric_constraints": [
+      "Common Cartesian frame in angstrom, orthographic screen projection",
+      "Bound candidate coordinates and parent atom lineage"
+    ],
+    "source_requirements": [
+      "spec.qa.record_binding_sha256",
+      "atomistic: candidate.source and candidate.atom_lineage",
+      "indexed geometry without candidate: both versioned parent crystals, verified orientations and reciprocal normals",
+      "schematic without candidate: named regions and conceptual source locator"
+    ]
+  },
+  {
+    "component_id": "symmetric_tilt_grain_boundary",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "section",
+                "spatial"
+              ]
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "half_extents_angstrom": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "section_thickness_angstrom": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grain_boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "spec",
+        "candidate",
+        "view",
+        "title",
+        "grain_boundary_id",
+        "source_scene_id",
+        "source_revision"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "grain_A_sites",
+      "grain_B_sites",
+      "boundary_plane",
+      "orientation",
+      "annotations"
+    ],
+    "geometric_constraints": [
+      "Common Cartesian frame in angstrom, orthographic screen projection",
+      "Bound candidate coordinates and parent atom lineage"
+    ],
+    "source_requirements": [
+      "spec.qa.record_binding_sha256",
+      "atomistic: candidate.source and candidate.atom_lineage"
+    ]
+  },
+  {
+    "component_id": "twist_grain_boundary",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "section",
+                "spatial"
+              ]
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "half_extents_angstrom": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "section_thickness_angstrom": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grain_boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "spec",
+        "candidate",
+        "view",
+        "title",
+        "grain_boundary_id",
+        "source_scene_id",
+        "source_revision"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "grain_A_sites",
+      "grain_B_sites",
+      "boundary_plane",
+      "orientation",
+      "annotations"
+    ],
+    "geometric_constraints": [
+      "Common Cartesian frame in angstrom, orthographic screen projection",
+      "Bound candidate coordinates and parent atom lineage"
+    ],
+    "source_requirements": [
+      "spec.qa.record_binding_sha256",
+      "atomistic: candidate.source and candidate.atom_lineage"
+    ]
+  },
+  {
+    "component_id": "twin_boundary",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "section",
+                "spatial"
+              ]
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "half_extents_angstrom": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "section_thickness_angstrom": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grain_boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "spec",
+        "candidate",
+        "view",
+        "title",
+        "grain_boundary_id",
+        "source_scene_id",
+        "source_revision"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "grain_A_sites",
+      "grain_B_sites",
+      "boundary_plane",
+      "orientation",
+      "annotations"
+    ],
+    "geometric_constraints": [
+      "Common Cartesian frame in angstrom, orthographic screen projection",
+      "Bound candidate coordinates and parent atom lineage"
+    ],
+    "source_requirements": [
+      "spec.qa.record_binding_sha256",
+      "atomistic: candidate.source and candidate.atom_lineage"
+    ]
+  },
+  {
+    "component_id": "grain_boundary_plane",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "section",
+                "spatial"
+              ]
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "half_extents_angstrom": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "section_thickness_angstrom": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grain_boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "spec",
+        "candidate",
+        "view",
+        "title",
+        "grain_boundary_id",
+        "source_scene_id",
+        "source_revision"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "grain_A_sites",
+      "grain_B_sites",
+      "boundary_plane",
+      "orientation",
+      "annotations"
+    ],
+    "geometric_constraints": [
+      "Common Cartesian frame in angstrom, orthographic screen projection",
+      "Bound candidate coordinates and parent atom lineage"
+    ],
+    "source_requirements": [
+      "spec.qa.record_binding_sha256",
+      "atomistic: candidate.source and candidate.atom_lineage",
+      "indexed geometry without candidate: both versioned parent crystals, verified orientations and reciprocal normals"
+    ]
+  },
+  {
+    "component_id": "grain_boundary_local_zoom",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "section",
+                "spatial"
+              ]
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "half_extents_angstrom": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "section_thickness_angstrom": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grain_boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "zooms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "spec",
+        "candidate",
+        "view",
+        "title",
+        "grain_boundary_id",
+        "source_scene_id",
+        "source_revision",
+        "zooms"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "grain_A_sites",
+      "grain_B_sites",
+      "boundary_plane",
+      "orientation",
+      "annotations",
+      "crop",
+      "inset",
+      "leaders"
+    ],
+    "geometric_constraints": [
+      "Common Cartesian frame in angstrom, orthographic screen projection",
+      "Bound candidate coordinates and parent atom lineage"
+    ],
+    "source_requirements": [
+      "spec.qa.record_binding_sha256",
+      "atomistic: candidate.source and candidate.atom_lineage"
+    ]
+  },
+  {
+    "component_id": "grain_boundary_defect_overlay",
+    "component_version": "1.0",
+    "parameter_schema": {
+      "type": "object",
+      "properties": {
+        "spec": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "section",
+                "spatial"
+              ]
+            },
+            "camera_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "up_lab": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "half_extents_angstrom": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "section_thickness_angstrom": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "grain_boundary_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_scene_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overlay": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "const": "utf8-json-pages/1"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "required": [
+            "format",
+            "sha256",
+            "pages"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "spec",
+        "candidate",
+        "view",
+        "title",
+        "grain_boundary_id",
+        "source_scene_id",
+        "source_revision",
+        "overlay"
+      ],
+      "additionalProperties": false,
+      "$schema": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "coordinate_system": "node_local_mm",
+    "default_anchors": {
+      "origin": [
+        0,
+        0
+      ]
+    },
+    "renderer_interface": "sfd.component.v1",
+    "status": "implemented",
+    "editable_fields": [
+      "grain_A_sites",
+      "grain_B_sites",
+      "boundary_plane",
+      "orientation",
+      "annotations",
+      "dislocation_line",
+      "core",
+      "burgers_vector"
+    ],
+    "geometric_constraints": [
+      "Common Cartesian frame in angstrom, orthographic screen projection",
+      "Bound candidate coordinates and parent atom lineage"
+    ],
+    "source_requirements": [
+      "spec.qa.record_binding_sha256",
+      "atomistic: candidate.source and candidate.atom_lineage",
+      "overlay.definition, overlay.source and verified host binding"
+    ]
+  }
+]
