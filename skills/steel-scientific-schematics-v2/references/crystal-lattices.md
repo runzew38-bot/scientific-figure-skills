@@ -16,6 +16,8 @@
 
 ## 输入文件
 
+从本机数据集选择已登记的文件或压缩包成员时，使用 [LocalStructureProvider 接口](local-structure-library.md) 核对来源、许可、输入哈希及解析修订。
+
 选定包含材料库的 Python，可在当前进程设置 `SFD_STRUCTURE_PYTHON`；省略时使用当前解释器。调用 `backend_adapters.capability("ase")` 或 `capability("pymatgen")` 实测可用性。独立进程读取一个文件快照，保留原始字节及其 SHA-256，返回版本和结构记录。
 
 ```python
